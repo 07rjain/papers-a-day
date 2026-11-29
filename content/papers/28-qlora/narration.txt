@@ -1,0 +1,26 @@
+# How can 65 billion weights fit on one GPU?
+A model with sixty-five billion weights is expensive to fine-tune.
+The Q LoRA paper reports that conventional sixteen-bit training needs over seven hundred and eighty gigabytes of GPU memory.
+The authors fine-tuned that size of model on one forty-eight gigabyte GPU.
+# Setup · Two paths through one layer
+Follow this layer from left to right. The same input goes down two paths.
+The upper path uses the pretrained weights. The lower path uses two small matrices called a low-rank adapter.
+Add the two results. During training, the base weights stay fixed and the adapter learns from the loss.
+# 1 · Store the frozen weights in four bits
+Four bits give each weight a choice of sixteen values.
+Normal Float puts more of those choices near zero, where the bell curve is tallest.
+Each block of sixty-four weights stores its own scale. The layer reconstructs approximate weights in B Float sixteen when it needs to multiply.
+# 2 · Compress the scales too
+One thirty-two-bit scale per sixty-four weights costs half a bit per weight.
+Store those scales in eight bits, and share one thirty-two-bit scale across each group of two hundred and fifty-six scales.
+That brings the overhead down to about point one two seven bits per weight, saving roughly three gigabytes at sixty-five billion weights.
+# 3 · Page optimizer state during spikes
+A batch with long sequences can briefly push GPU memory over the limit.
+Unified memory can move optimizer state into system RAM and bring it back when the optimizer needs it.
+The frozen weights and the adapters still do the layer computation on the GPU.
+# 4 · Check the results
+On the paper’s five-shot M M L U tests, four-bit Q LoRA averaged fifty-three point one percent, versus fifty-three point zero for sixteen-bit LoRA.
+Guanaco sixty-five B scored ninety-nine point three percent of Chat G P T’s score on the Vicuna prompts, as judged by G P T four.
+That comparison uses a particular set of prompts and a particular judge.
+# The lesson
+Store the model compactly, reconstruct weights for arithmetic, and train the small adapter.
