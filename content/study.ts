@@ -134,6 +134,11 @@ export const keyIdeas: Record<string, string[]> = {
     "The first call generates working. The second call receives the original prompt, the working, and a cue for the final answer format.",
     "The gains depended on model, task, and wording. On MultiArith, text-davinci-002 went from 17.7% to 78.7%.",
   ],
+  "28-qlora": [
+    "Freeze the base weights in NF4 storage, reconstruct them in BF16 for arithmetic, and train adapters on the linear layers.",
+    "Double quantization cuts the scale overhead from 0.500 to about 0.127 bits per weight.",
+    "Paged optimizers let optimizer state move to system RAM during GPU memory spikes.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -197,9 +202,14 @@ export const pathLinks: { slug: string; buildsOn: string | null }[] = [
   { slug: "25-flashattention", buildsOn: "the Transformer (paper 5) and GPT-style causal attention, with applications to longer-context language model training" },
   { slug: "26-mamba", buildsOn: "the Transformer (paper 5), Mixtral and Llama 2 (papers 22 and 24), and FlashAttention’s on-chip memory strategy (paper 25), now applied to recurrent updates" },
   { slug: "27-zero-shot-cot", buildsOn: "few-shot chain of thought (paper 14), replacing worked examples with a cue, and self-consistency (paper 15), voting across sampled chains" },
+  { slug: "28-qlora", buildsOn: "LoRA’s low-rank updates (paper 12), the original LLaMA family behind Llama 2 (paper 24), and the memory-efficiency theme of FlashAttention (paper 25)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "nf4", term: "4-bit NormalFloat (NF4)", definition: "A 16-value quantization format based on normal-distribution quantiles. It includes exact zero and places more representable values near zero." },
+  { id: "blockwise-quantization", term: "Blockwise quantization", definition: "Rounding weights to a compact set of values in small groups, each with its own scale for reconstruction." },
+  { id: "double-quantization", term: "Double quantization", definition: "Compressing the scales used to quantize the weights. QLoRA stores those scales in 8 bits and uses shared higher-precision scales to reconstruct them." },
+  { id: "paged-optimizer", term: "Paged optimizer", definition: "An optimizer that uses unified memory so its state can migrate between GPU memory and CPU RAM during training." },
   { id: "zero-shot-cot", term: "Zero-shot chain of thought", definition: "Prompting a model to write intermediate reasoning without showing any worked examples." },
   { id: "reasoning-extraction", term: "Reasoning extraction", definition: "The first Zero-shot-CoT model call, which continues a question and a reasoning cue with written working." },
   { id: "answer-extraction", term: "Answer extraction", definition: "Prompting for a final answer in the required format. In Zero-shot-CoT, this call includes the original prompt and the generated working." },

@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.843
+A model with sixty-five billion weights is expensive
+to fine-tune.
+
+00:00:04.243 --> 00:00:10.085
+The QLoRA paper reports that conventional sixteen-bit
+training needs over seven hundred and eighty
+
+00:00:10.085 --> 00:00:11.755
+gigabytes of GPU memory.
+
+00:00:12.155 --> 00:00:16.682
+The authors fine-tuned that size of model on one
+forty-eight gigabyte GPU.
+
+00:00:17.082 --> 00:00:21.552
+Follow this layer from left to right. The same input
+goes down two paths.
+
+00:00:21.952 --> 00:00:28.389
+The upper path uses the pretrained weights. The lower
+path uses two small matrices called a low-rank
+
+00:00:28.389 --> 00:00:28.767
+adapter.
+
+00:00:29.167 --> 00:00:35.132
+Add the two results. During training, the base
+weights stay fixed and the adapter learns from the
+
+00:00:35.132 --> 00:00:35.483
+loss.
+
+00:00:35.883 --> 00:00:39.053
+Four bits give each weight a choice of sixteen
+values.
+
+00:00:39.453 --> 00:00:44.190
+NormalFloat puts more of those choices near zero,
+where the bell curve is tallest.
+
+00:00:44.590 --> 00:00:50.461
+Each block of sixty-four weights stores its own
+scale. The layer reconstructs approximate weights in
+
+00:00:50.461 --> 00:00:52.809
+BF16 when it needs to multiply.
+
+00:00:53.209 --> 00:00:57.435
+One thirty-two-bit scale per sixty-four weights costs
+half a bit per weight.
+
+00:00:57.835 --> 00:01:03.855
+Store those scales in eight bits, and share one
+thirty-two-bit scale across each group of two hundred
+
+00:01:03.855 --> 00:01:04.918
+and fifty-six scales.
+
+00:01:05.318 --> 00:01:12.485
+That brings the overhead down to about 0.127 bits per
+weight, saving roughly three gigabytes at sixty-five
+
+00:01:12.485 --> 00:01:13.328
+billion weights.
+
+00:01:13.728 --> 00:01:18.140
+A batch with long sequences can briefly push GPU
+memory over the limit.
+
+00:01:18.540 --> 00:01:25.123
+Unified memory can move optimizer state into system
+RAM and bring it back when the optimizer needs it.
+
+00:01:25.523 --> 00:01:30.051
+The frozen weights and the adapters still do the
+layer computation on the GPU.
+
+00:01:30.451 --> 00:01:41.283
+On the paper’s five-shot MMLU tests, four-bit QLoRA
+averaged 53.1%, versus 53.0% for sixteen-bit LoRA.
+
+00:01:41.683 --> 00:01:50.031
+Guanaco sixty-five B scored 99.3% of ChatGPT’s score
+on the Vicuna prompts, as judged by GPT-4.
+
+00:01:50.431 --> 00:01:54.692
+That comparison uses a particular set of prompts and
+a particular judge.
+
+00:01:55.092 --> 00:02:00.885
+Store the model compactly, reconstruct weights for
+arithmetic, and train the small adapter.
