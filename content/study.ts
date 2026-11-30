@@ -15,9 +15,9 @@ export const keyIdeas: Record<string, string[]> = {
     "The reversed model held up well on long test sentences. Attention gives the decoder a more direct path to source details.",
   ],
   "04-bahdanau-attention": [
-    "Each output word gets its own weighted mix of the input vectors.",
-    "The weights are positive and sum to 1, so the model can look at more than one input word.",
-    "Long sentences no longer have to fit through one fixed summary.",
+    "A bidirectional encoder concatenates its forward and backward states at each source position.",
+    "At each target step, the previous decoder state helps score the source annotations. Softmax makes the scores positive weights that sum to 1.",
+    "The weighted sum gives the decoder a fresh context. The translation loss trains the alignment network jointly with the encoder and decoder.",
   ],
   "05-transformer": [
     "Self-attention compares a query with every key, then mixes the values.",
