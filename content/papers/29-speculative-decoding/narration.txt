@@ -1,0 +1,27 @@
+# Can a language model write ahead?
+A large language model usually generates one token at a time.
+Each new token becomes part of the input for the next step, so the expensive calls form a chain.
+Can we shorten that chain while keeping the same probabilities for every possible continuation?
+# Setup · Two models, one output
+Imagine the prefix, “The sky”.
+A small draft model samples three proposed tokens in sequence. In this toy example, it proposes “is”, then “very”, then “blue”.
+Call the draft model's probabilities Q, and the target model's probabilities P.
+The target model still determines the distribution of the final text.
+# 1 · Verify several positions together
+The guesses supply the missing inputs. The target can now score the original prefix and each extended prefix together.
+That gives us three sets of probabilities for the proposed tokens, plus one more set for a possible bonus token.
+The probability calculations happen in parallel. The decisions to keep the tokens are made in order, from left to right.
+# 2 · Correct the first rejection
+For each proposed token, divide the target probability by the draft probability and cap the result at one.
+Accept the token with that probability. Here, suppose “is” passes, and “very” fails.
+The later guess depended on “very”, so discard it as well.
+To replace “very”, draw from the positive part of P minus Q, normalized to sum to one.
+Accepted guesses already contribute the overlap of the two distributions. The correction fills exactly the probability mass the target still needs.
+If all guesses pass, draw a bonus token directly from the target at the end of the draft.
+# 3 · Cheap drafts can cut latency
+Every round emits at least one token. Better agreement usually lets a round emit more, but each extra guess costs time.
+On one TPU version four, with batch size one, the paper used a seventy-seven million parameter draft and an eleven billion parameter target.
+Compared with standard T five X, English to German translation was two point six times as fast at temperature one, and three point four times as fast with greedy decoding.
+The corresponding summarization speedups were two point three and three point one times.
+# Lesson · Draft cheaply, verify exactly
+When verification can run in parallel, a cheap draft can buy speed while preserving the target model's output distribution.
