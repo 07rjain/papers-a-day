@@ -10,9 +10,9 @@ export const keyIdeas: Record<string, string[]> = {
     "Fit log counts with target and context vectors plus biases, downweighting rarely observed pairs.",
   ],
   "03-seq2seq": [
-    "An encoder reads the input into one fixed-size vector.",
-    "A decoder writes the output one word at a time, and the two sequences can differ in length.",
-    "That single vector is a bottleneck, especially for long sentences.",
+    "The encoder compresses the source into a fixed-size state. The decoder uses that state to generate tokens until EOS.",
+    "Reversing the source shortens some early source-to-target dependencies. The target stays in its original order.",
+    "The reversed model held up well on long test sentences. Attention gives the decoder a more direct path to source details.",
   ],
   "04-bahdanau-attention": [
     "Each output word gets its own weighted mix of the input vectors.",
