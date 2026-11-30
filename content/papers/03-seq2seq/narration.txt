@@ -1,0 +1,21 @@
+# Can one vector carry a whole sentence?
+How can a neural network translate a sentence when it has no idea how many words the translation will need?
+Sutskever, Vinyals, and Le built a reader and a writer, connected by one fixed-size memory.
+# Setup · Read, remember, write
+The reader is an encoder L S T M. It takes one source word at a time, updating its state with every word.
+Here is a toy example. The same memory gets updated for each token, including the source end marker.
+The final state becomes the starting state of another L S T M, the decoder. The paper's model used eight thousand numbers to represent a sentence.
+# 1 · A decoder can choose when to stop
+The decoder predicts a distribution over the next word, conditioned on the source summary and the words already written.
+Multiply those next-word probabilities to score the whole translation. The decoder can write more words than it read, and it finishes when it emits the end token.
+Greedy decoding keeps one prefix. Beam search keeps several, so a less likely first word can survive and lead to a better complete translation.
+# 2 · Reverse the source words
+In the toy alignment below, the first source word maps to the first target word. In forward order the encoder reads it early, far from the first output.
+Now flip the source words and keep the target order. The first source word moves close to its translation, even though the average gap stays the same.
+The authors proposed that these shorter connections helped training. In section three point three, test perplexity fell from five point eight to four point seven.
+# 3 · Direct translation beats the baseline
+On W M T fourteen English to French, the five-model ensemble scored thirty-four point eight one BLEU. The phrase-based baseline scored thirty-three point three zero.
+Using the ensemble to rerank the baseline's thousand candidates raised BLEU to thirty-six point five. That result still relies on the baseline to generate candidates.
+# Lesson · The connection matters
+The reversed model held up surprisingly well on long sentences. But every detail still passes through a summary whose size stays fixed as the input grows.
+Bahdanau attention gives each decoding step access to a different mix of source states. The lesson is to design the path that information takes from input to output.

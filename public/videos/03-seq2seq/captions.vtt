@@ -1,0 +1,99 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.002
+How can a neural network translate a sentence when it
+has no idea how many words the translation will need?
+
+00:00:06.402 --> 00:00:12.614
+Sutskever, Vinyals, and Le built a reader and a
+writer, connected by one fixed-size memory.
+
+00:00:13.014 --> 00:00:19.539
+The reader is an encoder L S T M. It takes one source
+word at a time, updating its state with every word.
+
+00:00:19.939 --> 00:00:25.987
+Here is a toy example. The same memory gets updated
+for each token, including the source end marker.
+
+00:00:26.387 --> 00:00:33.085
+The final state becomes the starting state of another
+L S T M, the decoder. The paper's model used eight
+
+00:00:33.085 --> 00:00:35.095
+thousand numbers to represent a sentence.
+
+00:00:35.495 --> 00:00:40.990
+The decoder predicts a distribution over the next
+word, conditioned on the source summary and the words
+
+00:00:40.990 --> 00:00:41.636
+already written.
+
+00:00:42.036 --> 00:00:47.454
+Multiply those next-word probabilities to score the
+whole translation. The decoder can write more words
+
+00:00:47.454 --> 00:00:51.789
+than it read, and it finishes when it emits the end
+token.
+
+00:00:52.189 --> 00:00:58.902
+Greedy decoding keeps one prefix. Beam search keeps
+several, so a less likely first word can survive and
+
+00:00:58.902 --> 00:01:01.140
+lead to a better complete translation.
+
+00:01:01.540 --> 00:01:07.654
+In the toy alignment below, the first source word
+maps to the first target word. In forward order the
+
+00:01:07.654 --> 00:01:10.549
+encoder reads it early, far from the first output.
+
+00:01:10.949 --> 00:01:17.216
+Now flip the source words and keep the target order.
+The first source word moves close to its translation,
+
+00:01:17.216 --> 00:01:19.854
+even though the average gap stays the same.
+
+00:01:20.254 --> 00:01:25.388
+The authors proposed that these shorter connections
+helped training. In section three point three, test
+
+00:01:25.388 --> 00:01:28.811
+perplexity fell from five point eight to four point
+seven.
+
+00:01:29.211 --> 00:01:36.642
+On W M T fourteen English to French, the five-model
+ensemble scored thirty-four point eight one BLEU. The
+
+00:01:36.642 --> 00:01:39.532
+phrase-based baseline scored thirty-three point three
+zero.
+
+00:01:39.932 --> 00:01:46.114
+Using the ensemble to rerank the baseline's thousand
+candidates raised BLEU to thirty-six point five. That
+
+00:01:46.114 --> 00:01:49.592
+result still relies on the baseline to generate
+candidates.
+
+00:01:49.992 --> 00:01:56.209
+The reversed model held up surprisingly well on long
+sentences. But every detail still passes through a
+
+00:01:56.209 --> 00:01:59.500
+summary whose size stays fixed as the input grows.
+
+00:01:59.900 --> 00:02:05.819
+Bahdanau attention gives each decoding step access to
+a different mix of source states. The lesson is to
+
+00:02:05.819 --> 00:02:09.107
+design the path that information takes from input to
+output.
