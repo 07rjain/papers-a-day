@@ -1,0 +1,23 @@
+# Hook
+How can a translator connect words across a sentence without reading them one by one?
+Consider the sentence, cats chase mice. To represent the word chase, it helps to know both who is chasing and what is being chased.
+The Transformer lets a token gather that information directly. Here is a toy example using the encoder.
+# Setup
+Bahdanau attention let a recurrent decoder look back at recurrent encoder states. The Transformer replaces the recurrent layers with attention and position-wise feed-forward networks.
+The original translator stacks six encoder layers and six decoder layers. The encoder represents the source. The decoder generates the target and can attend to the encoder's output.
+# 1. Compare keys, mix values
+Each input is projected into a query, a key, and a value. Start with the query for chase.
+Take its dot product with each key, including its own. Divide each score by the square root of the key dimension. This keeps large dot products from saturating the softmax.
+Softmax turns the scores into weights that sum to one. Multiply each value by its weight and add them to get the output for chase.
+Every encoder position can do this in parallel. In decoder self-attention, a mask prevents a query from seeing future target positions.
+# 2. Run several heads
+Each head has its own learned projections for queries, keys, and values. The base model runs eight heads in parallel, with sixty-four dimensions per key.
+In this toy diagram, one head gives cats the most weight. Another gives mice the most weight. The model concatenates the outputs and projects them back into one vector.
+# 3. Add position
+Without a position signal, reordering the encoder inputs just reorders the corresponding outputs. To make order available, the authors add sine and cosine signals to token embeddings at the bottom of both stacks.
+Each pair of channels uses a different frequency. Now the same word can enter the network with a different vector at a different position.
+# 4. Measure translation quality
+On W M T twenty fourteen, the big Transformer reached twenty-eight point four BLEU for English to German after three and a half days on eight P one hundred GPUs.
+For English to French, the abstract and Table Two report forty-one point eight. Section six point one gives forty-one point zero.
+# Lesson
+Let tokens exchange information directly, then give the model a separate signal for where each token belongs.
