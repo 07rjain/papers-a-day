@@ -1,5 +1,7 @@
 import type { PaperMeta } from "@/content/types";
 
+const video = "/videos/02-glove";
+
 export const meta = {
   number: 2,
   slug: "02-glove",
@@ -8,25 +10,23 @@ export const meta = {
   year: 2014,
   url: "https://aclanthology.org/D14-1162/",
   sent: "2026-10-31",
-  hook: "Count how often words appear together, then use ratios — not raw counts — to see which words actually separate two meanings.",
+  hook: "Water goes with both ice and steam. What can the words “solid” and “gas” tell us that “water” can’t?",
+  abstract: "GloVe learns word vectors by fitting the logarithms of observed word–word co-occurrence counts. The authors use ratios of context probabilities to motivate why differences between word vectors can encode relationships. Their weighted regression trains on nonzero entries of a global co-occurrence matrix and is evaluated on word analogies, word similarity, and named entity recognition.",
+  video: { src: video + "/explainer.mp4", poster: video + "/poster.jpg", captions: video + "/captions.vtt" },
   explanation: [
     [
-      "Today's paper is ",
-      {
-        text: "GloVe: Global Vectors for Word Representation",
-        href: "https://aclanthology.org/D14-1162/",
-      },
-      " by Pennington, Socher and Manning (Stanford, 2014). It's a natural next step after word2vec.",
+      { text: "Word2Vec (#01)", href: "/papers/01-word2vec" },
+      " learns from individual windows by predicting words from their neighbors or neighbors from a word. GloVe scans local windows too, then pools the observations into a table. Each cell records how often a context word appeared near a target, with more weight for closer neighbors. Dividing each cell by its row total gives a context probability.",
     ],
     [
-      "Word2vec learned word vectors by sliding a small window over text and making one tiny guess at a time. GloVe goes about it differently. First it counts, across all the text, how often every pair of words appears near each other. Then it learns vectors so that multiplying two words' vectors together predicts how often those words show up together. You end up with the same kind of word map, with similar words close together, but it's learned from the overall counts rather than one window at a time.",
+      "To compare ice and steam, divide the two probabilities for the same context word. The paper reports 8.9 for solid and 0.085 for gas. Water is relatively frequent around both, so its ratio, 1.36, is much closer to one. Taking logs turns a ratio into a difference. That motivates encoding contrasts as vector offsets. In training, GloVe fits a dot product plus two biases to the log of each observed count, giving rare pairs less weight.",
     ],
     [
-      'The clever part is comparing words through ratios. Take ice and steam. "Solid" appears far more often near ice than near steam, and "gas" is the other way round. "Water" is common around both, so its ratio comes out close to 1. GloVe gets its meaning from those ratios.',
+      "GloVe represents each word type with a fixed vector. ",
+      { text: "Seq2seq (#03)", href: "/papers/03-seq2seq" },
+      " uses learned word representations in a different setting: a recurrent encoder reads tokens in order and builds a representation of the whole input sequence for a decoder.",
     ],
   ],
-  question:
-    'In your own words, why does the ratio for "water" come out close to 1, and what does that tell us about whether water helps tell ice and steam apart?',
-  answer:
-    "Water appears often near both ice and steam, so P(water|ice) ≈ P(water|steam) and the ratio ≈ 1. A ratio near 1 means that word carries no information that separates the two. It's related to both (or to neither, like \"fashion\"). Words with ratios far from 1, like solid (large) or gas (small), are the ones that tell ice and steam apart.",
+  question: "If you rebuilt Table 1 from a corpus about video games, which new context word might distinguish ice from steam, and why?",
+  answer: "For example, “launcher” might appear disproportionately near “steam” because of the gaming platform. That would push its ice-to-steam ratio below one. The ratio reflects how the words are used in that corpus, so it can reveal a different contrast from the one about phases of water.",
 } satisfies PaperMeta;
