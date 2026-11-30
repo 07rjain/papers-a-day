@@ -1,6 +1,8 @@
 import type { PaperMeta } from "@/content/types";
 
-export const meta = {
+const video = "/videos/01-word2vec";
+
+export const meta: PaperMeta = {
   number: 1,
   slug: "01-word2vec",
   title: "Efficient Estimation of Word Representations in Vector Space",
@@ -8,23 +10,14 @@ export const meta = {
   year: 2013,
   url: "https://arxiv.org/abs/1301.3781",
   sent: "2026-10-28",
-  hook: "Words that show up in similar places end up with similar vectors, which is why king − man + woman lands near queen.",
+  hook: "Predicting words from nearby text learns a vector space where some relationships can be expressed as arithmetic.",
+  abstract: "The paper introduces Continuous Bag of Words (CBOW) and Skip-gram, two inexpensive models for learning word vectors from large corpora. It compares the resulting vectors with those from earlier neural language models on semantic and syntactic analogy tasks, and measures training cost as the models scale.",
+  video: { src: video + "/explainer.mp4", poster: video + "/poster.jpg", captions: video + "/captions.vtt" },
   explanation: [
-    [
-      "The reading path starts with ",
-      {
-        text: "Efficient Estimation of Word Representations in Vector Space",
-        href: "https://arxiv.org/abs/1301.3781",
-      },
-      " by Mikolov and others, from 2013. It's short, the idea is simple, and a lot of modern AI, including ChatGPT, builds on it.",
-    ],
-    [
-      'The paper shows that a computer can learn what a word means just from the words that tend to appear near it. Each word becomes a list of numbers, called a vector, and words used in similar places end up with similar numbers. The best-known example is that "king" minus "man" plus "woman" comes out very close to "queen".',
-    ],
-    ["When you have time, skim the abstract and Section 3."],
+    ["A sentence supplies its own training examples. CBOW averages vectors for the words around a blank and predicts the missing word. Skip-gram starts with the center word and predicts each neighbor separately. Both learn a reusable list of numbers for each word in the vocabulary. Words that occur in similar contexts can learn vectors that point in similar directions."],
+    ["Some relationships also show up as similar offsets. To try king − man + woman, take the displacement from man to woman and apply it to king. The analogy test looks for the candidate whose vector points most nearly in the same direction as the result. Some relationships transfer this way, and the paper measures how often the top answer exactly matches the expected word."],
+    ["The window also supplies evidence for ", { text: "GloVe (#02)", href: "/papers/02-glove" }, ", which aggregates co-occurrence counts across the corpus and fits word vectors to those counts. ", { text: "Seq2seq (#03)", href: "/papers/03-seq2seq" }, " uses a related idea at a different scale. Its encoder produces a vector for the whole input sequence, which the decoder uses to generate an output sequence."],
   ],
-  question:
-    'Why would "dog" and "puppy" end up with similar vectors when nobody ever told the model they\'re related? Put it in your own words.',
-  answer:
-    'Both words show up around the same neighbouring words ("bark", "walk", "pet", "leash", "cute"). Training pushes each word\'s vector to predict its neighbours, so words with similar neighbours get pushed towards similar vectors. Their similarity comes from shared context and nobody labels it ("you shall know a word by the company it keeps").',
-} satisfies PaperMeta;
+  question: "If the training text uses bank near both river and loan, what might a single vector for bank capture? How would you test that prediction?",
+  answer: "The same vector receives training signals from both senses, and their relative frequency can influence its direction. Compare its nearest neighbors after training on corpora with different proportions of the two senses.",
+};

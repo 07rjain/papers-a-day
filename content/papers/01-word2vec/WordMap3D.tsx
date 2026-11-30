@@ -19,20 +19,24 @@ const WORDS = [
   { w: "kitten", p: [2.4, 0.15, -1.15] },
 ];
 
-const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const cosine = (a: number[], b: number[]) =>
+  (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b));
 const find = (w: string) => WORDS.find((word) => word.w === w)!;
 
 export function WordMap3D() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const reduced = useReducedMotion();
+  const [unavailable, setUnavailable] = useState(false);
   const [selected, setSelected] = useState("king");
   const [a, setA] = useState("king");
   const [b, setB] = useState("man");
   const [c, setC] = useState("woman");
   const selectedRef = useRef(selected);
   const analogyRef = useRef({ a, b, c });
-  selectedRef.current = selected;
-  analogyRef.current = { a, b, c };
+  useEffect(() => {
+    selectedRef.current = selected;
+    analogyRef.current = { a, b, c };
+  }, [selected, a, b, c]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -41,7 +45,13 @@ export function WordMap3D() {
     let cleanup = () => {};
     import("three").then((THREE) => {
       if (dead) return;
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      } catch {
+        setUnavailable(true);
+        return;
+      }
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
       const resize = () => {
         const w = canvas.clientWidth || 700;
@@ -57,12 +67,14 @@ export function WordMap3D() {
       const dir = new THREE.DirectionalLight(0xffffff, 0.7);
       dir.position.set(3, 5, 4);
       scene.add(dir);
+      const observer = new ResizeObserver(resize);
+      observer.observe(canvas);
       resize();
 
       const meshes = WORDS.map((word) => {
         const mesh = new THREE.Mesh(
           new THREE.SphereGeometry(0.13, 18, 12),
-          new THREE.MeshStandardMaterial({ color: 0x8aa0b8, roughness: 0.4 }),
+          new THREE.MeshStandardMaterial({ color: 0x62d7f3, roughness: 0.4 }),
         );
         mesh.position.set(word.p[0], word.p[1], word.p[2]);
         mesh.userData.word = word.w;
@@ -85,13 +97,16 @@ export function WordMap3D() {
         return mesh;
       });
 
-      const lineMat = new THREE.LineBasicMaterial({ color: 0xfacc15 });
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xa9e77a });
       const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
       const line = new THREE.Line(lineGeo, lineMat);
-      scene.add(line);
+      const sourceGeo = lineGeo.clone();
+      const sourceLine = new THREE.Line(sourceGeo, lineMat);
+      scene.add(line, sourceLine);
+      line.frustumCulled = sourceLine.frustumCulled = false;
       const result = new THREE.Mesh(
         new THREE.SphereGeometry(0.16, 16, 12),
-        new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.9 }),
+        new THREE.MeshBasicMaterial({ color: 0xa9e77a, transparent: true, opacity: 0.9 }),
       );
       scene.add(result);
 
@@ -135,14 +150,17 @@ export function WordMap3D() {
         const B = find(bb).p;
         const C = find(cc).p;
         const R = [A[0] - B[0] + C[0], A[1] - B[1] + C[1], A[2] - B[2] + C[2]];
-        (lineGeo.attributes.position as THREE.BufferAttribute).setXYZ(0, C[0], C[1], C[2]);
+        sourceGeo.attributes.position.setXYZ(0, B[0], B[1], B[2]);
+        sourceGeo.attributes.position.setXYZ(1, C[0], C[1], C[2]);
+        sourceGeo.attributes.position.needsUpdate = true;
+        lineGeo.attributes.position.setXYZ(0, A[0], A[1], A[2]);
         (lineGeo.attributes.position as THREE.BufferAttribute).setXYZ(1, R[0], R[1], R[2]);
         (lineGeo.attributes.position as THREE.BufferAttribute).needsUpdate = true;
         result.position.set(R[0], R[1], R[2]);
         for (const mesh of meshes) {
           const mat = mesh.material as THREE.MeshStandardMaterial;
           const word = String(mesh.userData.word);
-          mat.color.set(word === focus.w ? 0xfacc15 : word === aa || word === bb || word === cc ? 0x7eb0f0 : 0x8aa0b8);
+          mat.color.set(word === focus.w ? 0xa9e77a : word === aa || word === bb || word === cc ? 0xbca4ff : 0x62d7f3);
         }
         renderer.render(scene, camera);
         raf = requestAnimationFrame(loop);
@@ -155,6 +173,15 @@ export function WordMap3D() {
         canvas.removeEventListener("pointerdown", down);
         canvas.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
+        observer.disconnect();
+        scene.traverse((object) => {
+          if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
+            object.geometry.dispose();
+          }
+          if (object instanceof THREE.Sprite) object.material.map?.dispose();
+          if (object instanceof THREE.Mesh || object instanceof THREE.Sprite) object.material.dispose();
+        });
+        lineMat.dispose();
         renderer.dispose();
       };
     });
@@ -166,24 +193,29 @@ export function WordMap3D() {
 
   const focus = find(selected);
   const nearest = WORDS.filter((word) => word.w !== selected)
-    .map((word) => ({ w: word.w, d: dist(focus.p, word.p) }))
-    .sort((p, q) => p.d - q.d)
+    .map((word) => ({ w: word.w, d: cosine(focus.p, word.p) }))
+    .sort((p, q) => q.d - p.d)
     .slice(0, 3);
   const A = find(a).p;
   const B = find(b).p;
   const C = find(c).p;
   const R = [A[0] - B[0] + C[0], A[1] - B[1] + C[1], A[2] - B[2] + C[2]];
   const landed = WORDS.filter((word) => word.w !== a && word.w !== b && word.w !== c)
-    .map((word) => ({ w: word.w, d: dist(R, word.p) }))
-    .sort((p, q) => p.d - q.d)[0];
+    .map((word) => ({ w: word.w, d: cosine(R, word.p) }))
+    .sort((p, q) => q.d - p.d)[0];
 
   return (
     <div>
       <VizNote>
-        Toy 3D layout for teaching, with the same clusters as the flat map on this page. Real word2vec
-        vectors have about 300 dimensions. The yellow sphere is the analogy result, not a stored word.
+        Toy 3D vectors. The green segments show the same offset at two starting points. The green sphere marks the result.
       </VizNote>
       <div className="viz-controls">
+        <label>
+          Compare neighbors
+          <select value={selected} onChange={(event) => setSelected(event.target.value)}>
+            {WORDS.map((word) => <option key={word.w}>{word.w}</option>)}
+          </select>
+        </label>
         <label>
           Start
           <select value={a} onChange={(event) => setA(event.target.value)}>
@@ -209,10 +241,11 @@ export function WordMap3D() {
           </select>
         </label>
       </div>
-      <canvas ref={canvasRef} className="lora-canvas" />
-      <p className="viz-note">
-        Click a word. Nearest to {selected}: {nearest.map((item) => item.w).join(", ")}. {a} − {b} + {c}{" "}
-        lands nearest {landed.w}.
+      {unavailable ? <VizNote>3D requires WebGL. The controls and cosine results are still available.</VizNote> :
+        <canvas ref={canvasRef} className="lora-canvas" role="img" aria-label="Toy word vectors and analogy offsets" />}
+      <p className="viz-note" aria-live="polite">
+        Nearest to {selected} by cosine: {nearest.map((item) => item.w).join(", ")}. {a} − {b} + {c}{" "}
+        lands nearest {landed.w} by cosine. Result coordinates [{R.map((value) => value.toFixed(2)).join(", ")}].
       </p>
     </div>
   );

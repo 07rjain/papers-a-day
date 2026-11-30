@@ -103,7 +103,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
       {paper.video && recap}
 
       <section className="question" aria-labelledby="question-heading">
-        <h2 id="question-heading">Question for today</h2>
+        <h2 id="question-heading">{paper.slug === "01-word2vec" ? "Open question" : "Question for today"}</h2>
         <p>{paper.question}</p>
       </section>
 

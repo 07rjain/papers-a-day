@@ -1,0 +1,99 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.458
+Why should subtracting man from king, and adding
+woman, lead to queen?
+
+00:00:04.858 --> 00:00:11.337
+A word vector is a list of numbers. The puzzle is how
+to learn those numbers from ordinary text, so that a
+
+00:00:11.337 --> 00:00:13.693
+direction in the space can represent a relationship.
+
+00:00:14.093 --> 00:00:20.409
+Here is a toy sentence. The center word is puppy, and
+the window includes two words on either side.
+
+00:00:20.809 --> 00:00:26.471
+Slide the window one step and loves becomes the
+center. The same sentence now gives us a different
+
+00:00:26.471 --> 00:00:27.729
+set of training examples.
+
+00:00:28.129 --> 00:00:33.304
+The words in the window supply the supervision
+automatically. Every new sentence gives the model
+
+00:00:33.304 --> 00:00:35.373
+more of these small prediction problems.
+
+00:00:35.773 --> 00:00:42.738
+Continuous bag of words, or C B O W, combines the
+vectors of the surrounding words and predicts the
+
+00:00:42.738 --> 00:00:46.037
+center. The projection treats all those context
+positions alike.
+
+00:00:46.437 --> 00:00:51.909
+Skip-gram reverses the direction. Start with the
+center word and predict each surrounding word
+
+00:00:51.909 --> 00:00:52.300
+separately.
+
+00:00:52.700 --> 00:00:58.488
+Words that appear in similar contexts face similar
+prediction problems. With repeated updates, their
+
+00:00:58.488 --> 00:01:02.208
+learned vectors can end up pointing in similar
+directions.
+
+00:01:02.608 --> 00:01:07.484
+Put four toy word vectors on a map. The arrow from
+man to woman is a difference vector.
+
+00:01:07.884 --> 00:01:14.649
+Apply the same arrow to king. The endpoint lies near
+queen. In the paper, the search compares cosine
+
+00:01:14.649 --> 00:01:18.032
+similarity, which measures agreement in direction
+from the origin.
+
+00:01:18.432 --> 00:01:23.685
+The authors tested meaning relationships, like
+capitals and countries, and grammatical
+
+00:01:23.685 --> 00:01:28.939
+relationships, like comparative adjectives. They
+counted only an exact top answer.
+
+00:01:29.339 --> 00:01:35.991
+On the same three hundred and twenty million training
+words and at the same vector size, skip-gram reached
+
+00:01:35.991 --> 00:01:40.426
+fifty-five percent on meaning analogies, versus
+twenty-four for C B O W.
+
+00:01:40.826 --> 00:01:47.630
+On grammatical analogies the order flipped. C B O W
+got sixty-four percent and skip-gram got fifty-nine.
+
+00:01:48.030 --> 00:01:55.590
+In a separate experiment, a single pass of C B O W
+over one point six billion words took zero point six
+
+00:01:55.590 --> 00:01:58.339
+days and scored thirty-six point one percent overall.
+
+00:01:58.739 --> 00:02:04.411
+The window defines what the model must predict. The
+learned geometry lets us test what those predictions
+
+00:02:04.411 --> 00:02:05.078
+taught it.

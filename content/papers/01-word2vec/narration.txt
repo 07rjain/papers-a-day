@@ -1,0 +1,26 @@
+# How can words become arithmetic?
+Why should subtracting man from king, and adding woman, lead to queen?
+A word vector is a list of numbers. The puzzle is how to learn those numbers from ordinary text, so that a direction in the space can represent a relationship.
+
+# Setup · A window supplies the examples
+Here is a toy sentence. The center word is puppy, and the window includes two words on either side.
+Slide the window one step and loves becomes the center. The same sentence now gives us a different set of training examples.
+The words in the window supply the supervision automatically. Every new sentence gives the model more of these small prediction problems.
+
+# 1 · Two ways to predict
+Continuous bag of words, or C B O W, combines the vectors of the surrounding words and predicts the center. The projection treats all those context positions alike.
+Skip-gram reverses the direction. Start with the center word and predict each surrounding word separately.
+Words that appear in similar contexts face similar prediction problems. With repeated updates, their learned vectors can end up pointing in similar directions.
+
+# 2 · Some offsets carry across word pairs
+Put four toy word vectors on a map. The arrow from man to woman is a difference vector.
+Apply the same arrow to king. The endpoint lies near queen. In the paper, the search compares cosine similarity, which measures agreement in direction from the origin.
+The authors tested meaning relationships, like capitals and countries, and grammatical relationships, like comparative adjectives. They counted only an exact top answer.
+
+# 3 · Simpler models made scale practical
+On the same three hundred and twenty million training words and at the same vector size, skip-gram reached fifty-five percent on meaning analogies, versus twenty-four for C B O W.
+On grammatical analogies the order flipped. C B O W got sixty-four percent and skip-gram got fifty-nine.
+In a separate experiment, a single pass of C B O W over one point six billion words took zero point six days and scored thirty-six point one percent overall.
+
+# Lesson · Prediction turns context into geometry
+The window defines what the model must predict. The learned geometry lets us test what those predictions taught it.
