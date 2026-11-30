@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.423
+How can a translator connect words across a sentence
+without reading them one by one?
+
+00:00:04.823 --> 00:00:10.632
+Consider the sentence, cats chase mice. To represent
+the word chase, it helps to know both who is chasing
+
+00:00:10.632 --> 00:00:12.161
+and what is being chased.
+
+00:00:12.561 --> 00:00:18.830
+The Transformer lets a token gather that information
+directly. Here is a toy example using the encoder.
+
+00:00:19.230 --> 00:00:25.754
+Bahdanau attention let a recurrent decoder look back
+at recurrent encoder states. The Transformer replaces
+
+00:00:25.754 --> 00:00:29.668
+the recurrent layers with attention and position-wise
+feed-forward networks.
+
+00:00:30.068 --> 00:00:35.628
+The original translator stacks six encoder layers and
+six decoder layers. The encoder represents the
+
+00:00:35.628 --> 00:00:40.447
+source. The decoder generates the target and can
+attend to the encoder's output.
+
+00:00:40.847 --> 00:00:46.687
+Each input is projected into a query, a key, and a
+value. Start with the query for chase.
+
+00:00:47.087 --> 00:00:54.006
+Take its dot product with each key, including its
+own. Divide each score by the square root of the key
+
+00:00:54.006 --> 00:00:57.466
+dimension. This keeps large dot products from
+saturating the softmax.
+
+00:00:57.866 --> 00:01:03.451
+Softmax turns the scores into weights that sum to
+one. Multiply each value by its weight and add them
+
+00:01:03.451 --> 00:01:05.215
+to get the output for chase.
+
+00:01:05.615 --> 00:01:12.608
+Every encoder position can do this in parallel. In
+decoder self-attention, a mask prevents a query from
+
+00:01:12.608 --> 00:01:14.253
+seeing future target positions.
+
+00:01:14.653 --> 00:01:21.316
+Each head has its own learned projections for
+queries, keys, and values. The base model runs eight
+
+00:01:21.316 --> 00:01:24.452
+heads in parallel, with sixty-four dimensions per
+key.
+
+00:01:24.852 --> 00:01:31.606
+In this toy diagram, one head gives cats the most
+weight. Another gives mice the most weight. The model
+
+00:01:31.606 --> 00:01:35.162
+concatenates the outputs and projects them back into
+one vector.
+
+00:01:35.562 --> 00:01:41.073
+Without a position signal, reordering the encoder
+inputs just reorders the corresponding outputs. To
+
+00:01:41.073 --> 00:01:48.159
+make order available, the authors add sine and cosine
+signals to token embeddings at the bottom of both
+
+00:01:48.159 --> 00:01:48.553
+stacks.
+
+00:01:48.953 --> 00:01:54.835
+Each pair of channels uses a different frequency. Now
+the same word can enter the network with a different
+
+00:01:54.835 --> 00:01:56.383
+vector at a different position.
+
+00:01:56.783 --> 00:02:02.802
+On W M T twenty fourteen, the big Transformer reached
+twenty-eight point four BLEU for English to German
+
+00:02:02.802 --> 00:02:06.815
+after three and a half days on eight P one hundred
+GPUs.
+
+00:02:07.215 --> 00:02:13.305
+For English to French, the abstract and Table Two
+report forty-one point eight. Section six point one
+
+00:02:13.305 --> 00:02:14.738
+gives forty-one point zero.
+
+00:02:15.138 --> 00:02:21.486
+Let tokens exchange information directly, then give
+the model a separate signal for where each token
+
+00:02:21.486 --> 00:02:21.883
+belongs.
