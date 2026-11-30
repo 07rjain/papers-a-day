@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.866
+A large language model usually generates one token at
+a time.
+
+00:00:04.266 --> 00:00:10.385
+Each new token becomes part of the input for the next
+step, so the expensive calls form a chain.
+
+00:00:10.785 --> 00:00:16.404
+Can we shorten that chain while keeping the same
+probabilities for every possible continuation?
+
+00:00:16.804 --> 00:00:19.265
+Imagine the prefix, “The sky”.
+
+00:00:19.665 --> 00:00:26.581
+A small draft model samples three proposed tokens in
+sequence. In this toy example, it proposes “is”, then
+
+00:00:26.581 --> 00:00:27.734
+“very”, then “blue”.
+
+00:00:28.134 --> 00:00:33.242
+Call the draft model's probabilities Q, and the
+target model's probabilities P.
+
+00:00:33.642 --> 00:00:37.613
+The target model still determines the distribution of
+the final text.
+
+00:00:38.013 --> 00:00:43.945
+The guesses supply the missing inputs. The target can
+now score the original prefix and each extended
+
+00:00:43.945 --> 00:00:44.642
+prefix together.
+
+00:00:45.042 --> 00:00:51.155
+That gives us three sets of probabilities for the
+proposed tokens, plus one more set for a possible
+
+00:00:51.155 --> 00:00:51.834
+bonus token.
+
+00:00:52.234 --> 00:00:58.126
+The probability calculations happen in parallel. The
+decisions to keep the tokens are made in order, from
+
+00:00:58.126 --> 00:00:59.165
+left to right.
+
+00:00:59.565 --> 00:01:04.896
+For each proposed token, divide the target
+probability by the draft probability and cap the
+
+00:01:04.896 --> 00:01:05.962
+result at one.
+
+00:01:06.362 --> 00:01:11.877
+Accept the token with that probability. Here, suppose
+“is” passes, and “very” fails.
+
+00:01:12.277 --> 00:01:15.818
+The later guess depended on “very”, so discard it as
+well.
+
+00:01:16.218 --> 00:01:22.406
+To replace “very”, draw from the positive part of P
+minus Q, normalized to sum to one.
+
+00:01:22.806 --> 00:01:28.797
+Accepted guesses already contribute the overlap of
+the two distributions. The correction fills exactly
+
+00:01:28.797 --> 00:01:31.792
+the probability mass the target still needs.
+
+00:01:32.192 --> 00:01:37.336
+If all guesses pass, draw a bonus token directly from
+the target at the end of the draft.
+
+00:01:37.736 --> 00:01:43.911
+Every round emits at least one token. Better
+agreement usually lets a round emit more, but each
+
+00:01:43.911 --> 00:01:45.363
+extra guess costs time.
+
+00:01:45.763 --> 00:01:52.285
+On one TPU version four, with batch size one, the
+paper used a seventy-seven million parameter draft
+
+00:01:52.285 --> 00:01:54.587
+and an eleven billion parameter target.
+
+00:01:54.987 --> 00:02:01.138
+Compared with standard T five X, English to German
+translation was two point six times as fast at
+
+00:02:01.138 --> 00:02:05.239
+temperature one, and three point four times as fast
+with greedy decoding.
+
+00:02:05.639 --> 00:02:10.341
+The corresponding summarization speedups were two
+point three and three point one times.
+
+00:02:10.741 --> 00:02:17.389
+When verification can run in parallel, a cheap draft
+can buy speed while preserving the target model's
+
+00:02:17.389 --> 00:02:18.171
+output distribution.

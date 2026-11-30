@@ -139,6 +139,11 @@ export const keyIdeas: Record<string, string[]> = {
     "Double quantization cuts the scale overhead from 0.500 to about 0.127 bits per weight.",
     "Paged optimizers let optimizer state move to system RAM during GPU memory spikes.",
   ],
+  "29-speculative-decoding": [
+    "The draft proposes γ tokens serially. The target scores γ + 1 prefixes in parallel.",
+    "The sampler keeps consecutive guesses with probability min(1, p/q), then draws a correction at the first rejection or a bonus token when every guess passes.",
+    "The correction restores the target’s sampling probabilities. Latency gains depend on draft cost, agreement, and available parallel compute.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -203,11 +208,16 @@ export const pathLinks: { slug: string; buildsOn: string | null }[] = [
   { slug: "26-mamba", buildsOn: "the Transformer (paper 5), Mixtral and Llama 2 (papers 22 and 24), and FlashAttention’s on-chip memory strategy (paper 25), now applied to recurrent updates" },
   { slug: "27-zero-shot-cot", buildsOn: "few-shot chain of thought (paper 14), replacing worked examples with a cue, and self-consistency (paper 15), voting across sampled chains" },
   { slug: "28-qlora", buildsOn: "LoRA’s low-rank updates (paper 12), the original LLaMA family behind Llama 2 (paper 24), and the memory-efficiency theme of FlashAttention (paper 25)" },
+  { slug: "29-speculative-decoding", buildsOn: "the Transformer decoder (paper 05) and the inference-efficiency questions in FlashAttention (paper 25) and Mixtral (paper 22)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "nf4", term: "4-bit NormalFloat (NF4)", definition: "A 16-value quantization format based on normal-distribution quantiles. It includes exact zero and places more representable values near zero." },
   { id: "blockwise-quantization", term: "Blockwise quantization", definition: "Rounding weights to a compact set of values in small groups, each with its own scale for reconstruction." },
+  { id: "speculative-decoding", term: "Speculative decoding", definition: "A decoding algorithm that uses a cheap model to propose tokens, then verifies them with the target model in parallel while preserving its output distribution." },
+  { id: "draft-model", term: "Draft model", definition: "The typically smaller or cheaper model that proposes a continuation for a target model to check." },
+  { id: "speculative-acceptance-rate", term: "Speculative acceptance rate", definition: "The probability that a draft sample passes the acceptance test at a given prefix. It equals the total overlap between the draft and target distributions." },
+  { id: "residual-distribution", term: "Residual distribution", definition: "The normalized positive part of target probability minus draft probability. It provides a replacement sample at the first rejected token." },
   { id: "double-quantization", term: "Double quantization", definition: "Compressing the scales used to quantize the weights. QLoRA stores those scales in 8 bits and uses shared higher-precision scales to reconstruct them." },
   { id: "paged-optimizer", term: "Paged optimizer", definition: "An optimizer that uses unified memory so its state can migrate between GPU memory and CPU RAM during training." },
   { id: "zero-shot-cot", term: "Zero-shot chain of thought", definition: "Prompting a model to write intermediate reasoning without showing any worked examples." },
