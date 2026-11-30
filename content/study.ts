@@ -1,8 +1,8 @@
 export const keyIdeas: Record<string, string[]> = {
   "01-word2vec": [
-    "A word’s vector is learned from the words that appear near it.",
-    "Similar contexts push vectors together, with no one labelling the pairs.",
-    "Some relationships show up as directions, which is why analogies can look like arithmetic.",
+    "CBOW averages nearby vectors to predict the center. Skip-gram uses the center to predict each nearby word.",
+    "Removing the nonlinear hidden layer reduced training cost and made experiments on billions of words practical.",
+    "Analogy testing applies a word-pair offset and ranks candidate words by cosine similarity.",
   ],
   "02-glove": [
     "Count co-occurrences over the whole corpus first, then fit vectors to those counts.",
@@ -147,8 +147,8 @@ export const keyIdeas: Record<string, string[]> = {
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
-export const pathLinks: { slug: string; buildsOn: string | null }[] = [
-  { slug: "01-word2vec", buildsOn: null },
+export const pathLinks: { slug: string; buildsOn: string | null; introduction?: string }[] = [
+  { slug: "01-word2vec", buildsOn: null, introduction: "Learn how local context becomes a word vector before exploring corpus-wide counts in GloVe (#02)." },
   { slug: "02-glove", buildsOn: "word2vec’s nearby-word vectors, using counts from the whole corpus" },
   { slug: "03-seq2seq", buildsOn: "the idea that a meaning can be a vector, now for a whole sentence" },
   { slug: "04-bahdanau-attention", buildsOn: "seq2seq’s one fixed vector, which long sentences outgrow" },
@@ -226,6 +226,11 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "gqa", term: "Grouped-query attention", definition: "Several query heads share each set of key and value heads, reducing the cache needed for generation." },
   { id: "ghost-attention", term: "Ghost Attention", definition: "A fine-tuning method that teaches later replies to follow an instruction shown at the start of a conversation." },
   { id: "false-refusal", term: "False refusal", definition: "A refusal to answer a request that could safely be answered." },
+  { id: "context-window", term: "Context window", definition: "The range of token positions before and after the center word that supply training examples." },
+  { id: "cbow", term: "Continuous Bag of Words (CBOW)", definition: "A model that averages the surrounding word vectors and predicts the center word." },
+  { id: "skip-gram", term: "Skip-gram", definition: "A model that uses a center word to predict each surrounding word." },
+  { id: "cosine-similarity", term: "Cosine similarity", definition: "The dot product of two unit-normalized vectors, measuring their agreement in direction." },
+  { id: "vector-offset", term: "Vector offset", definition: "The displacement between two vectors, computed by subtracting the starting vector from the ending vector." },
   { id: "embedding", term: "Embedding", definition: "A list of numbers that stands for a word or sentence, so similar meanings can sit near each other." },
   { id: "attention", term: "Attention", definition: "A weighted average over other vectors. The weights say how much each one matters for the current step, and they sum to 1." },
   { id: "softmax", term: "Softmax", definition: "Turns a list of scores into positive weights that add up to 1." },

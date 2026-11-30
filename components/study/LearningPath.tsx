@@ -37,7 +37,10 @@ export function LearningPath() {
                       <span className="builds-label">Builds on</span> {note.buildsOn}
                     </>
                   ) : (
-                    <span className="builds-label">Starts the path</span>
+                    <>
+                      <span className="builds-label">Starts the path</span>
+                      {note?.introduction && ` ${note.introduction}`}
+                    </>
                   )}
                 </span>
                 <span className="path-progress">
