@@ -1,0 +1,16 @@
+# What if the decoder could look back?
+Imagine translating a long sentence from English into French. Halfway through, you need a name from the opening clause. Where do you find it?
+In the earlier recurrent encoder decoder, the source sentence had to fit into one fixed length vector. Every detail the decoder would need later had to pass through that vector.
+# 1. Keep a state at every source word
+Bahdanau, Cho, and Bengio keep a sequence of vectors, one annotation for each source position.
+A recurrent network reads forward and another reads backward. Concatenating their states gives each annotation information about the words on both sides, with a focus on its own neighborhood.
+# 2. Learn where to look at each step
+A small feedforward network compares the previous decoder state with each annotation. Its scores measure how relevant the source positions are to the current translation step.
+Softmax turns those scores into positive weights that sum to one. The decoder uses a weighted sum of the annotations as its context vector.
+In this toy version of the paper's example, the French word zone draws most strongly on Area. To generate économique, the decoder shifts its focus to Economic. The alignment network learns alongside the translator, through the translation loss.
+# 3. Test the bottleneck on long sentences
+On the full W M T fourteen English to French test set, the fixed vector baseline scores seventeen point eight two BLEU, and the corresponding attention model scores twenty six point seven five.
+The paper's length plot shows the baseline dropping sharply as sentences get longer. The attention model trained on sentences up to fifty words shows no deterioration even at fifty words or more in this test.
+Longer training brings the attention model to twenty eight point four five BLEU. Moses reaches thirty three point three zero on the full test set. On the filtered subset without unknown words, the scores are thirty six point one five and thirty five point six three, respectively.
+# The lesson
+Give each decoding step a direct path back to the relevant source states. That simple change makes the context depend on the word the model is about to generate.

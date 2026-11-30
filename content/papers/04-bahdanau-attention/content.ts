@@ -1,6 +1,8 @@
 import type { PaperMeta } from "@/content/types";
 
-export const meta = {
+const video = "/videos/04-bahdanau-attention";
+
+export const meta: PaperMeta = {
   number: 4,
   slug: "04-bahdanau-attention",
   title: "Neural Machine Translation by Jointly Learning to Align and Translate",
@@ -8,22 +10,25 @@ export const meta = {
   year: 2014,
   url: "https://arxiv.org/abs/1409.0473",
   sent: "2026-11-02",
-  hook: "Each output word gets its own look back at the input, instead of one fixed vector for the whole sentence.",
+  hook: "What if a translator could look back at the source before writing each word?",
+  abstract: "A bidirectional recurrent encoder keeps an annotation for each source word. At each target step, a learned alignment model scores those annotations and a softmax turns the scores into weights for a fresh context vector. On WMT’14 English-to-French translation, RNNsearch-50 scored 26.75 BLEU against 17.82 for the fixed-vector RNNencdec-50 baseline and held up better as sentences grew longer.",
+  video: {
+    src: video + "/explainer.mp4",
+    poster: video + "/poster.jpg",
+    captions: video + "/captions.vtt",
+  },
   explanation: [
     [
-      "Today's paper is ",
-      {
-        text: "Neural Machine Translation by Jointly Learning to Align and Translate",
-        href: "https://arxiv.org/abs/1409.0473",
-      },
-      ' by Bahdanau, Cho and Bengio (2014). It picks up right where yesterday\'s seq2seq left off, and it\'s where "attention" comes from.',
+      "In ",
+      { text: "sequence-to-sequence learning (#03)", href: "/papers/03-seq2seq" },
+      ", the decoder starts from a single summary of the source sentence. Bahdanau, Cho, and Bengio instead retain an annotation at each source position by concatenating the states of an encoder that reads forward and one that reads backward. The decoder can retrieve information near any source word throughout translation.",
     ],
     [
-      'Seq2seq had to squeeze a whole sentence into one vector before writing the translation, so long sentences fell apart. This paper keeps a separate vector for every input word instead. Each time the decoder is about to write a word, it scores how relevant each input word is at that moment and turns those scores into weights that add up to 1. Then it blends the word vectors using those weights. So when it writes "zone" it mostly looks at "Area", and when it writes "la" it glances at both "the" and "Area". In the paper\'s tests, the old model got much worse on long sentences, while the attention model held steady even past 50 words.',
+      "At each step a small network compares the previous decoder state with every annotation. Softmax makes the scores into positive weights that sum to one, and their weighted sum gives the decoder its context. The paper’s attention models held up better on long sentences than its fixed-vector baseline. ",
+      { text: "The Transformer (#05)", href: "/papers/05-transformer" },
+      " later uses attention to connect source and target positions in an architecture built without recurrence.",
     ],
   ],
-  question:
-    'In your own words, how is the "context vector" here different from the single vector in seq2seq, and why does that help with long sentences?',
-  answer:
-    "In seq2seq there's one fixed vector for the whole sentence, used for every output word. Here a fresh context vector is built for each output word: a weighted average of all the input words' vectors, with weights (summing to 1) chosen for that step. The decoder can look straight back at the relevant input words, so nothing has to fit into a single bottleneck, and long sentences don't lose information.",
-} satisfies PaperMeta;
+  question: "When translating “the man” as “l’homme,” why might the decoder give weight to both source words while choosing the article?",
+  answer: "“The” identifies the article, and “man” provides information about which noun follows. A soft alignment lets a single context vector draw on both annotations, helping the decoder choose the elided French article in “l’homme.”",
+};
