@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.933
+Ice and steam both go with water. But if we want to
+tell ice and steam apart, water is a weak clue.
+
+00:00:06.333 --> 00:00:11.766
+Solid and gas are much better clues. How can a model
+discover that distinction from text alone?
+
+00:00:12.166 --> 00:00:18.479
+Start by sliding a small window over the text. Every
+time a context word appears near a target word, add
+
+00:00:18.479 --> 00:00:20.688
+to their cell in a co-occurrence table.
+
+00:00:21.088 --> 00:00:27.041
+This little table shows example counts. The real
+table adds evidence across the whole corpus, giving
+
+00:00:27.041 --> 00:00:28.530
+closer neighbors more weight.
+
+00:00:28.930 --> 00:00:35.116
+To turn a count into a probability, divide it by the
+total for that target's row. This lets us compare
+
+00:00:35.116 --> 00:00:37.591
+targets even when one occurs much more often.
+
+00:00:37.991 --> 00:00:44.043
+Here are the probabilities from Table One, measured
+on six billion tokens. Divide the ice row by the
+
+00:00:44.043 --> 00:00:46.397
+steam row, one column at a time.
+
+00:00:46.797 --> 00:00:53.807
+Solid's reported ratio is eight point nine. Gas goes
+the other way, with a ratio of zero point zero eight
+
+00:00:53.807 --> 00:00:54.157
+five.
+
+00:00:54.557 --> 00:01:00.790
+Water occurs relatively often near both. Fashion
+occurs rarely near either. In both cases, the ratio
+
+00:01:00.790 --> 00:01:02.348
+stays close to one.
+
+00:01:02.748 --> 00:01:08.513
+Take the logarithm of a ratio and you get a
+difference of logarithms. A ratio near one becomes a
+
+00:01:08.513 --> 00:01:09.423
+difference near zero.
+
+00:01:09.823 --> 00:01:15.703
+That suggests a way to put the contrast into vector
+space. Take the difference between the two target
+
+00:01:15.703 --> 00:01:19.622
+vectors and compare it with the context vector using
+a dot product.
+
+00:01:20.022 --> 00:01:25.897
+In the training objective, a target vector and a
+context vector score each observed pair. The dot
+
+00:01:25.897 --> 00:01:30.390
+product plus two biases is fitted to the log of its
+co-occurrence count.
+
+00:01:30.790 --> 00:01:37.245
+The loss downweights rare observations, caps the
+weight for frequent pairs, and skips zero entries.
+
+00:01:37.645 --> 00:01:45.001
+To answer an analogy, move the third word by the
+offset from the first word to the second, then rank
+
+00:01:45.001 --> 00:01:46.840
+candidate words by cosine similarity.
+
+00:01:47.240 --> 00:01:52.444
+The paper reports seventy-five percent overall
+analogy accuracy with three hundred dimensions
+
+00:01:52.444 --> 00:01:54.612
+trained on forty-two billion tokens.
+
+00:01:55.012 --> 00:02:01.166
+Count locally, pool globally, and fit vectors whose
+differences can capture contrasts in context.

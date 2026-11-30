@@ -6,8 +6,8 @@ export const keyIdeas: Record<string, string[]> = {
   ],
   "02-glove": [
     "Count co-occurrences over the whole corpus first, then fit vectors to those counts.",
-    "Ratios, not raw counts, separate words that distinguish two meanings.",
-    "A ratio near 1 means the probe word does not tell the two targets apart.",
+    "A context probability ratio near 1 signals little contrast between the two targets.",
+    "Fit log counts with target and context vectors plus biases, downweighting rarely observed pairs.",
   ],
   "03-seq2seq": [
     "An encoder reads the input into one fixed-size vector.",

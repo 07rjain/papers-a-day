@@ -1,0 +1,21 @@
+# What makes ice different from steam?
+Ice and steam both go with water. But if we want to tell ice and steam apart, water is a weak clue.
+Solid and gas are much better clues. How can a model discover that distinction from text alone?
+# Setup · Count nearby words
+Start by sliding a small window over the text. Every time a context word appears near a target word, add to their cell in a co-occurrence table.
+This little table shows example counts. The real table adds evidence across the whole corpus, giving closer neighbors more weight.
+To turn a count into a probability, divide it by the total for that target's row. This lets us compare targets even when one occurs much more often.
+# 1 · Compare probabilities by division
+Here are the probabilities from Table One, measured on six billion tokens. Divide the ice row by the steam row, one column at a time.
+Solid's reported ratio is eight point nine. Gas goes the other way, with a ratio of zero point zero eight five.
+Water occurs relatively often near both. Fashion occurs rarely near either. In both cases, the ratio stays close to one.
+# 2 · Turn ratios into differences
+Take the logarithm of a ratio and you get a difference of logarithms. A ratio near one becomes a difference near zero.
+That suggests a way to put the contrast into vector space. Take the difference between the two target vectors and compare it with the context vector using a dot product.
+In the training objective, a target vector and a context vector score each observed pair. The dot product plus two biases is fitted to the log of its co-occurrence count.
+The loss downweights rare observations, caps the weight for frequent pairs, and skips zero entries.
+# 3 · Test the learned geometry
+To answer an analogy, move the third word by the offset from the first word to the second, then rank candidate words by cosine similarity.
+The paper reports seventy-five percent overall analogy accuracy with three hundred dimensions trained on forty-two billion tokens.
+# The lesson
+Count locally, pool globally, and fit vectors whose differences can capture contrasts in context.
