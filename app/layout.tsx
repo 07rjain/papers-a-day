@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Newsreader, Public_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ThemeScript } from "@/components/site/ThemeScript";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             page says so wherever that is the case.
           </p>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
