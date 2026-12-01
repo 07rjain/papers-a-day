@@ -17,7 +17,9 @@ export const meta = {
         text: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
         href: "https://arxiv.org/abs/2201.11903",
       },
-      " by Jason Wei, Denny Zhou and others at Google Research (NeurIPS 2022). Remember GPT-3: you show a model a few examples in the prompt and it continues the pattern. That worked for lots of tasks, but multi-step problems like math word problems stayed stubbornly hard, and making models bigger barely helped. The examples only showed a question and its final answer, so the model had to leap straight to the answer.",
+      " by Jason Wei, Denny Zhou and others at Google Research (NeurIPS 2022). Remember ",
+      { text: "GPT-3", href: "/papers/08-gpt3" },
+      ": you show a model a few examples in the prompt and it continues the pattern. That worked for lots of tasks, but multi-step problems like math word problems stayed stubbornly hard, and making models bigger barely helped. The examples only showed a question and its final answer, so the model had to leap straight to the answer.",
     ],
     [
       "The fix is tiny: in the eight examples, write out the working before the answer, like a student would (\"23 − 20 = 3, then 3 + 6 = 9\"). The model copies that style, writes its own steps, and gets far more right. The catch is it only works in very large models (around 100 billion parameters and up); small ones write fluent nonsense. With it, PaLM 540B jumped from 17.9% to 56.9% on GSM8K grade-school math, beating a GPT-3 specially fine-tuned for the job. And a neat test showed the steps must come before the answer: reasoning written after the answer helped not at all.",

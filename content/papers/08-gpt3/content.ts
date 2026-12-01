@@ -16,7 +16,9 @@ export const meta = {
         text: "Language Models are Few-Shot Learners",
         href: "https://arxiv.org/abs/2005.14165",
       },
-      " by Brown and others at OpenAI (2020) — the GPT-3 paper. It follows yesterday's GPT-2 idea: a big decoder language model that predicts the next word. GPT-3 turns the dial way up to 175 billion parameters and asks a simple question: what if, instead of fine-tuning, you just paste a few examples into the prompt?",
+      " by Brown and others at OpenAI (2020) — the GPT-3 paper. It follows ",
+      { text: "yesterday's GPT-2", href: "/papers/07-gpt2" },
+      " idea: a big decoder language model that predicts the next word. GPT-3 turns the dial way up to 175 billion parameters and asks a simple question: what if, instead of fine-tuning, you just paste a few examples into the prompt?",
     ],
     [
       "That is zero-shot, one-shot and few-shot learning: how many worked examples you put in the context (none, one, or a handful), with the model's weights left completely frozen. No new training run. On many tasks, few-shot GPT-3 comes surprisingly close to models that were fine-tuned on thousands of labeled examples — and as the model gets bigger, those in-prompt examples help more, not less.",

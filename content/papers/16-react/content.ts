@@ -17,7 +17,11 @@ export const meta = {
         text: "ReAct: Synergizing Reasoning and Acting in Language Models",
         href: "https://arxiv.org/abs/2210.03629",
       },
-      " by Shunyu Yao and colleagues at Princeton and Google Research (ICLR 2023). Chain-of-thought prompting got large models to show their working, and self-consistency made that working more reliable by voting. All of that thinking still happens inside the model's head. When it needs a fact it does not really know, it makes one up and keeps reasoning from there. Asked what else can control the program the Apple Remote was built for, chain-of-thought says \"iPhone, iPad, iPod Touch\", which is wrong.",
+      " by Shunyu Yao and colleagues at Princeton and Google Research (ICLR 2023). ",
+      { text: "Chain-of-thought prompting", href: "/papers/14-chain-of-thought" },
+      " got large models to show their working, and ",
+      { text: "self-consistency", href: "/papers/15-self-consistency" },
+      " made that working more reliable by voting. All of that thinking still happens inside the model's head. When it needs a fact it does not really know, it makes one up and keeps reasoning from there. Asked what else can control the program the Apple Remote was built for, chain-of-thought says \"iPhone, iPad, iPod Touch\", which is wrong.",
     ],
     [
       "ReAct lets the model think and act, taking turns. It writes a thought (\"I need to search Apple Remote and find the program it was designed for\"), takes an action such as search[Apple Remote] on a simple Wikipedia tool, reads what comes back, and thinks again. When a search fails, it notices and tries a better one, then finishes with the right answer: keyboard function keys. Thoughts steer the actions, and actions feed real facts into the thoughts. With a few examples in the prompt and no training, hallucination dropped to 0% of its HotpotQA failures against 56% for chain-of-thought. Paired with self-consistency it reached 35.1 exact match on HotpotQA and 64.6 accuracy on FEVER, and it beat agents trained on thousands of examples in a text household game (71% versus 37%) and an online shop (40% versus 29%).",

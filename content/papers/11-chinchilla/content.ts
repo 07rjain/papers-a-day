@@ -16,7 +16,9 @@ export const meta = {
         text: "Training Compute-Optimal Large Language Models",
         href: "https://arxiv.org/abs/2203.15556",
       },
-      " by Hoffmann and others at DeepMind (2022), better known as Chinchilla. It goes back to the scaling-laws question from paper #9: if you have a fixed compute budget, how big should the model be, and how much text should it read? Kaplan's answer was \"mostly make the model bigger,\" so GPT-3, Gopher and friends grew huge while all reading about the same 300 billion tokens.",
+      " by Hoffmann and others at DeepMind (2022), better known as Chinchilla. It goes back to the scaling-laws question from ",
+      { text: "paper #9", href: "/papers/09-scaling-laws" },
+      ": if you have a fixed compute budget, how big should the model be, and how much text should it read? Kaplan's answer was \"mostly make the model bigger,\" so GPT-3, Gopher and friends grew huge while all reading about the same 300 billion tokens.",
     ],
     [
       "DeepMind trained over 400 models and found the opposite balance: model size and data should grow together, roughly 20 training tokens per parameter. By that rule the giants were undertrained. To prove it they trained Chinchilla with the same compute as their 280B Gopher, but only 70B parameters on 1.4 trillion tokens, and it beat Gopher, GPT-3 and the 530B MT-NLG on nearly everything (67.5% vs 60.0% on the MMLU exam benchmark). Bonus: a 4x smaller model is much cheaper to run every time someone uses it.",

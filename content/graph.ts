@@ -1,0 +1,132 @@
+import { papers } from "@/content/catalog";
+
+import type { Cluster } from "@/content/graph-clusters";
+
+type Prerequisite = { slug: string; reason: string };
+type Entry = { title: string; cluster: Cluster; buildsOn: Prerequisite[] };
+
+export const paperGraph: Record<string, Entry> = {
+  "01-word2vec": { title: "Word2Vec", cluster: "embeddings", buildsOn: [] },
+  "02-glove": { title: "GloVe", cluster: "embeddings", buildsOn: [
+    { slug: "01-word2vec", reason: "Uses the same word-vector analogy tests and learns from corpus-wide co-occurrence counts." },
+  ] },
+  "03-seq2seq": { title: "Seq2seq", cluster: "sequence", buildsOn: [] },
+  "04-bahdanau-attention": { title: "Bahdanau attention", cluster: "sequence", buildsOn: [
+    { slug: "03-seq2seq", reason: "Extends the recurrent encoder–decoder with a fresh source context at each target step." },
+  ] },
+  "05-transformer": { title: "Transformer", cluster: "language", buildsOn: [
+    { slug: "04-bahdanau-attention", reason: "Keeps source-to-target attention, using scaled dot products and adding self-attention within each stack." },
+  ] },
+  "06-bert": { title: "BERT", cluster: "language", buildsOn: [
+    { slug: "05-transformer", reason: "Pretrains the Transformer encoder with a bidirectional masked-token objective." },
+  ] },
+  "07-gpt2": { title: "GPT-2", cluster: "language", buildsOn: [
+    { slug: "05-transformer", reason: "Uses a decoder-only Transformer with causal attention for next-token prediction." },
+  ] },
+  "08-gpt3": { title: "GPT-3", cluster: "language", buildsOn: [
+    { slug: "07-gpt2", reason: "Scales up decoder language modeling and tests few-shot learning with examples in the prompt." },
+  ] },
+  "09-scaling-laws": { title: "Scaling laws", cluster: "scaling", buildsOn: [
+    { slug: "07-gpt2", reason: "Measures how loss varies with model size, data, and compute in autoregressive Transformers." },
+  ] },
+  "10-instructgpt": { title: "InstructGPT", cluster: "alignment", buildsOn: [
+    { slug: "08-gpt3", reason: "Fine-tunes pretrained GPT-3 models to follow instructions using human feedback." },
+  ] },
+  "11-chinchilla": { title: "Chinchilla", cluster: "scaling", buildsOn: [
+    { slug: "09-scaling-laws", reason: "Revisits how to divide a fixed compute budget between parameters and training tokens." },
+  ] },
+  "12-lora": { title: "LoRA", cluster: "efficiency", buildsOn: [
+    { slug: "08-gpt3", reason: "Demonstrates low-rank weight updates as an efficient way to adapt a frozen GPT-3." },
+  ] },
+  "13-dpo": { title: "DPO", cluster: "alignment", buildsOn: [
+    { slug: "10-instructgpt", reason: "Rewrites the KL-regularized preference objective as a direct loss on ranked responses." },
+  ] },
+  "14-chain-of-thought": { title: "Chain-of-Thought", cluster: "reasoning", buildsOn: [
+    { slug: "08-gpt3", reason: "Adds worked reasoning steps to few-shot in-context demonstrations." },
+  ] },
+  "15-self-consistency": { title: "Self-consistency", cluster: "reasoning", buildsOn: [
+    { slug: "14-chain-of-thought", reason: "Samples multiple chains from the same prompt and votes on their final answers." },
+  ] },
+  "16-react": { title: "ReAct", cluster: "tools", buildsOn: [
+    { slug: "14-chain-of-thought", reason: "Interleaves written reasoning with actions and observations." },
+  ] },
+  "17-tree-of-thoughts": { title: "Tree of Thoughts", cluster: "reasoning", buildsOn: [
+    { slug: "14-chain-of-thought", reason: "Turns intermediate reasoning steps into states that can be evaluated and searched." },
+    { slug: "15-self-consistency", reason: "Builds on sampling multiple reasoning paths by branching and evaluating partial solutions." },
+  ] },
+  "18-reflexion": { title: "Reflexion", cluster: "tools", buildsOn: [
+    { slug: "16-react", reason: "Adds feedback and verbal memory across retries to a reasoning-and-acting agent." },
+  ] },
+  "19-toolformer": { title: "Toolformer", cluster: "tools", buildsOn: [
+    { slug: "08-gpt3", reason: "Uses few-shot demonstrations to prompt a decoder language model to propose API calls." },
+  ] },
+  "20-rag": { title: "RAG", cluster: "tools", buildsOn: [
+    { slug: "06-bert", reason: "Uses two BERT encoders to embed questions and passages for dense retrieval." },
+    { slug: "05-transformer", reason: "Uses BART, an encoder–decoder Transformer, to generate from retrieved passages." },
+  ] },
+  "21-constitutional-ai": { title: "Constitutional AI", cluster: "alignment", buildsOn: [
+    { slug: "10-instructgpt", reason: "Keeps preference modeling and reinforcement learning while using AI feedback for harmlessness." },
+  ] },
+  "22-mixtral": { title: "Mixtral", cluster: "architecture", buildsOn: [
+    { slug: "05-transformer", reason: "Replaces each Transformer feed-forward block with sparsely routed experts." },
+  ] },
+  "23-deepseek-r1": { title: "DeepSeek-R1", cluster: "reasoning", buildsOn: [
+    { slug: "10-instructgpt", reason: "Extends reinforcement learning for language models with group-relative updates and verifiable rewards." },
+    { slug: "14-chain-of-thought", reason: "Trains models to generate reasoning traces before their final answers." },
+  ] },
+  "24-llama-2": { title: "Llama 2", cluster: "alignment", buildsOn: [
+    { slug: "10-instructgpt", reason: "Adapts supervised instruction tuning and RLHF to chat with separate helpfulness and safety rewards." },
+  ] },
+  "25-flashattention": { title: "FlashAttention", cluster: "efficiency", buildsOn: [
+    { slug: "05-transformer", reason: "Computes exact scaled dot-product attention in tiles to reduce GPU memory traffic." },
+  ] },
+  "26-mamba": { title: "Mamba", cluster: "architecture", buildsOn: [
+    { slug: "05-transformer", reason: "Uses a selective recurrent state to provide an alternative to dense attention for sequence modeling." },
+    { slug: "25-flashattention", reason: "Applies the on-chip storage and recomputation strategy to selective state-space updates." },
+  ] },
+  "27-zero-shot-cot": { title: "Zero-shot CoT", cluster: "reasoning", buildsOn: [
+    { slug: "14-chain-of-thought", reason: "Elicits intermediate reasoning with a general instruction in place of worked examples." },
+  ] },
+  "28-qlora": { title: "QLoRA", cluster: "efficiency", buildsOn: [
+    { slug: "12-lora", reason: "Trains low-rank adapters while storing the frozen base model in four bits per weight." },
+  ] },
+  "29-speculative-decoding": { title: "Speculative decoding", cluster: "efficiency", buildsOn: [
+    { slug: "05-transformer", reason: "Uses parallel scoring of drafted prefixes to speed up autoregressive Transformer decoding." },
+  ] },
+};
+
+export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
+  entry.buildsOn.map(({ slug, reason }) => ({ from: slug, to, reason })),
+);
+
+function graphDepths() {
+  const slugs = new Set(papers.map((paper) => paper.slug));
+  const depths = new Map<string, number>();
+  const visiting = new Set<string>();
+
+  function visit(slug: string): number {
+    if (!slugs.has(slug)) throw new Error(`Unknown paper in graph: ${slug}`);
+    if (!Object.hasOwn(paperGraph, slug)) throw new Error(`Missing graph entry: ${slug}`);
+    if (visiting.has(slug)) throw new Error(`Cycle in paper graph at ${slug}`);
+    const knownDepth = depths.get(slug);
+    if (knownDepth !== undefined) return knownDepth;
+    visiting.add(slug);
+    const depth = Math.max(0, ...paperGraph[slug].buildsOn.map((edge) => 1 + visit(edge.slug)));
+    visiting.delete(slug);
+    depths.set(slug, depth);
+    return depth;
+  }
+
+  for (const slug of [...slugs, ...Object.keys(paperGraph)]) visit(slug);
+  return depths;
+}
+
+const depths = graphDepths();
+
+export const graphNodes = papers.map(({ slug, number, hook }) => ({
+  slug, number, hook, title: paperGraph[slug].title, cluster: paperGraph[slug].cluster,
+  depth: depths.get(slug)!,
+})).sort((a, b) => a.depth - b.depth || a.number - b.number);
+
+export type GraphNode = (typeof graphNodes)[number];
+export type GraphEdge = (typeof graphEdges)[number];

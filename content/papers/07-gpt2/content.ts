@@ -16,7 +16,9 @@ export const meta = {
         text: "Language Models are Unsupervised Multitask Learners",
         href: "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
       },
-      " by Radford, Wu, Child, Luan, Amodei and Sutskever at OpenAI (2019) — the GPT-2 paper. Yesterday BERT kept the Transformer's encoder and filled in masked words from both sides. GPT-2 takes the other half: the decoder, reading left to right and guessing the next word.",
+      " by Radford, Wu, Child, Luan, Amodei and Sutskever at OpenAI (2019) — the GPT-2 paper. Yesterday ",
+      { text: "BERT", href: "/papers/06-bert" },
+      " kept the Transformer's encoder and filled in masked words from both sides. GPT-2 takes the other half: the decoder, reading left to right and guessing the next word.",
     ],
     [
       'They trained it on WebText, about 8 million web pages (around 40GB) linked from Reddit posts with at least 3 karma, in four sizes up to 1.5 billion parameters. The claim is that once the model is big enough and the training text is diverse enough, it starts doing downstream tasks from a natural-language prompt alone — no fine-tuning, no new heads. Append "TL;DR:" and it tries to summarise; show a few English–French lines and it continues the pattern; put a document, a question and "A:" and it answers. On CoQA it scored 55 F1 zero-shot, matching or beating 3 of 4 supervised baselines without using the 127k training examples, and it set zero-shot records on 7 of 8 language-modelling datasets. Bigger models did better in a smooth way (LAMBADA accuracy climbed from about 46% at 117M to about 63% at 1.5B). Summarisation with the TL;DR cue stayed only rudimentary.',

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Comments } from "@/components/community/Comments";
+import { PaperRelationships } from "@/components/graph/PaperRelationships";
 import { Explanation } from "@/components/site/Explanation";
 import { PaperNav } from "@/components/site/PaperNav";
 import { StudyStatus } from "@/components/study/progress";
@@ -113,6 +114,7 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
         <p>{paper.answer}</p>
       </details>
 
+      <PaperRelationships slug={paper.slug} />
       <Comments key={paper.slug} slug={paper.slug} />
       <PaperNav prev={prev} next={next} />
     </article>

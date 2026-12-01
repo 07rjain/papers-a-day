@@ -12,6 +12,10 @@ export default function HomePage() {
         </p>
         <p><Link href="/suggest">Suggest a paper</Link></p>
       </header>
+      <section className="about" aria-labelledby="home-map-heading">
+        <h2 id="home-map-heading"><Link href="/map">Explore the mind map</Link></h2>
+        <p>Trace the prerequisites for any paper or follow a learning path through the collection.</p>
+      </section>
       <section className="about" id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About this reading path</h2>
         <p>
