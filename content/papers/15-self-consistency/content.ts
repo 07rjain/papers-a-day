@@ -17,7 +17,9 @@ export const meta = {
         text: "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
         href: "https://arxiv.org/abs/2203.11171",
       },
-      " by Xuezhi Wang, Jason Wei, Denny Zhou and others at Google Research (ICLR 2023). Chain-of-thought prompting got big models to write out their working, but the model still wrote just one chain, always picking the most likely next word. One early slip and the whole answer is wrong.",
+      " by Xuezhi Wang, Jason Wei, Denny Zhou and others at Google Research (ICLR 2023). ",
+      { text: "Chain-of-thought prompting", href: "/papers/14-chain-of-thought" },
+      " got big models to write out their working, but the model still wrote just one chain, always picking the most likely next word. One early slip and the whole answer is wrong.",
     ],
     [
       "Self-consistency asks the same model the same question many times with a bit of randomness turned on, so it writes different chains, then ignores the chains and counts the final answers. There are many ways to reason to the right answer, but mistakes scatter in different directions, so the right answer usually gets the most votes. No training and no extra model: PaLM 540B went from 56.5% to 74.4% on GSM8K math, and a plain vote worked as well as fancier weighting.",

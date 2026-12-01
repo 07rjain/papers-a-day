@@ -14,7 +14,9 @@ export const meta = {
     [
       "Today's paper is ",
       { text: "Mixtral of Experts", href: "https://arxiv.org/abs/2401.04088" },
-      " by Albert Jiang and colleagues at Mistral AI (2024). In a Transformer block, attention lets tokens look at each other, then a feed-forward network processes each token on its own. Most of a model's parameters sit in those feed-forward networks, and in a normal dense model every token goes through all of them. The scaling-laws lesson, that bigger is better, comes with a bill: a bigger model makes every token more expensive.",
+      " by Albert Jiang and colleagues at Mistral AI (2024). In a ",
+      { text: "Transformer", href: "/papers/05-transformer" },
+      " block, attention lets tokens look at each other, then a feed-forward network processes each token on its own. Most of a model's parameters sit in those feed-forward networks, and in a normal dense model every token goes through all of them. The scaling-laws lesson, that bigger is better, comes with a bill: a bigger model makes every token more expensive.",
     ],
     [
       "Mixtral keeps attention but swaps each layer's one feed-forward network for eight of them, the experts, plus a tiny router that scores them for each token. Only the top two run, blended by the router's softmax weights, and a different pair can be picked for every token at every one of the 32 layers. The model stores 47 billion parameters but each token uses about 13 billion, so it computes like a 13 billion parameter model while holding far more knowledge. It matched or beat Llama 2 70B, which uses about five times more active parameters, on nearly every benchmark, by a lot on maths and code, and it matched GPT-3.5. The chat version, supervised fine-tuning plus DPO, topped the open-weights models in human rankings. The surprise is that the experts did not become a maths expert or a biology expert. They split the work by syntax, such as Python's self, indentation, and punctuation. All 47 billion parameters still have to fit in memory, and the paper says almost nothing about how the model was trained. Code and Apache 2.0 weights are at ",

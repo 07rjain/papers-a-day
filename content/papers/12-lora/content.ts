@@ -17,7 +17,9 @@ export const meta = {
         text: "LoRA: Low-Rank Adaptation of Large Language Models",
         href: "https://arxiv.org/abs/2106.09685",
       },
-      " by Hu and others at Microsoft (2021). Remember InstructGPT: to teach GPT-3 new behaviour, it kept training all 175 billion numbers. That works, but every fine-tuned copy is another giant model, and training needs huge amounts of GPU memory to track every one of those numbers. Want a separate model for each task? That means a separate 350GB copy each time.",
+      " by Hu and others at Microsoft (2021). Remember ",
+      { text: "InstructGPT", href: "/papers/10-instructgpt" },
+      ": to teach GPT-3 new behaviour, it kept training all 175 billion numbers. That works, but every fine-tuned copy is another giant model, and training needs huge amounts of GPU memory to track every one of those numbers. Want a separate model for each task? That means a separate 350GB copy each time.",
     ],
     [
       "LoRA's bet is that the change fine-tuning makes is simple, even though the model is huge. So it freezes the original weights and learns the change as two skinny matrices multiplied together, B times A, which together can only push things in a few directions (a low \"rank\"). For GPT-3 that is about 4.7 million trainable numbers instead of 175 billion, using about 3x less GPU memory, and it matches or beats full fine-tuning. When training is done you just add B·A into the original weights, so the model is the same size and runs just as fast. Switching tasks means swapping a file of a few megabytes.",

@@ -16,7 +16,9 @@ export const meta = {
         text: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
         href: "https://arxiv.org/abs/1810.04805",
       },
-      " by Devlin, Chang, Lee and Toutanova (2018). It takes yesterday's Transformer and keeps only the encoder half.",
+      " by Devlin, Chang, Lee and Toutanova (2018). It takes ",
+      { text: "yesterday's Transformer", href: "/papers/05-transformer" },
+      " and keeps only the encoder half.",
     ],
     [
       'Older language models read left to right and guessed the next word, so they only used the words before a gap. BERT wants both sides: "The man went to the ___ to buy milk" is easy once you see "to buy milk". But if every word can see both sides, a word-guessing model could just peek at the answer. So BERT plays fill-in-the-blank instead: it hides about 15% of the words (mostly with a [MASK] token, sometimes a random word, sometimes leaving it alone) and learns to recover them from everything around them. It also learns to tell whether sentence B really came after sentence A.',

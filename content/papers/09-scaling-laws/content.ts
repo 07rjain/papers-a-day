@@ -17,7 +17,11 @@ export const meta = {
         text: "Scaling Laws for Neural Language Models",
         href: "https://arxiv.org/abs/2001.08361",
       },
-      " by Kaplan and others at OpenAI (2020). GPT-2 and GPT-3 kept getting better as they got bigger. This paper asks exactly how much better, and what you should make bigger. The team trained hundreds of Transformer language models, from tiny up to 1.5 billion parameters, and measured how the loss (how surprised the model is by the next word) changes.",
+      " by Kaplan and others at OpenAI (2020). ",
+      { text: "GPT-2", href: "/papers/07-gpt2" },
+      " and ",
+      { text: "GPT-3", href: "/papers/08-gpt3" },
+      " kept getting better as they got bigger. This paper asks exactly how much better, and what you should make bigger. The team trained hundreds of Transformer language models, from tiny up to 1.5 billion parameters, and measured how the loss (how surprised the model is by the next word) changes.",
     ],
     [
       "The answer is tidy: loss falls along a smooth power law as you grow the model, the data, or the compute, as long as the other two aren't holding it back. Each 10x bigger model has about 16% lower loss, and the network's shape (deep vs wide) barely matters. Bigger models also learn more from each example, so with a fixed budget the best move is to train a very big model and stop before it fully converges. That gave OpenAI a measured reason to bet on a 175B GPT-3.",

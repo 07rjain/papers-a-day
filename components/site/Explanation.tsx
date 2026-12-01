@@ -9,7 +9,7 @@ export function Explanation({ paragraphs }: { paragraphs: Inline[][] }) {
             typeof part === "string" ? (
               <span key={partIndex}>{part}</span>
             ) : (
-              <a key={partIndex} href={part.href} target="_blank" rel="noreferrer">
+              <a key={partIndex} href={part.href} target={part.href.startsWith("/") ? undefined : "_blank"} rel="noreferrer">
                 {part.text}
               </a>
             ),

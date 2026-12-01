@@ -17,7 +17,9 @@ export const meta = {
         text: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
         href: "https://arxiv.org/abs/2305.18290",
       },
-      " by Rafailov, Sharma, Mitchell (equal contribution) and others at Stanford (NeurIPS 2023), better known as DPO. Remember InstructGPT: people compare pairs of answers, a separate reward model learns to score answers the way they would, and then reinforcement learning (PPO) pushes the model toward high scores, with a leash so it doesn't drift too far from where it started. It works, but it's a fiddly machine with extra models, sampling during training, and a reputation for being unstable.",
+      " by Rafailov, Sharma, Mitchell (equal contribution) and others at Stanford (NeurIPS 2023), better known as DPO. Remember ",
+      { text: "InstructGPT", href: "/papers/10-instructgpt" },
+      ": people compare pairs of answers, a separate reward model learns to score answers the way they would, and then reinforcement learning (PPO) pushes the model toward high scores, with a leash so it doesn't drift too far from where it started. It works, but it's a fiddly machine with extra models, sampling during training, and a reputation for being unstable.",
     ],
     [
       "DPO's trick is a bit of math: for that exact goal, the best possible model is just the starting model re-weighted by the reward. Flip that around and the reward can be read straight off the model itself, as how much more likely it makes an answer than the frozen starting model did. So you skip the reward model and the RL entirely and train on the preference pairs directly: make the chosen answer more likely and the rejected one less likely, with a loss as simple as a yes/no classifier. On Reddit summaries it won about 61% of the time against human-written summaries versus 57% for PPO, and human raters preferred it over PPO 58% of the time.",

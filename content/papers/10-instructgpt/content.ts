@@ -17,7 +17,9 @@ export const meta = {
         text: "Training language models to follow instructions with human feedback",
         href: "https://arxiv.org/abs/2203.02155",
       },
-      " by Ouyang and others at OpenAI (2022), the InstructGPT paper. GPT-3 was trained to continue internet text, so asking it a question often got you more questions, a ramble, or something made up. Predicting the next word just isn't the same goal as being helpful.",
+      " by Ouyang and others at OpenAI (2022), the InstructGPT paper. ",
+      { text: "GPT-3", href: "/papers/08-gpt3" },
+      " was trained to continue internet text, so asking it a question often got you more questions, a ramble, or something made up. Predicting the next word just isn't the same goal as being helpful.",
     ],
     [
       "The fix has three steps. People wrote good answers and GPT-3 was fine-tuned to copy them. Then people ranked several model answers from best to worst, and a separate reward model learned to score answers the way they would. Finally the model practiced with reinforcement learning (PPO) to earn high scores from that reward model, with a leash (a KL penalty) so it couldn't drift into weird answers that just fool the scorer. The result: labelers preferred a 1.3B InstructGPT over the 175B GPT-3, a model 100x bigger. This recipe, RLHF, is what ChatGPT was built on.",

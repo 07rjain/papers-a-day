@@ -16,7 +16,9 @@ export const meta = {
         text: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
         href: "https://arxiv.org/abs/2501.12948",
       },
-      " by DeepSeek-AI (2025). Chain-of-thought showed that models answer better when they write out their reasoning, but teaching a model to reason well usually meant feeding it piles of worked examples written by people, then tuning it with human feedback. OpenAI's o1 had shown that a model that thinks longer gets much better at maths and code, but not how it was trained.",
+      " by DeepSeek-AI (2025). ",
+      { text: "Chain-of-thought", href: "/papers/14-chain-of-thought" },
+      " showed that models answer better when they write out their reasoning, but teaching a model to reason well usually meant feeding it piles of worked examples written by people, then tuning it with human feedback. OpenAI's o1 had shown that a model that thinks longer gets much better at maths and code, but not how it was trained.",
     ],
     [
       "DeepSeek tried the bluntest possible version: skip the worked examples. Their base model gets maths and coding problems, writes several attempts at each (\"think, then answer\"), and a simple program checks the final answers. GRPO, the reinforcement-learning method, compares each attempt with the average of its own group and makes the better-than-average ones more likely. That model, R1-Zero, went from 15.6% to 71.0% on the AIME 2024 maths exam (86.7% with majority voting), and on its own learned to think longer, re-check its work, and even write \"Wait, wait. Wait. That's an aha moment I can flag here.\" Its thinking was messy, though: hard to read, with languages mixed together. So DeepSeek-R1 adds a few thousand readable examples first, then the same reinforcement learning, plus more fine-tuning and a final round. It performs about as well as OpenAI's o1 on reasoning tests, and its outputs taught small open models to reason better than reinforcement learning on those small models could. Code and weights are at ",
