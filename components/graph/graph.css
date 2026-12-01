@@ -1,11 +1,13 @@
 :root {
   --map-efficiency: #a44f86;
   --map-architecture: #758334;
+  --map-vision: #385fb1;
 }
 
 [data-theme="dark"] {
   --map-efficiency: #ef9bc9;
   --map-architecture: #c1cc7d;
+  --map-vision: #96b5ff;
 }
 
 .mind-map {

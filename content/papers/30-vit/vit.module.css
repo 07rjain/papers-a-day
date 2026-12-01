@@ -1,0 +1,56 @@
+.patchGrid, .heatmap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 21rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.patchGrid { max-width: 16rem; }
+
+.patch, .heatmap button {
+  color: inherit;
+  font: inherit;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
+.patch {
+  aspect-ratio: 1;
+  background-image: url("/videos/30-vit/patch-sample.jpg");
+  background-size: 300% 300%;
+  image-rendering: pixelated;
+  text-align: left;
+  align-content: end;
+  padding: 0.3rem;
+}
+
+.patch span {
+  color: white;
+  background: #101623;
+  padding: 0.1rem 0.35rem;
+}
+
+.heatmap button { padding: 0.7rem 0.2rem; }
+.heatmap strong { display: block; }
+
+.patch[aria-pressed="true"], .heatmap button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.tokens, .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tokens span {
+  border: 1px solid currentColor;
+  padding: 0.2rem 0.4rem;
+}
+
+.tokens span[data-selected="true"] { border-width: 2px; font-weight: bold; }
+.legend span { display: inline-flex; gap: 0.25rem; align-items: center; }
+.legend span span { width: 0.65rem; height: 0.65rem; }
+.band { background: currentColor; opacity: 0.22; }

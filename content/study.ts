@@ -144,6 +144,11 @@ export const keyIdeas: Record<string, string[]> = {
     "The sampler keeps consecutive guesses with probability min(1, p/q), then draws a correction at the first rejection or a bonus token when every guess passes.",
     "The correction restores the target’s sampling probabilities. Latency gains depend on draft cost, agreement, and available parallel compute.",
   ],
+  "30-vit": [
+    "Project flattened image patches with one shared linear layer, add learned positions, and prepend a learned class token.",
+    "Global self-attention mixes information across patches. The final class token drives the prediction.",
+    "Pre-training scale changed the comparison with ResNets. ViT-H/14 reached 88.55% on ImageNet after JFT-300M pre-training.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -209,6 +214,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "27-zero-shot-cot", buildsOn: "few-shot chain of thought (paper 14), replacing worked examples with a cue, and self-consistency (paper 15), voting across sampled chains" },
   { slug: "28-qlora", buildsOn: "LoRA’s low-rank updates (paper 12), the original LLaMA family behind Llama 2 (paper 24), and the memory-efficiency theme of FlashAttention (paper 25)" },
   { slug: "29-speculative-decoding", buildsOn: "the Transformer decoder (paper 05) and the inference-efficiency questions in FlashAttention (paper 25) and Mixtral (paper 22)" },
+  { slug: "30-vit", buildsOn: "the Transformer encoder (paper 05) and BERT’s classification token (paper 06)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -427,4 +433,7 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "selective-state", term: "Selective state space model", definition: "A state space model whose current input changes how it retains, writes, and reads information." },
   { id: "parallel-prefix-scan", term: "Parallel prefix scan", definition: "Compute a combined result up to every position by grouping operations in parallel. Mamba combines affine state updates in sequence order." },
   { id: "kernel-fusion", term: "Kernel fusion", definition: "Combine GPU operations so their intermediate values can stay in fast local memory between steps." },
+  { id: "image-patch", term: "Image patch", definition: "A small square of pixels. ViT divides an image into non-overlapping patches and projects each into one token." },
+  { id: "vit-class-token", term: "Class token", definition: "A learned token prepended to the input sequence. A classifier reads its final encoder state to make a prediction for the whole input." },
+  { id: "vision-inductive-bias", term: "Inductive bias", definition: "An assumption a model builds in to help it learn. For example, a convolution uses local neighborhoods and shares filters across the image." },
 ];
