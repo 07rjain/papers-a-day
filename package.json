@@ -5,13 +5,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint app components content"
+    "lint": "eslint app components content lib scripts tests",
+    "test": "node --conditions=react-server --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
+    "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
+    "fast-xml-parser": "^5.12.1",
     "next": "^16.4.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
@@ -20,6 +24,7 @@
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.187.0",
     "eslint": "^10.15.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.8.0",
     "typescript-eslint": "^8.74.0"
   }

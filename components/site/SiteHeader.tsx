@@ -22,6 +22,7 @@ export function SiteHeader() {
         <nav className="header-links" aria-label="Site">
           <Link href="/#about">About</Link>
           <Link href="/glossary">Glossary</Link>
+          <Link href="/suggest">Suggest a paper</Link>
         </nav>
         <button
           type="button"
