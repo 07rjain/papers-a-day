@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LearningPath } from "@/components/study/LearningPath";
 
 export default function HomePage() {
@@ -9,6 +10,7 @@ export default function HomePage() {
           A beginner-friendly visual guide to landmark AI papers. Read the plain-English note, play
           with the figures, then try the question at the bottom.
         </p>
+        <p><Link href="/suggest">Suggest a paper</Link></p>
       </header>
       <section className="about" id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About this reading path</h2>
