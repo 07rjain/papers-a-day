@@ -93,6 +93,10 @@ export const paperGraph: Record<string, Entry> = {
   "29-speculative-decoding": { title: "Speculative decoding", cluster: "efficiency", buildsOn: [
     { slug: "05-transformer", reason: "Uses parallel scoring of drafted prefixes to speed up autoregressive Transformer decoding." },
   ] },
+  "30-vit": { title: "Vision Transformer", cluster: "vision", buildsOn: [
+    { slug: "05-transformer", reason: "Applies the original Transformer encoder and its global self-attention to a sequence of image patches." },
+    { slug: "06-bert", reason: "Adopts BERT’s learned classification token so the encoder can produce one representation for the entire input." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

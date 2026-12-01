@@ -28,13 +28,14 @@ import { meta as mamba } from "@/content/papers/26-mamba/content";
 import { meta as zeroShotCoT } from "@/content/papers/27-zero-shot-cot/content";
 import { meta as qlora } from "@/content/papers/28-qlora/content";
 import { meta as speculativeDecoding } from "@/content/papers/29-speculative-decoding/content";
+import { meta as vit } from "@/content/papers/30-vit/content";
 
 /**
  * Every paper's metadata. Interactive demos are registered separately in
  * `content/interactives.tsx` so the homepage does not load them.
  * Adding a paper: see README, "Adding a new paper".
  */
-export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding];
+export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit];
 
 export function learningOrder(): PaperMeta[] {
   return [...papers].sort((a, b) => a.sent.localeCompare(b.sent) || a.number - b.number);

@@ -1,0 +1,22 @@
+# Can a Transformer read an image?
+A sentence arrives as a sequence of tokens. A photograph arrives as a grid of pixels.
+The Vision Transformer asks whether we can use the same kind of encoder for both.
+To see how, follow one image from the pixel grid to a predicted label.
+# 1 · Turn pixels into tokens
+First, slice the image into square tiles, sixteen pixels on each side.
+At two hundred and twenty-four pixels square, that gives fourteen tiles per row and one hundred and ninety-six patches in total.
+Flatten each patch's red, green, and blue values. Apply the same learned linear projection to every patch.
+Add a learned position embedding to each token, so the encoder can use where the patch came from.
+At the front, insert a learned class token. Its final state will drive the prediction.
+# 2 · Let the patches share context
+In the encoder, every token can attend to every other token.
+A patch can draw information from a neighbor or from the other side of the image in one layer.
+The class token also participates in attention. After the last layer, the classifier reads its updated vector to predict a label.
+# 3 · Pre-training changes the comparison
+On ImageNet alone, large Vision Transformers trail the ResNet baselines.
+ImageNet twenty-one K closes much of the gap. With J F T three hundred million, the large models pull ahead.
+In Table Two, ViT Huge slash fourteen reaches eighty-eight point five five percent on ImageNet, and ninety point seven two on ImageNet Real.
+It reaches ninety-four point five five on C I F A R one hundred, and seventy-seven point six three averaged across nineteen V TAB tasks.
+On the same pre-training data, ViT Large slash sixteen beats the Big Transfer ResNet on original ImageNet with far fewer T P U core days.
+# Lesson
+Convolutions build in useful assumptions about nearby pixels. At sufficient scale, a Transformer can learn useful spatial patterns from patches.

@@ -8,6 +8,7 @@ export const clusters = {
   tools: { label: "Tools & retrieval", color: "var(--dv-negative)" },
   efficiency: { label: "Model efficiency", color: "var(--map-efficiency)" },
   architecture: { label: "Alternative architectures", color: "var(--map-architecture)" },
+  vision: { label: "Vision", color: "var(--map-vision)" },
 };
 
 export type Cluster = keyof typeof clusters;
