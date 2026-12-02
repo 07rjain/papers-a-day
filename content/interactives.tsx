@@ -36,4 +36,5 @@ export const interactives: Record<string, ComponentType> = {
   "28-qlora": dynamic(() => import("@/content/papers/28-qlora/interactive")),
   "29-speculative-decoding": dynamic(() => import("@/content/papers/29-speculative-decoding/interactive")),
   "30-vit": dynamic(() => import("@/content/papers/30-vit/interactive")),
+  "31-clip": dynamic(() => import("@/content/papers/31-clip/interactive")),
 };

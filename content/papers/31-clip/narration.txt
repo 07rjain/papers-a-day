@@ -1,0 +1,19 @@
+# Can a picture learn from a sentence?
+A picture of a dog might come with a caption about a walk in the park. What could a model learn by matching pictures with the words that came with them?
+CLIP uses two encoders. One turns a picture into a vector. The other turns a piece of text into a vector in the same space.
+# Setup · Learn from paired examples
+The researchers collected four hundred million image and text pairs from the internet. Their image encoder was a modified ResNet or a Vision Transformer, and their text encoder was a Transformer.
+Here is a toy batch. Each row is an image, and each column is a caption. Every cell compares two normalized vectors with a dot product, which gives their cosine similarity.
+# 1 · Learn by matching
+The original pairs sit on the diagonal. Read across a row and the image should pick its own caption. Read down a column and the caption should pick its own image.
+The model divides each similarity by a learned temperature. Then it averages cross entropy in both directions. Training makes each correct pair score higher relative to the other choices in the batch.
+In the paper's controlled comparison, switching from predicting a bag of words to matching pairs improved learning efficiency fourfold, as measured by zero shot ImageNet accuracy against images processed.
+# 2 · Turn labels into a classifier
+At test time, feed the text encoder one description per class. For example, a photo of a boxer can become a photo of a boxer, a type of pet.
+Encode the new picture and compare it with the class vectors. The closest one by cosine similarity gives the predicted class. The encoders stay fixed.
+On ImageNet, the default photo template gained one point three percentage points over bare labels. Averaging embeddings from eighty templates added another three point five points over the single template.
+# 3 · Test on shifted images
+The best zero shot model reached seventy six point two percent on ImageNet, matching the original supervised ResNet fifty. That is a comparison on one benchmark.
+Figure thirteen compares CLIP with a supervised ResNet one oh one at the same ImageNet accuracy. On ImageNet Sketch, CLIP scored sixty point two percent versus twenty five point two percent.
+# Lesson
+When pictures and words share a space, a written description can become a class without training a new classifier.

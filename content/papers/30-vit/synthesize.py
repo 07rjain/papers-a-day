@@ -20,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("voice", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--script", type=Path, default=Path(__file__).with_name("narration.txt"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     voice = PiperVoice.load(args.voice)
@@ -30,7 +31,7 @@ def main():
     samples = 0
     with wave.open(str(args.output / "narration.wav"), "wb") as output:
         output.setparams((1, 2, rate, 0, "NONE", "not compressed"))
-        for line in Path(__file__).with_name("narration.txt").read_text().splitlines():
+        for line in args.script.read_text().splitlines():
             if line.startswith("# "):
                 sections.append({"title": line[2:], "lines": []})
             elif line:
