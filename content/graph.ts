@@ -97,6 +97,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "05-transformer", reason: "Applies the original Transformer encoder and its global self-attention to a sequence of image patches." },
     { slug: "06-bert", reason: "Adopts BERT’s learned classification token so the encoder can produce one representation for the entire input." },
   ] },
+  "31-clip": { title: "CLIP", cluster: "vision", buildsOn: [
+    { slug: "30-vit", reason: "Uses the Vision Transformer as one of its image encoder architectures." },
+    { slug: "05-transformer", reason: "Uses a Transformer to encode the captions and class prompts into vectors." },
+    { slug: "08-gpt3", reason: "Extends the zero-shot prompting idea to vision by using natural language to specify the classes." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

@@ -149,6 +149,11 @@ export const keyIdeas: Record<string, string[]> = {
     "Global self-attention mixes information across patches. The final class token drives the prediction.",
     "Pre-training scale changed the comparison with ResNets. ViT-H/14 reached 88.55% on ImageNet after JFT-300M pre-training.",
   ],
+  "31-clip": [
+    "Train separate image and text encoders to compare normalized embeddings in one shared space.",
+    "Apply cross-entropy across rows and columns of the batch similarity matrix, with the original pairs on the diagonal.",
+    "Use text prompts as class vectors at test time and rank them by similarity to the image.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -215,6 +220,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "28-qlora", buildsOn: "LoRA’s low-rank updates (paper 12), the original LLaMA family behind Llama 2 (paper 24), and the memory-efficiency theme of FlashAttention (paper 25)" },
   { slug: "29-speculative-decoding", buildsOn: "the Transformer decoder (paper 05) and the inference-efficiency questions in FlashAttention (paper 25) and Mixtral (paper 22)" },
   { slug: "30-vit", buildsOn: "the Transformer encoder (paper 05) and BERT’s classification token (paper 06)" },
+  { slug: "31-clip", buildsOn: "ViT’s image encoder (paper 30), the Transformer (paper 05), and zero-shot prompting (paper 08)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -436,4 +442,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "image-patch", term: "Image patch", definition: "A small square of pixels. ViT divides an image into non-overlapping patches and projects each into one token." },
   { id: "vit-class-token", term: "Class token", definition: "A learned token prepended to the input sequence. A classifier reads its final encoder state to make a prediction for the whole input." },
   { id: "vision-inductive-bias", term: "Inductive bias", definition: "An assumption a model builds in to help it learn. For example, a convolution uses local neighborhoods and shares filters across the image." },
+  { id: "clip-embedding", term: "Shared embedding space", definition: "A coordinate system where vectors produced from different kinds of input can be compared directly. CLIP puts images and text in the same space." },
+  { id: "clip-contrastive", term: "Contrastive learning", definition: "Learning by scoring known pairs against competing pairs. CLIP uses the other images and captions in a batch as competitors." },
+  { id: "clip-temperature", term: "Softmax temperature", definition: "A positive number that divides the similarity scores before softmax. A smaller temperature makes the probability distribution more peaked." },
+  { id: "clip-prompt-ensemble", term: "Prompt ensemble", definition: "Several phrasings for the same class. CLIP averages their text embeddings to make a single class representation." },
 ];
