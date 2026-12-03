@@ -102,6 +102,9 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "05-transformer", reason: "Uses a Transformer to encode the captions and class prompts into vectors." },
     { slug: "08-gpt3", reason: "Extends the zero-shot prompting idea to vision by using natural language to specify the classes." },
   ] },
+  "32-ddpm": { title: "DDPM", cluster: "vision", buildsOn: [
+    { slug: "05-transformer", reason: "Uses the Transformer’s sinusoidal position embeddings to tell the denoiser the time step and applies self-attention to image features." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
