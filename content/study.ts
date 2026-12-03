@@ -154,6 +154,11 @@ export const keyIdeas: Record<string, string[]> = {
     "Apply cross-entropy across rows and columns of the batch similarity matrix, with the original pairs on the diagonal.",
     "Use text prompts as class vectors at test time and rank them by similarity to the image.",
   ],
+  "32-ddpm": [
+    "The forward schedule gradually trades image signal for Gaussian noise. The cumulative product ᾱₜ lets training jump to any step.",
+    "A time-conditioned U-Net estimates ε. The reverse chain uses that estimate to generate an image from fresh noise.",
+    "The simplified loss improved sample quality in the paper’s experiments, while the full variational objective gave shorter lossless codes.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -221,9 +226,16 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "29-speculative-decoding", buildsOn: "the Transformer decoder (paper 05) and the inference-efficiency questions in FlashAttention (paper 25) and Mixtral (paper 22)" },
   { slug: "30-vit", buildsOn: "the Transformer encoder (paper 05) and BERT’s classification token (paper 06)" },
   { slug: "31-clip", buildsOn: "ViT’s image encoder (paper 30), the Transformer (paper 05), and zero-shot prompting (paper 08)" },
+  { slug: "32-ddpm", buildsOn: "the Transformer’s sinusoidal embeddings and self-attention (paper 05), continuing the Vision sequence after ViT and CLIP" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "ddpm-gaussian-noise", term: "Gaussian noise", definition: "Random perturbations drawn from a normal distribution, with values near zero more likely than values far from zero." },
+  { id: "ddpm-noise-schedule", term: "Noise schedule (βₜ)", definition: "The list of variances for the fresh noise added at each forward diffusion step." },
+  { id: "ddpm-alpha-bar", term: "Cumulative signal coefficient (ᾱₜ)", definition: "The product of 1 − β at all steps up to t. Its square root scales the clean input in the forward shortcut." },
+  { id: "ddpm-denoiser", term: "Denoising network", definition: "A model that receives a noisy example and a step index. In DDPM it predicts the noise used to make that example." },
+  { id: "ddpm-fid", term: "Fréchet Inception Distance (FID)", definition: "A comparison of feature distributions from real and generated images. Lower is better when the evaluation setup is fixed." },
+  { id: "ddpm-rate-distortion", term: "Rate–distortion", definition: "The tradeoff between the number of bits sent and the reconstruction error after decoding those bits." },
   { id: "nf4", term: "4-bit NormalFloat (NF4)", definition: "A 16-value quantization format based on normal-distribution quantiles. It includes exact zero and places more representable values near zero." },
   { id: "blockwise-quantization", term: "Blockwise quantization", definition: "Rounding weights to a compact set of values in small groups, each with its own scale for reconstruction." },
   { id: "speculative-decoding", term: "Speculative decoding", definition: "A decoding algorithm that uses a cheap model to propose tokens, then verifies them with the target model in parallel while preserving its output distribution." },

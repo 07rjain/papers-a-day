@@ -1,0 +1,20 @@
+# Can an image start as static?
+Imagine starting with the static on an old television. How could a computer turn that randomness into a new picture?
+Denoising diffusion models learn from a task we can set up ourselves. Take a real picture, scramble it a little, and ask a network to estimate the noise.
+# Setup · A chain from data to noise
+Noise here means random changes to pixel values. Each forward step shrinks the current image slightly and adds fresh Gaussian noise, with small changes more common than large ones.
+The authors use one thousand steps. The noise variance per step increases linearly from point zero zero zero one to point zero two.
+By the final step, almost all the original signal has faded. The image looks like a draw from a standard Gaussian.
+# 1 · Jump to any noise level in training
+We can roll all the forward steps into one equation. Alpha bar is the product of the fractions of signal variance retained at each step.
+Its square root scales the clean image. The square root of one minus alpha bar scales one fresh Gaussian draw.
+That shortcut lets us pick a random step and build a noisy training example directly.
+# 2 · Learn to predict the noise
+The denoising network receives the noisy image and its time step. Its job is to predict the random draw we used to make that example.
+We know the draw, so we can train by squaring the difference between the prediction and the actual noise.
+To generate an image, draw fresh static and work backward. At each step, the noise estimate sets the center of the next draw. Repeat until the chain reaches the image.
+# 3 · Broad structure emerges early
+On unconditional CIFAR ten, the paper reports an F I D of three point one seven and an Inception Score of nine point four six.
+The authors also studied the chain as a progressive code. Reconstructions improved steeply with the first bits, while much of the lossless code length went to tiny, nearly invisible differences.
+# Lesson · Learn small steps from noise to data
+Generation is a sequence of small corrections. Learning how to make each correction gives the model a way to turn fresh randomness into a new image.

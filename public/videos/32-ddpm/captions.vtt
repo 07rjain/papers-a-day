@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.356
+Imagine starting with the static on an old television.
+How
+
+00:00:03.356 --> 00:00:06.711
+could a computer turn that randomness into a new
+picture?
+
+00:00:07.111 --> 00:00:11.900
+Denoising diffusion models learn from a task we can set
+up ourselves. Take a
+
+00:00:11.900 --> 00:00:16.689
+real picture, scramble it a little, and ask a network
+to estimate the noise.
+
+00:00:17.089 --> 00:00:22.694
+Noise here means random changes to pixel values. Each
+forward step shrinks the current
+
+00:00:22.694 --> 00:00:28.699
+image slightly and adds fresh Gaussian noise, with
+small changes more common than large ones.
+
+00:00:29.099 --> 00:00:33.290
+The authors use 1,000 steps. The noise variance
+
+00:00:33.290 --> 00:00:37.481
+per step increases linearly from 0.0001 to 0.02.
+
+00:00:37.881 --> 00:00:41.270
+By the final step, almost all the original signal has
+
+00:00:41.270 --> 00:00:44.998
+faded. The image looks like a draw from a standard
+Gaussian.
+
+00:00:45.398 --> 00:00:49.238
+We can roll all the forward steps into one equation.
+Alpha bar
+
+00:00:49.238 --> 00:00:53.397
+is the product of the fractions of signal variance
+retained at each step.
+
+00:00:53.797 --> 00:00:57.495
+Its square root scales the clean image. The square root
+
+00:00:57.495 --> 00:01:01.193
+of one minus alpha bar scales one fresh Gaussian draw.
+
+00:01:01.593 --> 00:01:06.597
+That shortcut lets us pick a random step and build a
+noisy training example directly.
+
+00:01:06.997 --> 00:01:10.675
+The denoising network receives the noisy image and its
+time step. Its
+
+00:01:10.675 --> 00:01:14.659
+job is to predict the random draw we used to make that
+example.
+
+00:01:15.059 --> 00:01:18.017
+We know the draw, so we can train by squaring
+
+00:01:18.017 --> 00:01:20.679
+the difference between the prediction and the actual
+noise.
+
+00:01:21.079 --> 00:01:26.298
+To generate an image, draw fresh static and work
+backward. At each step, the noise
+
+00:01:26.298 --> 00:01:31.516
+estimate sets the center of the next draw. Repeat until
+the chain reaches the image.
+
+00:01:31.916 --> 00:01:39.892
+On unconditional CIFAR-10, the paper reports an FID of
+3.17 and an Inception Score of 9.46.
+
+00:01:40.292 --> 00:01:44.344
+The authors also studied the chain as a progressive
+code.
+
+00:01:44.344 --> 00:01:48.396
+Reconstructions improved steeply with the first bits,
+while much of
+
+00:01:48.396 --> 00:01:52.448
+the lossless code length went to tiny, nearly invisible
+differences.
+
+00:01:52.848 --> 00:01:57.010
+Generation is a sequence of small corrections. Learning
+how to make each correction
+
+00:01:57.010 --> 00:02:01.172
+gives the model a way to turn fresh randomness into a
+new image.
