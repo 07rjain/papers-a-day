@@ -159,6 +159,12 @@ export const keyIdeas: Record<string, string[]> = {
     "A time-conditioned U-Net estimates ε. The reverse chain uses that estimate to generate an image from fresh noise.",
     "The simplified loss improved sample quality in the paper’s experiments, while the full variational objective gave shorter lossless codes.",
   ],
+  "33-latent-diffusion": [
+    "A separately trained autoencoder preserves spatial structure in a smaller learned grid.",
+    "The U-Net learns to predict noise on that grid, and the decoder runs once after sampling.",
+    "Cross-attention lets each image feature draw on a different mix of prompt token values.",
+    "Moderate downsampling saves repeated work while preserving detail the decoder needs.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -227,6 +233,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "30-vit", buildsOn: "the Transformer encoder (paper 05) and BERT’s classification token (paper 06)" },
   { slug: "31-clip", buildsOn: "ViT’s image encoder (paper 30), the Transformer (paper 05), and zero-shot prompting (paper 08)" },
   { slug: "32-ddpm", buildsOn: "the Transformer’s sinusoidal embeddings and self-attention (paper 05), continuing the Vision sequence after ViT and CLIP" },
+  { slug: "33-latent-diffusion", buildsOn: "DDPM’s noise prediction, CLIP’s vision–language connection, and the Transformer’s cross-attention" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -458,4 +465,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "clip-contrastive", term: "Contrastive learning", definition: "Learning by scoring known pairs against competing pairs. CLIP uses the other images and captions in a batch as competitors." },
   { id: "clip-temperature", term: "Softmax temperature", definition: "A positive number that divides the similarity scores before softmax. A smaller temperature makes the probability distribution more peaked." },
   { id: "clip-prompt-ensemble", term: "Prompt ensemble", definition: "Several phrasings for the same class. CLIP averages their text embeddings to make a single class representation." },
+  { id: "perceptual-autoencoder", term: "Perceptual autoencoder", definition: "An encoder and decoder trained to preserve how an image looks through a compact representation." },
+  { id: "latent-grid", term: "Latent grid", definition: "A two-dimensional array of learned feature vectors that encodes an image." },
+  { id: "downsampling-factor", term: "Downsampling factor", definition: "The ratio of input to latent size along each spatial axis. A factor f reduces the number of grid positions by f squared." },
+  { id: "classifier-free-guidance", term: "Classifier-free guidance", definition: "A sampling technique that amplifies how much a condition changes the denoiser’s prediction, using predictions with and without that condition." },
 ];

@@ -1,0 +1,24 @@
+How can a diffusion model draw a detailed picture without repeatedly working on every pixel?
+Rombach and colleagues move the expensive part of image generation into a smaller grid of learned features.
+The grid still has rows and columns, so nearby features can describe nearby parts of the picture.
+
+First, train an autoencoder to reconstruct real images.
+The encoder squeezes each side of the image by a factor called F, and the decoder learns to turn the resulting features back into pixels.
+For a two hundred fifty six pixel square and a factor of eight, the latent grid is thirty two by thirty two.
+That is sixty four times fewer spatial positions. The number of channels can also change.
+
+Now fix the autoencoder and train the diffusion model.
+Encode an image, pick a noise level, and add Gaussian noise to its latent grid.
+The U-Net tries to predict the added noise. The loss is the average squared difference between its guess and the known noise.
+To generate an image, start with fresh noise, update the latent over many steps, then decode it once.
+
+How does the prompt steer those updates? A text encoder makes a vector for each token.
+Inside the U-Net, image features supply the queries. Text features supply the keys and values.
+Each image location gets a weighted mix of text features. For example, a feature near the sky might put more weight on the word blue.
+
+Packing the grid tighter saves work, but eventually the autoencoder loses useful details.
+In the paper's compression sweep, factors four and eight gave a strong speed and quality balance.
+On two hundred fifty six pixel MS COCO images, the text model scored an F I D of twenty three point three one without guidance, and twelve point six three with classifier-free guidance.
+Both used two hundred fifty DDIM sampling steps. Lower F I D means closer to the reference images on this benchmark.
+
+The lesson is to preserve enough image detail in the latent grid, then do the repeated work there.
