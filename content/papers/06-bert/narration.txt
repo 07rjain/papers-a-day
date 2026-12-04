@@ -1,0 +1,17 @@
+# How can a model learn from both sides of a blank?
+Try completing this sentence. The hikers reached the blank just as the sun came up. They could have reached a cabin, a bridge, or a summit.
+Now add a clue. From the top, they could see the whole valley. With that right-hand context, summit makes more sense.
+# Setup · One encoder, both directions
+BERT uses a stack of Transformer encoder layers. In every layer, each token can gather information from tokens before and after it.
+That creates a training problem. If the answer is already visible, asking the encoder to recover it can be as easy as copying.
+# 1 · Predict the original token
+BERT selects fifteen percent of WordPiece positions as prediction targets. WordPieces can be whole words or pieces of words.
+At a selected position, the input usually shows a mask. Eighty percent become masks, ten percent get a random token, and ten percent stay unchanged. All selected positions keep their original tokens as targets.
+# 2 · Check whether the spans are adjacent
+BERT also packs two text spans into the same input. A separator marks the boundary, and a special class token sits at the start.
+Half the time the second span is what actually followed the first. Half the time it is sampled at random. A classifier reads the class token to predict which case it is.
+# 3 · Reuse the encoder
+For a new task, start from the pretrained encoder, add a small task-specific output layer, and train both on labeled examples.
+For question answering, the input holds the question and passage together. The output scores where an answer can start and end. In the paper's SQuAD two point oh test, a single BERT Large model scored eighty-three point one F one.
+# Lesson · Pre-train once, fine-tune per task
+Learning to recover missing tokens gives the encoder practice using both sides. Fine-tuning turns those same contextual representations into predictions for a specific task.

@@ -1,5 +1,7 @@
 import type { PaperMeta } from "@/content/types";
 
+const video = "/videos/06-bert";
+
 export const meta = {
   number: 6,
   slug: "06-bert",
@@ -8,27 +10,29 @@ export const meta = {
   year: 2018,
   url: "https://arxiv.org/abs/1810.04805",
   sent: "2026-11-04",
-  hook: "Hide words and guess them from both sides, then reuse that one encoder for almost any language task.",
+  hook: "How can a model learn from both sides of a blank and use that skill on new tasks?",
+  abstract: "BERT pre-trains a Transformer encoder on unlabeled text. The encoder learns to recover selected tokens using context on both sides and to tell whether two text spans appeared consecutively. A task-specific output layer and labeled examples then adapt the pre-trained model to tasks such as sentence classification and extractive question answering. The paper reports an official GLUE score of 80.5 (§4.1) and a SQuAD v2.0 test F1 of 83.1 for a single BERT-Large model (Table 3).",
+  video: {
+    src: video + "/explainer.mp4",
+    poster: video + "/poster.jpg",
+    captions: video + "/captions.vtt",
+  },
   explanation: [
     [
-      "Today's paper is ",
-      {
-        text: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
-        href: "https://arxiv.org/abs/1810.04805",
-      },
-      " by Devlin, Chang, Lee and Toutanova (2018). It takes ",
-      { text: "yesterday's Transformer", href: "/papers/05-transformer" },
-      " and keeps only the encoder half.",
+      "Imagine reading “The hikers reached the ___.” Several words fit. Add “From the top, they could see the whole valley,” and “summit” becomes a better guess. BERT uses the ",
+      { text: "Transformer encoder (#05)", href: "/papers/05-transformer" },
+      " so that every layer can use clues on either side of each token. If the target token stayed visible all the time, the encoder could learn to copy it.",
     ],
     [
-      'Older language models read left to right and guessed the next word, so they only used the words before a gap. BERT wants both sides: "The man went to the ___ to buy milk" is easy once you see "to buy milk". But if every word can see both sides, a word-guessing model could just peek at the answer. So BERT plays fill-in-the-blank instead: it hides about 15% of the words (mostly with a [MASK] token, sometimes a random word, sometimes leaving it alone) and learns to recover them from everything around them. It also learns to tell whether sentence B really came after sentence A.',
+      "The first pre-training task is masked language modeling. BERT selects 15% of WordPiece positions for prediction. At those positions, the input shows [MASK] 80% of the time, a random token 10% of the time, and the original token 10% of the time. The target is always the original token at the selected position. Using a mix reduces the mismatch with fine-tuning, where [MASK] does not appear (§3.1).",
     ],
     [
-      "After pre-training on about 3.3 billion words of books and Wikipedia, the same model is fine-tuned for each task by adding one tiny output layer and training a little more. That one recipe set new records on 11 language tasks, including GLUE and the SQuAD question-answering benchmark.",
+      "The second pre-training task uses a pair of text spans. BERT packs them together with a separator and adds a learned segment embedding to each token to mark its span. The final vector at the special first token, [CLS], is used to predict whether the second span was the actual continuation of the first or a random span (§3 and §3.1).",
+    ],
+    [
+      "Each new task starts from the same pre-trained weights and learns its own updated copy. A sentiment classifier reads the final [CLS] vector to label the whole input. A question-answering model reads token vectors from the question and passage to score the start and end of an answer (§3.2 and §4.2).",
     ],
   ],
-  question:
-    "In your own words, why does BERT hide words with [MASK] instead of just predicting the next word like a normal language model?",
-  answer:
-    "Next-word prediction only lets a model use the left side of the sentence. BERT wants every word's representation to use both sides, but in a bidirectional model each position can see the word it's meant to predict, so the task would be trivial. Masking hides the target word so the model has to work it out from the context on both sides. (The 80/10/10 mix of [MASK], random and unchanged words avoids a mismatch, since [MASK] never appears during fine-tuning.)",
+  question: "How would you design a pre-training experiment to test whether recognizing adjacent text spans helps BERT answer questions?",
+  answer: "Train two encoders with the same architecture, input pairs, masked token objective, training data and training budget. Give only one the adjacency loss. Fine-tune both the same way, repeat with multiple seeds and compare held-out question-answering scores. Section 5.1 reports a comparison on SQuAD v1.1. You could also vary how the random spans are chosen to see whether the gain depends on the kind of negative example.",
 } satisfies PaperMeta;
