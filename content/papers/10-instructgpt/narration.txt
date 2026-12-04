@@ -1,0 +1,19 @@
+# Can a smaller model follow instructions better?
+Ask a language model to explain why the sky is blue. A model trained to continue text might write another question. An assistant should answer the question you asked.
+# Setup · From text continuation to an assistant
+Instruct G P T starts with a pretrained G P T three. The paper tests what happens when you change the training signal after pretraining.
+The diagram follows that signal from example answers to human rankings, and finally to an update to the model that writes the answers.
+# 1 · Demonstrations teach the format
+First, labelers write answers that demonstrate what good instruction following looks like. The model learns to make those answers more likely. This is supervised fine tuning.
+# 2 · Rankings teach a scorer
+Next, models generate several replies to the same prompt. A labeler ranks them. Every ordered pair tells the scorer which reply should get the higher score.
+The bigger the score gap, the more confident the scorer is that a labeler would pick the higher scoring answer.
+# 3 · The scorer guides practice
+The supervised model tries fresh prompts. The reward model scores its replies, and an algorithm called P P O updates the writer so higher scoring replies become more likely.
+The score is an estimate based on examples. The objective penalizes large changes from the supervised writer, because moving too far can make it easier to exploit the scorer's mistakes.
+The main variant also keeps learning from pretraining text. This reduces some of the benchmark losses caused by fine tuning.
+# 4 · Human feedback can outweigh size
+On the study's test prompts, labelers preferred answers from the one point three billion parameter Instruct G P T to answers from the one hundred seventy five billion parameter base model.
+At the same size, the tuned model was preferred eighty five percent of the time against base G P T three, and seventy one percent against a version given examples in the prompt.
+# Lesson · Train for the behavior you want
+The training signal can matter more than size for the behavior you measure. A learned score still reflects the people and prompts behind it.
