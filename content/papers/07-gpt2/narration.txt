@@ -1,0 +1,18 @@
+# Can finishing text teach a model many tasks?
+Imagine reading a short passage about a library, then seeing a question about when it opens, followed by the letter A. The natural continuation is an answer.
+GPT two explores whether the same habit of finishing text can handle several tasks.
+# Setup · Learn to predict the next token
+During training, the model reads part of a document and predicts the next token, a piece of text. The following token in the document supplies the target.
+The authors built Web Text from pages linked on Reddit. After cleaning, it contained slightly over eight million documents. The paper shows examples where ordinary web pages already contain translations.
+# 1 · A prompt can specify the task
+At evaluation time, the authors change the text in front of the model. A passage, conversation history, and a final answer cue turn text completion into reading comprehension.
+On the Co Q A development set, this reached fifty-five F one without training on the benchmark's question and answer pairs. F one here measures how well the generated answer matches the reference using word overlap.
+# 2 · Bigger models improve at using context
+Lambada asks the model to predict the final word of a passage. Earlier sentences can supply the clue.
+In Table Three, accuracy rises from about forty-six percent for the smallest model to about sixty-three percent for the largest. That largest score uses a filter that rules out common words unlikely to end the passage.
+# 3 · A cue can help without solving the task
+For summarization, the authors append T L D R to an article, then generate a continuation. Removing that cue drops average Rouge F one from twenty-one point four to fifteen point zero three.
+Even with the cue, the score barely beats picking random sentences from the article. The paper notes that generated summaries sometimes confuse details.
+# One lesson · The prompt steers the continuation
+A single next-token model can try different tasks by continuing different patterns. The model weights stay fixed, and the results depend on the task.
+Try it with the same passage and two different cues. A question calls for a specific detail. A summary asks for the main idea.
