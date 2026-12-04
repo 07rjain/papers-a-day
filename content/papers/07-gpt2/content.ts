@@ -8,24 +8,28 @@ export const meta = {
   year: 2019,
   url: "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
   sent: "2026-11-05",
-  hook: "A big left-to-right language model starts doing tasks from a prompt alone, with no fine-tuning.",
+  hook: "Can a model learn to answer questions just by learning to finish text?",
+  abstract: "GPT-2 is a Transformer trained to predict the next token in WebText, a collection of web documents. A prompt makes different tasks look like text completion. Given a passage, conversation history, and an answer cue, the largest model scored 55 F1 on CoQA development without training on the benchmark’s question–answer pairs (§3.5). The same approach elicited translation and summarization, with much weaker results on those tasks (§§3.6–3.7).",
+  video: {
+    src: "/videos/07-gpt2/explainer.mp4",
+    poster: "/videos/07-gpt2/poster.jpg",
+    captions: "/videos/07-gpt2/captions.vtt",
+  },
   explanation: [
     [
-      "Today's paper is ",
-      {
-        text: "Language Models are Unsupervised Multitask Learners",
-        href: "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
-      },
-      " by Radford, Wu, Child, Luan, Amodei and Sutskever at OpenAI (2019) — the GPT-2 paper. Yesterday ",
-      { text: "BERT", href: "/papers/06-bert" },
-      " kept the Transformer's encoder and filled in masked words from both sides. GPT-2 takes the other half: the decoder, reading left to right and guessing the next word.",
+      "A token is a piece of text, such as a word or part of a word. GPT-2 uses a decoder-only version of the ",
+      { text: "Transformer (#05)", href: "/papers/05-transformer" },
+      ". At each step it reads the prefix and assigns probabilities to possible next tokens. During training, the next token already in the document supplies the target. During generation, the model appends a token and then uses the longer prefix to predict again.",
     ],
     [
-      'They trained it on WebText, about 8 million web pages (around 40GB) linked from Reddit posts with at least 3 karma, in four sizes up to 1.5 billion parameters. The claim is that once the model is big enough and the training text is diverse enough, it starts doing downstream tasks from a natural-language prompt alone — no fine-tuning, no new heads. Append "TL;DR:" and it tries to summarise; show a few English–French lines and it continues the pattern; put a document, a question and "A:" and it answers. On CoQA it scored 55 F1 zero-shot, matching or beating 3 of 4 supervised baselines without using the 127k training examples, and it set zero-shot records on 7 of 8 language-modelling datasets. Bigger models did better in a smooth way (LAMBADA accuracy climbed from about 46% at 117M to about 63% at 1.5B). Summarisation with the TL;DR cue stayed only rudimentary.',
+      "WebText contains text from pages linked on Reddit. Some pages demonstrate tasks in ordinary prose. Table 1, for example, shows passages where a phrase in one language is followed by its translation. To predict such text well, the model can learn to continue the pattern.",
+    ],
+    [
+      "At evaluation time, the prompt can cue a pattern. A document, conversation history, and the marker A: cue an answer. An article followed by TL;DR: cues a summary. The model weights stay fixed. The translation experiment also supplies example pairs in the prompt, a technique explored systematically in ",
+      { text: "GPT-3 (#08)", href: "/papers/08-gpt3" },
+      ".",
     ],
   ],
-  question:
-    "In your own words, why can a model trained only to predict the next word start answering questions or summarizing just from a prompt, and why does making the model bigger help?",
-  answer:
-    "The training corpus contains many natural demonstrations of those tasks (Q&A, TL;DR summaries, translation pairs). Predicting the next token on that data presses the model to continue in the same pattern when given a similar prompt (zero-shot task transfer). Larger capacity improves this in a log-linear way across tasks in the paper's plots — small models barely beat trivial baselines; GPT-2 starts to show real zero-shot skill.",
+  question: "How would you test whether GPT-2 learned to answer questions from a passage or simply learned the wording of examples it saw on the web?",
+  answer: "Create fresh passages with answers that only appear in the passage, and check for overlap with training text. Try rewording the question and swapping the answer in the passage. A model that uses the passage should adapt its answer to the new information.",
 } satisfies PaperMeta;
