@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.028
+Try completing this sentence. The hikers reached the
+blank just as the sun came up. They could have
+
+00:00:06.028 --> 00:00:08.707
+reached a cabin, a bridge, or a summit.
+
+00:00:09.107 --> 00:00:15.924
+Now add a clue. From the top, they could see the
+whole valley. With that right-hand context, summit
+
+00:00:15.924 --> 00:00:17.060
+makes more sense.
+
+00:00:17.460 --> 00:00:24.835
+BERT uses a stack of Transformer encoder layers. In
+every layer, each token can gather information from
+
+00:00:24.835 --> 00:00:27.004
+tokens before and after it.
+
+00:00:27.404 --> 00:00:33.991
+That creates a training problem. If the answer is
+already visible, asking the encoder to recover it can
+
+00:00:33.991 --> 00:00:35.821
+be as easy as copying.
+
+00:00:36.221 --> 00:00:43.196
+BERT selects fifteen percent of WordPiece positions
+as prediction targets. WordPieces can be whole words
+
+00:00:43.196 --> 00:00:45.056
+or pieces of words.
+
+00:00:45.456 --> 00:00:53.576
+At a selected position, the input usually shows a
+mask. Eighty percent become masks, ten percent get a
+
+00:00:53.576 --> 00:01:00.342
+random token, and ten percent stay unchanged. All
+selected positions keep their original tokens as
+
+00:01:00.342 --> 00:01:00.793
+targets.
+
+00:01:01.193 --> 00:01:08.390
+BERT also packs two text spans into the same input. A
+separator marks the boundary, and a special class
+
+00:01:08.390 --> 00:01:10.284
+token sits at the start.
+
+00:01:10.684 --> 00:01:16.819
+Half the time the second span is what actually
+followed the first. Half the time it is sampled at
+
+00:01:16.819 --> 00:01:21.016
+random. A classifier reads the class token to predict
+which case it is.
+
+00:01:21.416 --> 00:01:28.841
+For a new task, start from the pretrained encoder,
+add a small task-specific output layer, and train
+
+00:01:28.841 --> 00:01:30.588
+both on labeled examples.
+
+00:01:30.988 --> 00:01:37.211
+For question answering, the input holds the question
+and passage together. The output scores where an
+
+00:01:37.211 --> 00:01:44.601
+answer can start and end. In the paper's SQuAD two
+point oh test, a single BERT Large model scored
+
+00:01:44.601 --> 00:01:46.546
+eighty-three point one F one.
+
+00:01:46.946 --> 00:01:54.173
+Learning to recover missing tokens gives the encoder
+practice using both sides. Fine-tuning turns those
+
+00:01:54.173 --> 00:01:58.509
+same contextual representations into predictions for
+a specific task.
