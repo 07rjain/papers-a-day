@@ -1,0 +1,17 @@
+# What should grow with more compute?
+Imagine you have enough computing power to train a language model. Should you buy a bigger model, feed it more text, or let it train for longer?
+A language model learns to predict the next token, a chunk of text. Test loss measures how much probability it gives the tokens that actually come next in held-out text. Lower is better.
+# 1 · Loss falls predictably
+This diagram puts scale on the horizontal axis and loss on the vertical axis. Both axes are logarithmic. Each equal horizontal step multiplies the scale by the same amount.
+In the model-size fit, the exponent is zero point zero seven six. Ten times as many parameters multiplies the predicted loss by about zero point eight four, provided data and training are sufficient.
+The paper reports a separate fit for dataset size, and another for compute. A straight line on this plot means a constant proportional improvement for a constant scale multiplier.
+# 2 · Too little data limits gains
+Keep the dataset fixed and the model-size curve starts to flatten. The model has more capacity, but it keeps learning from the same pool of text.
+The authors fit this interaction with one equation. In their tests, growing the model eightfold called for roughly five times as much data to keep the overfitting penalty comparable.
+Here the relevant quantity is the number of tokens in the dataset. During training, the same token can be seen more than once. The count of tokens processed can therefore exceed the size of the dataset.
+# 3 · Spend the budget on a larger model
+A larger model can reach a given loss using fewer tokens. That can make a short run of a large model a better use of compute than a long run of a small one.
+In the paper's compute-efficient fit, ten times the compute went with about five times the parameters and about twice the tokens processed.
+The authors also saw a limit to this forecast. Far beyond their experiments, the compute curve predicted lower loss than the available data would allow.
+# Lesson
+Use a scaling curve to plan a training run, and check where data or compute could make the prediction fail.

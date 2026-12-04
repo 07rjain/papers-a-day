@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.013
+Imagine you have enough computing power to train a
+language model. Should you buy a bigger model, feed it
+
+00:00:06.013 --> 00:00:08.545
+more text, or let it train for longer?
+
+00:00:08.945 --> 00:00:15.342
+A language model learns to predict the next token, a
+chunk of text. Test loss measures how much probability
+
+00:00:15.342 --> 00:00:20.056
+it gives the tokens that actually come next in held-out
+text. Lower is better.
+
+00:00:20.456 --> 00:00:27.104
+This diagram puts scale on the horizontal axis and loss
+on the vertical axis. Both axes are logarithmic. Each
+
+00:00:27.104 --> 00:00:30.603
+equal horizontal step multiplies the scale by the same
+amount.
+
+00:00:31.003 --> 00:00:38.784
+In the model-size fit, the exponent is zero point zero
+seven six. Ten times as many parameters multiplies the
+
+00:00:38.784 --> 00:00:44.517
+predicted loss by about zero point eight four, provided
+data and training are sufficient.
+
+00:00:44.917 --> 00:00:51.851
+The paper reports a separate fit for dataset size, and
+another for compute. A straight line on this plot means
+
+00:00:51.851 --> 00:00:54.971
+a constant proportional improvement for a constant
+scale multiplier.
+
+00:00:55.371 --> 00:01:01.344
+Keep the dataset fixed and the model-size curve starts
+to flatten. The model has more capacity, but it keeps
+
+00:01:01.344 --> 00:01:03.544
+learning from the same pool of text.
+
+00:01:03.944 --> 00:01:10.260
+The authors fit this interaction with one equation. In
+their tests, growing the model eightfold called for
+
+00:01:10.260 --> 00:01:14.719
+roughly five times as much data to keep the overfitting
+penalty comparable.
+
+00:01:15.119 --> 00:01:21.185
+Here the relevant quantity is the number of tokens in
+the dataset. During training, the same token can be
+
+00:01:21.185 --> 00:01:26.612
+seen more than once. The count of tokens processed can
+therefore exceed the size of the dataset.
+
+00:01:27.012 --> 00:01:32.677
+A larger model can reach a given loss using fewer
+tokens. That can make a short run of a large model a
+
+00:01:32.677 --> 00:01:35.766
+better use of compute than a long run of a small one.
+
+00:01:36.166 --> 00:01:42.680
+In the paper's compute-efficient fit, ten times the
+compute went with about five times the parameters and
+
+00:01:42.680 --> 00:01:44.595
+about twice the tokens processed.
+
+00:01:44.995 --> 00:01:51.185
+The authors also saw a limit to this forecast. Far
+beyond their experiments, the compute curve predicted
+
+00:01:51.185 --> 00:01:54.097
+lower loss than the available data would allow.
+
+00:01:54.497 --> 00:02:00.929
+Use a scaling curve to plan a training run, and check
+where data or compute could make the prediction fail.

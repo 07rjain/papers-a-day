@@ -1,34 +1,37 @@
 import type { PaperMeta } from "@/content/types";
 
+const video = "/videos/09-scaling-laws";
+
 export const meta = {
   number: 9,
   slug: "09-scaling-laws",
   title: "Scaling Laws for Neural Language Models",
   authors:
-    "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei, OpenAI / Johns Hopkins",
+    "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
   year: 2020,
   url: "https://arxiv.org/abs/2001.08361",
   sent: "2026-11-07",
-  hook: "Loss falls on a predictable power law as you scale parameters, data, and compute, so you can forecast a bigger model before you build it.",
+  hook: "With more compute, should you train a bigger language model, use more text, or train for longer?",
+  abstract: "Kaplan and colleagues measured how well Transformer language models predict the next token as model size, dataset size, and training compute grow. When a single factor limits performance, test loss follows an empirical power law. The study also measures where a fixed dataset limits gains and finds that larger models can reach the same loss with fewer tokens. In the paper’s compute-efficient fit, ten times the compute goes with about five times the parameters and twice the tokens processed (Figure 14).",
+  video: {
+    src: video + "/explainer.mp4",
+    poster: video + "/poster.jpg",
+    captions: video + "/captions.vtt",
+  },
   explanation: [
     [
-      "Today's paper is ",
-      {
-        text: "Scaling Laws for Neural Language Models",
-        href: "https://arxiv.org/abs/2001.08361",
-      },
-      " by Kaplan and others at OpenAI (2020). ",
-      { text: "GPT-2", href: "/papers/07-gpt2" },
-      " and ",
-      { text: "GPT-3", href: "/papers/08-gpt3" },
-      " kept getting better as they got bigger. This paper asks exactly how much better, and what you should make bigger. The team trained hundreds of Transformer language models, from tiny up to 1.5 billion parameters, and measured how the loss (how surprised the model is by the next word) changes.",
+      { text: "GPT-2 (#07)", href: "/papers/07-gpt2" },
+      " uses a Transformer to predict the next token, a chunk of text. Kaplan and colleagues trained this kind of model at many sizes, then scored its next-token predictions on held-out text. Test loss is lower when the model gives more probability to the tokens that actually come next.",
     ],
     [
-      "The answer is tidy: loss falls along a smooth power law as you grow the model, the data, or the compute, as long as the other two aren't holding it back. Each 10x bigger model has about 16% lower loss, and the network's shape (deep vs wide) barely matters. Bigger models also learn more from each example, so with a fixed budget the best move is to train a very big model and stop before it fully converges. That gave OpenAI a measured reason to bet on a 175B GPT-3.",
+      "With enough text and training, multiplying the parameter count by the same factor reduced loss by about the same percentage each time. That is a power law. On a chart with logarithmic axes, equal distances represent equal multipliers, and the power law looks like a straight line. With a fixed dataset, the line bends and flattens as the model gets bigger.",
+    ],
+    [
+      "A bigger model costs more per token, but it can reach a target loss with fewer tokens. The paper’s fitted trade-off favored training a larger model and stopping while its loss could still improve. ",
+      { text: "Chinchilla (#11)", href: "/papers/11-chinchilla" },
+      " later revisited how to divide that budget.",
     ],
   ],
-  question:
-    "In your own words, if someone gave you 10x more compute to train a language model, how would this paper tell you to spend it, and why?",
-  answer:
-    "Mostly on a bigger model. The compute-optimal model size grows as C^0.73 (about 5x per 10x of compute), the data processed grows only about 2x, and serial training steps barely grow (C^0.03). The reason is sample efficiency: larger models reach the same loss with fewer tokens and steps, so it is cheaper to train a big model short of convergence than a small one to convergence. You still need enough data to avoid overfitting (the penalty depends on N^0.74 / D, so 8x bigger needs about 5x more data). Later work (Chinchilla, 2022) argued for a more even split between model size and data.",
+  question: "If you can buy more compute but cannot get more training text, which prediction would you trust first, and what small experiment would you run before committing to a much larger model?",
+  answer: "Start with the joint model-and-data fit. It predicts that the gains shrink as the fixed dataset becomes the bottleneck. Train a few model sizes on the same text and track loss on held-out text. Check whether the loss stops improving with model size or stops improving earlier in training.",
 } satisfies PaperMeta;
