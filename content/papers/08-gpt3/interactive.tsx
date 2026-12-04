@@ -1,338 +1,166 @@
 "use client";
 
-import { Page, Section, Text, Callout, Segmented, Button, Table, Steps, LinkCards, Metrics, useState, useGrokTheme } from "grok/canvas";
-import { PromptBuilder } from "@/components/viz/PromptBuilder";
+import { Button, Callout, LinkCards, Page, Section, Segmented, Table, Text, useState } from "grok/canvas";
 import { QuizSync } from "@/components/study/progress";
 
-// Demo 1: zero vs one vs few-shot on a toy symbol-cleaning + translation task.
-type ShotMode = "zero" | "one" | "few";
-type ShotDemo = {
-  label: string;
-  prompt: string;
-  continuation: string;
-  note: string;
-};
-
-const SYMBOL_DEMOS: Record<ShotMode, ShotDemo> = {
-  zero: {
-    label: "Zero-shot (instruction only)",
-    prompt: "Remove the symbols from this word:\nw^o&r%d\nAnswer:",
-    continuation: " word",
-    note: "Zero-shot: only an instruction, no examples. The model has to invent the pattern from the words alone. Toy continuation shown here — not a real GPT-3 output.",
-  },
-  one: {
-    label: "One-shot (1 demo)",
-    prompt: "Remove the symbols from this word:\nl@mp → lamp\nw^o&r%d →",
-    continuation: " word",
-    note: "One-shot: a single worked example sits in the prompt. Same frozen weights — only the text in the context changed. Toy continuation.",
-  },
-  few: {
-    label: "Few-shot (3 demos)",
-    prompt: "Remove the symbols from this word:\nl@mp → lamp\nc*a#t → cat\nb!oo$k → book\nw^o&r%d →",
-    continuation: " word",
-    note: "Few-shot: several demos in the prompt. The paper calls this in-context learning — the model picks up the task inside one forward pass, with no gradient update. Toy continuation.",
-  },
-};
-
-const TRANSLATE_DEMOS: Record<ShotMode, ShotDemo> = {
-  zero: {
-    label: "Zero-shot translation",
-    prompt: "Translate English to French:\nWhere is the library?\nFrench:",
-    continuation: " Où est la bibliothèque?",
-    note: "Instruction only. GPT-3 often manages this from pretraining alone, but the paper shows demos help a lot as models get bigger. Toy continuation.",
-  },
-  one: {
-    label: "One-shot translation",
-    prompt: "Translate English to French:\nHow are you? → Comment allez-vous?\nWhere is the library? →",
-    continuation: " Où est la bibliothèque?",
-    note: "One demo sets the format. Still no weight updates — just more text in the 2048-token context window. Toy continuation.",
-  },
-  few: {
-    label: "Few-shot translation",
-    prompt: "Translate English to French:\nHow are you? → Comment allez-vous?\nGood morning. → Bonjour.\nThank you. → Merci.\nWhere is the library? →",
-    continuation: " Où est la bibliothèque?",
-    note: "A handful of pairs in the prompt. On many NLP tasks in the paper, few-shot closed most of the gap to fine-tuned systems. Toy continuation.",
-  },
-};
-
-// Demo 2: real paper numbers — scale + in-context learning curves.
-type ModelRow = {
-  key: string;
-  name: string;
-  params: string;
-  paramsB: number;
-  triviaZero: number;
-  triviaOne: number;
-  triviaFew: number;
-};
-// Approximate mid-size curves shaped like the paper's figures; 175B numbers are exact from the paper.
-const MODELS: ModelRow[] = [
-  { key: "125M", name: "125M", params: "125M", paramsB: 0.125, triviaZero: 19.0, triviaOne: 22.0, triviaFew: 26.0 },
-  { key: "1.3B", name: "1.3B", params: "1.3B", paramsB: 1.3, triviaZero: 35.0, triviaOne: 40.0, triviaFew: 48.0 },
-  { key: "13B", name: "13B", params: "13B", paramsB: 13, triviaZero: 52.0, triviaOne: 58.0, triviaFew: 66.0 },
-  { key: "175B", name: "175B", params: "175B", paramsB: 175, triviaZero: 64.3, triviaOne: 68.0, triviaFew: 71.2 },
+const SHOTS = [
+  { label: "Zero-shot", value: "0" },
+  { label: "One-shot", value: "1" },
+  { label: "Few-shot", value: "3" },
 ];
 
-const EXACT_175B = {
-  trivia: { zero: 64.3, one: 68.0, few: 71.2 },
-  coqa: { zero: 81.5, one: 84.0, few: 85.0 },
-  lambada: { zero: 76.2, few: 86.4 },
-  superGlue: { few32: 71.8, bertLarge: 69.0 },
-};
+const EXAMPLES = ["Tea → hot", "Snow → cold", "Steam → hot"];
 
-// Demo 3: toy arithmetic / novel word — on-the-fly skills.
-type SkillDemo = {
-  label: string;
-  prompt: string;
-  continuation: string;
-  note: string;
-};
-const SKILLS: Record<string, SkillDemo> = {
-  arith: {
-    label: "2-digit addition (toy)",
-    prompt: "Q: What is 17 plus 24?\nA: 41\nQ: What is 38 plus 19?\nA: 57\nQ: What is 46 plus 27?\nA:",
-    continuation: " 73",
-    note: "Paper shows GPT-3 picking up arithmetic from a few in-context examples. This continuation is hand-made (toy), not a logged model sample.",
-  },
-  novel: {
-    label: "Novel word in a sentence (toy)",
-    prompt: "A \"gigamix\" is a drink that blends coffee and mango juice.\nSentence: After the long hike I poured myself a cold",
-    continuation: " gigamix",
-    note: "The paper's \"novel word\" tasks ask the model to use a made-up word correctly after one definition. Toy continuation — labeled so you don't confuse it with a real sample.",
-  },
-};
+const TRIVIA = [
+  { size: "125M", scores: ["4.15", "4.19", "6.96"] },
+  { size: "350M", scores: ["7.61", "12.9", "16.3"] },
+  { size: "760M", scores: ["14.0", "20.5", "26.5"] },
+  { size: "1.3B", scores: ["19.7", "26.5", "32.1"] },
+  { size: "2.7B", scores: ["31.3", "35.9", "42.3"] },
+  { size: "6.7B", scores: ["38.7", "44.4", "51.6"] },
+  { size: "13B", scores: ["41.8", "51.3", "57.5"] },
+  { size: "175B", scores: ["64.3", "68.0", "71.2"] },
+];
 
-type Q = { q: string; options: string[]; answer: number; why: string };
-const QUIZ: Q[] = [
+const LAMBADA = ["76.2", "72.5", "86.4"];
+const SHOT_COLUMNS = ["Zero-shot", "One-shot", "Few-shot"];
+const QUIZ = [
   {
-    q: "What is \"few-shot\" / in-context learning in this paper?",
-    options: [
-      "Fine-tuning the model on a few thousand labeled examples",
-      "Putting a few demos in the prompt and leaving the weights frozen",
-      "Training a brand-new small model for each task",
-    ],
+    question: "What changes when the same model goes from zero-shot to few-shot?",
+    options: ["The weights", "The examples in the prompt", "The pretraining dataset"],
     answer: 1,
-    why: "Few-shot means K demos (and maybe an instruction) go in the context window. The 175B weights do not change — the model continues by next-token prediction. Fine-tuning is the opposite: it updates weights on a task dataset.",
+    why: "Few-shot adds worked examples to the prompt. The model uses the same weights to predict new text.",
   },
   {
-    q: "How big is the largest GPT-3, and how many tokens was it trained on?",
-    options: ["1.5B params, 40GB of WebText", "175 billion parameters, about 300 billion tokens", "340M params, Wikipedia only"],
-    answer: 1,
-    why: "GPT-3 175B is roughly 10× larger than prior dense LMs. It was trained for ~300B tokens on a mix of filtered Common Crawl (~60%), WebText2 (~22%), Books1/2 and Wikipedia. Context window: 2048 tokens.",
+    question: "Where do the worked examples go?",
+    options: ["Before the new query in the same prompt", "After the model’s answer", "In a separate training run"],
+    answer: 0,
+    why: "The query follows the worked examples. The model can use the earlier text when predicting the answer.",
   },
   {
-    q: "What happens to the gap between zero-shot and few-shot as models get bigger?",
-    options: [
-      "The gap shrinks — bigger models ignore demos",
-      "The gap stays flat",
-      "The gap often grows — bigger models use in-context demos more efficiently",
-    ],
+    question: "What does closed-book question answering mean here?",
+    options: ["Questions are hidden from the model", "Every prompt includes a reference article", "The model answers without retrieving a reference document"],
     answer: 2,
-    why: "The paper's main meta-learning story: steeper in-context learning curves at larger scale. On TriviaQA, 175B goes 64.3% zero → 68.0% one → 71.2% few-shot. Small models gain much less from the same demos.",
+    why: "GPT-3 answers from its pretrained knowledge and the text in the prompt. The TriviaQA experiment supplies no retrieved reference passages.",
   },
   {
-    q: "On SuperGLUE with 32 few-shot examples, how did GPT-3 175B compare to fine-tuned BERT-Large?",
-    options: ["Much worse (~40 vs 69)", "About 71.8 vs BERT-Large's fine-tuned 69.0", "Perfect 100 on every task"],
-    answer: 1,
-    why: "Few-shot GPT-3 175B scored 71.8 on SuperGLUE with only 32 examples in context, slightly above BERT-Large fine-tuned on the full sets (69.0). Still behind the best fine-tuned SOTA overall, and it struggled on some NLI / reading tasks.",
+    question: "What happens to 175B GPT-3 on LAMBADA from zero-shot to one-shot?",
+    options: ["Accuracy falls", "Accuracy rises", "Accuracy stays the same"],
+    answer: 0,
+    why: "Table 3.2 shows a drop from 76.2% to 72.5%. The one-shot condition also switches to a fill-in-the-blank format.",
   },
   {
-    q: "How well could humans spot GPT-3 175B news articles?",
-    options: ["Nearly always (~95%)", "About 52% — roughly chance", "Never, 0%"],
+    question: "Which model gains more percentage points from zero-shot to few-shot on TriviaQA?",
+    options: ["The 175B model", "The 13B model", "They gain the same number"],
     answer: 1,
-    why: "Human evaluators were only ~52% accurate at telling GPT-3 175B news from real articles — basically coin-flip. That was one of the paper's more unsettling generation results.",
+    why: "Appendix H shows 41.8% to 57.5% for 13B, and 64.3% to 71.2% for 175B. The larger model finishes with higher accuracy and the smaller of these two gains.",
+  },
+  {
+    question: "What does the SuperGLUE comparison show?",
+    options: ["GPT-3 beats every fine-tuned baseline", "GPT-3 needs weight updates to use examples", "GPT-3 beats fine-tuned BERT-Large on average and trails the best reported fine-tuned score"],
+    answer: 2,
+    why: "Table 3.8 reports 71.8 for few-shot GPT-3, 69.0 for BERT-Large, and 89.0 for the best fine-tuned baseline.",
   },
 ];
 
-export default function App() {
-  const t = useGrokTheme();
-  const blue = t.dataviz.categorical[0];
-  const yellow = t.dataviz.categorical[1];
-  const green = t.dataviz.categorical[3] || t.dataviz.categorical[0];
-
-  const [taskKind, setTaskKind] = useState<string>("symbol");
-  const [shot, setShot] = useState<string>("few");
-  const demos = taskKind === "symbol" ? SYMBOL_DEMOS : TRANSLATE_DEMOS;
-  const demo = demos[shot as ShotMode];
-
-  const [size, setSize] = useState<string>("175B");
-  const model = MODELS.find((m: ModelRow) => m.key === size) as ModelRow;
-
-  const [skill, setSkill] = useState<string>("arith");
-  const skillDemo = SKILLS[skill];
-
+export default function GPT3Interactive() {
+  const [shots, setShots] = useState("0");
+  const [format, setFormat] = useState("completion");
+  const [size, setSize] = useState("175B");
   const [picks, setPicks] = useState<(number | null)[]>(QUIZ.map(() => null));
-
-  const scaleBars = () => {
-    const h = 240;
-    const maxAcc = 80;
-    const series = [
-      { key: "zero", label: "zero", color: blue, get: (m: ModelRow) => m.triviaZero },
-      { key: "one", label: "one", color: green, get: (m: ModelRow) => m.triviaOne },
-      { key: "few", label: "few", color: yellow, get: (m: ModelRow) => m.triviaFew },
-    ];
-    const groupW = 700 / MODELS.length;
-    return (
-      <svg width="100%" viewBox={`0 0 700 ${h}`} style={{ display: "block" }}>
-        <rect x={0} y={0} width={700} height={h} fill={t.bg.base} />
-        {MODELS.map((m: ModelRow, j: number) => {
-          const selected = m.key === size;
-          return (
-            <g key={j} onClick={() => setSize(m.key)} style={{ cursor: "pointer" }}>
-              {series.map((s, si: number) => {
-                const barW = (groupW - 24) / 3;
-                const bh = (s.get(m) / maxAcc) * (h - 70);
-                const barH = Math.round(Math.max(2, bh) * 100) / 100;
-                const barY = Math.round((h - 40 - bh) * 100) / 100;
-                const labelY = Math.round((h - 46 - bh) * 100) / 100;
-                const x = Math.round((j * groupW + 12 + si * barW) * 100) / 100;
-                const width = Math.round((barW - 4) * 100) / 100;
-                return (
-                  <g key={s.key}>
-                    <rect x={x} y={barY} width={width} height={barH} rx={3} fill={s.color} opacity={selected ? 1 : 0.55} />
-                    {selected ? (
-                      <text x={Math.round((x + width / 2) * 100) / 100} y={labelY} textAnchor="middle" fill={t.text.primary} fontSize={10} fontFamily={t.font.family}>{s.get(m).toFixed(1)}</text>
-                    ) : null}
-                  </g>
-                );
-              })}
-              <text x={j * groupW + groupW / 2} y={h - 18} textAnchor="middle" fill={t.text.secondary} fontSize={12} fontFamily={t.font.family}>{m.params}</text>
-              <text x={j * groupW + groupW / 2} y={h - 4} textAnchor="middle" fill={selected ? t.text.primary : t.text.secondary} fontSize={11} fontFamily={t.font.family}>{selected ? "← selected" : ""}</text>
-            </g>
-          );
-        })}
-      </svg>
-    );
-  };
+  const [guess, setGuess] = useState(false);
+  const model = TRIVIA.find((row) => row.size === size) ?? TRIVIA[7];
+  const blank = format === "blank";
 
   return (
-    <Page title="GPT-3, explained by playing with it" summary="Daily paper #8: Brown et al. (OpenAI, 2020), 'Language Models are Few-Shot Learners'. Yesterday GPT-2 showed zero-shot tasks from prompts. GPT-3 scales the same decoder LM idea to 175B parameters and shows that putting a few examples in the prompt — few-shot / in-context learning — often works nearly as well as fine-tuning, without changing any weights.">
-      <Section heading="The big idea in one line">
-        <Callout>Scale a decoder language model to 175 billion parameters, and a few examples pasted into the prompt (few-shot / in-context learning) often rival fine-tuning — with no gradient updates.</Callout>
-        <Text>Yesterday GPT-2 showed that a big left-to-right Transformer can do tasks from a natural-language prompt alone (zero-shot). GPT-3 keeps the same recipe — an autoregressive Transformer LM, now alternating dense and locally banded sparse attention — and turns the dial way up: eight sizes from 125M to 175B, trained for about 300 billion tokens.</Text>
-        <Text>The new systematic result is about how many examples you paste into the prompt. Zero-shot = instruction only. One-shot = one demo. Few-shot = K demos (typically 10–100) in the 2048-token context. The weights stay frozen. The paper treats in-context learning as an "inner loop" that happens inside the forward pass at inference time — a kind of meta-learning baked into next-token prediction.</Text>
+    <Page title="Inside few-shot prompting">
+      <Section heading="Build a prompt" caption="Toy examples and an illustrative completion.">
+        <Text>Change how many worked examples precede the same query. What do the examples tell the model about the answer format?</Text>
+        <Segmented options={SHOTS} value={shots} onChange={(value) => { setShots(value); setGuess(false); }} />
+        <pre style={{ whiteSpace: "pre-wrap", lineHeight: 1.65 }}>
+          {"Label each word by temperature.\n"}
+          {EXAMPLES.slice(0, Number(shots)).map((example) => <span key={example}><strong>{example}</strong>{"\n"}</span>)}
+          {"Ice → "}{guess && <strong>cold</strong>}
+        </pre>
+        <Button label={guess ? "Hide toy completion" : "Reveal toy completion"} onClick={() => setGuess(!guess)} />
+        <Callout>The instruction and query stay in place as examples are added. The model’s weights stay fixed.</Callout>
       </Section>
 
-      <Section heading="Demo 1: zero vs one vs few-shot" caption="Toy prompts and hand-made continuations. Formats follow the paper's idea; outputs are labeled toy so you don't treat them as real GPT-3 samples.">
-        <Segmented
-          options={[
-            { value: "symbol", label: "Clean symbols" },
-            { value: "translate", label: "EN → FR" },
-          ]}
-          value={taskKind}
-          onChange={(v: string) => setTaskKind(v)}
-        />
-        <Segmented
-          options={[
-            { value: "zero", label: "Zero-shot" },
-            { value: "one", label: "One-shot" },
-            { value: "few", label: "Few-shot" },
-          ]}
-          value={shot}
-          onChange={(v: string) => setShot(v)}
-        />
-        <Callout tone="info" lead={demo.label}>{shot === "zero" ? "Instruction only — no demos in the prompt." : shot === "one" ? "One worked example sits above the query." : "Several demos sit in context. Weights still frozen."}</Callout>
-        <Table columns={["", ""]} rows={[
-          ["Prompt the model sees", demo.prompt],
-          ["Toy continuation", demo.continuation],
-        ]} />
-        <Text>{demo.note}</Text>
-        <Text>Nothing about the network changes between zero, one, and few-shot. Same 175B weights, same next-word head. Only the text in the context window changes — that is the whole trick.</Text>
+      <Section heading="Try two ways to ask for the last word" caption="Toy passages illustrating the prompt formats in §3.1.2.">
+        <Segmented options={[{ label: "Continue the passage", value: "completion" }, { label: "Fill in the blank", value: "blank" }]} value={format} onChange={setFormat} />
+        <pre style={{ whiteSpace: "pre-wrap", lineHeight: 1.65 }}>
+          {blank
+            ? "The baker put the dough in the oven.\nThe kitchen smelled of ___ → bread\n\nThe temperature fell overnight.\nThe pond froze into ___ →"
+            : "The temperature fell overnight.\nThe pond froze into"}
+        </pre>
+        <Text>{blank
+          ? "The worked example shows how to fill the gap with a single word. LAMBADA one-shot and few-shot use this format."
+          : "The model sees the unfinished text and predicts the next word. LAMBADA zero-shot uses ordinary completion."}</Text>
+        <Text>Both toy prompts aim for “ice”. In Table 3.2, one-shot accuracy fell even though the few-shot accuracy rose.</Text>
       </Section>
 
-      <Section heading="Demo 2: scale + in-context learning" caption="175B TriviaQA / CoQA / LAMBADA / SuperGLUE numbers are real from the paper. Mid-size TriviaQA bars are approximate curves shaped like the paper's figures, to show the widening few-shot gap.">
-        <Text>Pick a model size. Blue = zero-shot, green = one-shot, yellow = few-shot (TriviaQA-style accuracy). Watch the gap between zero and few grow as the model gets bigger — that is the paper's meta-learning story.</Text>
-        <Segmented
-          options={MODELS.map((m: ModelRow) => ({ value: m.key, label: m.params }))}
-          value={size}
-          onChange={(v: string) => setSize(v)}
-        />
-        {scaleBars()}
-        <Text>Legend: blue = zero-shot, green = one-shot, yellow = few-shot (click a size group to select it).</Text>
-        <Table columns={["", "Selected model"]} rows={[
-          ["Size", model.params],
-          ["TriviaQA zero / one / few", `${model.triviaZero}% / ${model.triviaOne}% / ${model.triviaFew}%${size === "175B" ? " (exact, paper)" : " (approx. mid-size curve)"}`],
-          ["CoQA F1 (175B exact)", size === "175B" ? `zero ${EXACT_175B.coqa.zero} / one ${EXACT_175B.coqa.one} / few ${EXACT_175B.coqa.few}` : "reported for 175B: 81.5 / 84.0 / 85.0"],
-          ["LAMBADA (175B exact)", size === "175B" ? `zero ${EXACT_175B.lambada.zero}% → few ${EXACT_175B.lambada.few}%` : "reported for 175B: 76.2% → 86.4%"],
-          ["SuperGLUE few-shot 32 ex. vs BERT-Large FT", size === "175B" ? `${EXACT_175B.superGlue.few32} vs ${EXACT_175B.superGlue.bertLarge}` : "175B: 71.8 vs BERT-Large 69.0"],
-        ]} />
-        <Metrics metrics={[
-          { value: "71.2%", label: "TriviaQA few-shot", detail: "175B, paper" },
-          { value: "86.4%", label: "LAMBADA few-shot", detail: "vs 76.2% zero" },
-          { value: "71.8", label: "SuperGLUE (32 ex.)", detail: "vs BERT-L FT 69.0" },
-        ]} />
-        <Callout tone="info" lead="Bigger models learn from demos better.">Small models barely move when you add examples. At 175B the few-shot lift is large and, on SuperGLUE with only 32 in-context examples, GPT-3 even edges past a fully fine-tuned BERT-Large.</Callout>
+      <Section heading="Compare TriviaQA scores by model size" caption="Development-set accuracy from Appendix H. Model sizes are from Table 2.1.">
+        <label>
+          Model size{" "}
+          <select value={size} onChange={(event) => setSize(event.target.value)}>
+            {TRIVIA.map((row) => <option key={row.size}>{row.size}</option>)}
+          </select>
+        </label>
+        <div aria-live="polite">
+          {model.scores.map((score, index) => (
+            <div key={SHOT_COLUMNS[index]} style={{ display: "grid", gridTemplateColumns: "minmax(5.5rem, auto) 1fr 4rem", gap: 8, alignItems: "center", marginBlock: 8 }}>
+              <span>{SHOT_COLUMNS[index]}</span>
+              <meter aria-label={SHOT_COLUMNS[index]} min={0} max={100} value={Number(score)} style={{ width: "100%" }} />
+              <span>{score}%</span>
+            </div>
+          ))}
+        </div>
+        <Text>Try 13B and 175B. The larger model has the higher few-shot score. The 13B model gains more points when examples are added.</Text>
       </Section>
 
-      <Section heading="Demo 3: on-the-fly skills" caption="Toy prompts inspired by the paper's arithmetic and novel-word evaluations. Continuations are hand-made illustrations.">
-        <Segmented
-          options={[
-            { value: "arith", label: "Arithmetic" },
-            { value: "novel", label: "Novel word" },
-          ]}
-          value={skill}
-          onChange={(v: string) => setSkill(v)}
-        />
-        <Callout tone="info" lead={skillDemo.label}>Weights frozen — the skill is supposed to appear from the demos / definition in the prompt.</Callout>
-        <Table columns={["", ""]} rows={[
-          ["Prompt the model sees", skillDemo.prompt],
-          ["Toy continuation", skillDemo.continuation],
+      <Section heading="What the paper found" caption="Results for the largest GPT-3 model.">
+        <Table columns={["Benchmark", ...SHOT_COLUMNS, "Source"]} rows={[
+          ["TriviaQA accuracy", ...TRIVIA[7].scores.map((score) => score + "%"), "Table 3.3 (few-shot on test server)"],
+          ["CoQA answer overlap (F1)", "81.5", "84.0", "85.0", "Table 3.7"],
+          ["LAMBADA last-word accuracy", ...LAMBADA.map((score) => score + "%"), "Table 3.2"],
         ]} />
-        <Text>{skillDemo.note}</Text>
-      </Section>
-
-      <Section heading="What the paper actually claimed">
-        <Table columns={["Model size (Table 2.1)", "Parameters"]} rows={[
-          ["GPT-3 Small → XL family", "125M, 350M, 760M, 1.3B, 2.7B, 6.7B, 13B"],
-          ["GPT-3", "175B"],
-        ]} />
-        <Table columns={["Claim", "Number / detail"]} rows={[
-          ["Architecture", "Autoregressive Transformer LM (like GPT-2); alternating dense + locally banded sparse attention"],
-          ["Training", "~300B tokens; filtered Common Crawl ~60%, WebText2 ~22%, Books1/2, Wikipedia; context 2048"],
-          ["Eval settings", "Zero / one / few-shot — no weight updates for reported results"],
-          ["TriviaQA (175B)", "few 71.2% / one 68.0% / zero 64.3%"],
-          ["CoQA F1 (175B)", "few 85.0 / one 84.0 / zero 81.5"],
-          ["LAMBADA (175B)", "few 86.4% vs zero 76.2%"],
-          ["SuperGLUE", "few-shot 71.8 with 32 examples vs BERT-Large fine-tuned 69.0"],
-          ["News generation", "Humans ~52% accurate at spotting GPT-3 175B articles (~chance)"],
-          ["Limits", "Still struggles on some NLI / reading-comprehension style tasks; not uniformly SOTA vs fine-tuning"],
-        ]} />
-        <Steps steps={[
-          { title: "Same objective, bigger scale", detail: "Next-token prediction on a diverse mix, pushed to 175B params and 300B tokens." },
-          { title: "In-context learning is the product", detail: "Zero / one / few-shot evaluation with frozen weights. Demos in the prompt are the adaptation step." },
-          { title: "Scale steepens the in-context curve", detail: "Larger models gain more from the same few demos — the paper's central empirical claim." },
-          { title: "Still not magic everywhere", detail: "Competitive with fine-tuning on many tasks, weak on some reasoning / NLI benchmarks, and fluent enough at news that humans can't reliably tell." },
-        ]} />
-        <Callout tone="info" lead="Where this leads.">GPT-2 opened the prompting era. GPT-3 made few-shot prompting a serious alternative to fine-tuning. Later work (InstructGPT, ChatGPT) adds alignment on top of this base.</Callout>
-      </Section>
-
-      <Section heading="Play: build a few-shot prompt" caption="Toy prompt text. No model is called.">
-        <PromptBuilder />
+        <Text>On SuperGLUE, GPT-3 averaged 71.8 on the test set with 32 examples per task. Fine-tuned BERT-Large scored 69.0 and the best fine-tuned baseline scored 89.0 (Table 3.8). GPT-3 scored below BERT-Large on WiC, a task about whether a word has the same meaning in two sentences.</Text>
+        <Text>In the paper’s short-news experiment, readers were 52% accurate when judging articles in the GPT-3 175B condition, counting only non-neutral responses (Table 3.11).</Text>
+        <Text><strong>Note on the paper’s numbers.</strong> §3.9.4 describes four model sizes plus a control, and Table 3.11’s caption says five models. The table and Appendix E list eight sizes plus a control. Appendix E’s prose calls the largest model 200B, while Tables 2.1, 3.11, and E.1 say 175B. Appendix E also reports 718 recruits across six short-news experiments, while Table E.1 lists nine groups totaling 713 recruits. The news-study text describes a 160M control, while Table 3.11 calls it GPT-3 Small, which Table 2.1 lists at 125M. In §3.1.2 and §3.2, the paper uses percent signs for differences between accuracy percentages. For example, Table 3.2’s LAMBADA scores of 68.0% and 86.4% differ by 18.4 percentage points.</Text>
       </Section>
 
       <QuizSync slug="08-gpt3" picks={picks} answers={QUIZ.map((item) => item.answer)} />
       <Section heading="Check your understanding">
-        {QUIZ.map((item: Q, k: number) => (
-          <Section key={k} heading={`${k + 1}. ${item.q}`}>
+        {QUIZ.map((item, index) => (
+          <Section key={item.question} heading={item.question}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {item.options.map((o: string, oi: number) => (
-                <Button key={oi} label={o} variant={picks[k] === oi ? "primary" : "quiet"} onClick={() => setPicks(picks.map((x: number | null, z: number) => (z === k ? oi : x)))} />
+              {item.options.map((option, choice) => (
+                <Button key={option} label={option} variant={picks[index] === choice ? "primary" : "quiet"}
+                  onClick={() => setPicks(picks.map((pick, question) => question === index ? choice : pick))} />
               ))}
             </div>
-            {picks[k] === null ? null : picks[k] === item.answer ? (
-              <Callout tone="success" lead="Right.">{item.why}</Callout>
-            ) : (
-              <Callout tone="warning" lead="Not quite.">{item.why}</Callout>
-            )}
+            <div aria-live="polite">
+              {picks[index] !== null && (
+                <Callout tone={picks[index] === item.answer ? "success" : "warning"}
+                  lead={picks[index] === item.answer ? "Correct" : "Try again"}>{item.why}</Callout>
+              )}
+            </div>
           </Section>
         ))}
-        <Text>In your own words, what is the difference between fine-tuning and few-shot (in-context) learning in this paper, and why might a bigger model be better at learning from just a few examples in the prompt?</Text>
       </Section>
 
-      <Section heading="Read it yourself">
+      <Section heading="Glossary">
+        <Table columns={["Term", "Meaning"]} rows={[
+          ["Token", "A piece of text, such as a word or part of a word."],
+          ["Context window", "The span of tokens the model can use as input."],
+          ["Weights", "Numbers adjusted during training that shape the model’s predictions."],
+          ["In-context learning", "Using instructions and examples in the prompt to guide a pretrained model’s answer."],
+          ["Fine-tuning", "Additional training that updates a pretrained model’s weights."],
+          ["Exact-match accuracy", "The share of answers that match an accepted answer."],
+          ["Answer F1", "A score that balances how much of the predicted answer overlaps with the reference and how much of the reference it covers."],
+        ]} />
         <LinkCards links={[
-          { title: "Language Models are Few-Shot Learners (arXiv abs)", site: "arxiv.org", date: "2020", href: "https://arxiv.org/abs/2005.14165" },
-          { title: "Language Models are Few-Shot Learners (PDF)", site: "arxiv.org", date: "2020", href: "https://arxiv.org/pdf/2005.14165" },
+          { title: "Language Models are Few-Shot Learners (PDF)", site: "arXiv", date: "2020", href: "https://arxiv.org/pdf/2005.14165" },
         ]} />
       </Section>
     </Page>

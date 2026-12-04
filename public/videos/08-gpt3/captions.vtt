@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.831
+Suppose a language model already knows how to
+continue text.
+
+00:00:04.231 --> 00:00:09.525
+Can a few worked examples tell it which task to do,
+without another training run?
+
+00:00:09.925 --> 00:00:13.583
+This is a toy prompt about sorting words by
+temperature.
+
+00:00:13.983 --> 00:00:19.254
+The prompt goes into a pretrained model. The model
+predicts what text comes next.
+
+00:00:19.654 --> 00:00:25.234
+The largest model in the paper has one hundred
+seventy-five billion parameters, the adjustable
+
+00:00:25.234 --> 00:00:26.828
+numbers learned during training.
+
+00:00:27.228 --> 00:00:30.201
+Those numbers are fixed throughout the evaluation.
+
+00:00:30.601 --> 00:00:35.454
+With zero shots, the instruction and the new query
+are all the model sees.
+
+00:00:35.854 --> 00:00:40.707
+With one shot, a worked example shows how an input
+maps to an answer.
+
+00:00:41.107 --> 00:00:46.296
+With a few shots, both a hot example and a cold
+example appear before the query.
+
+00:00:46.696 --> 00:00:52.292
+Together, the examples show which labels to use and
+where to put the answer.
+
+00:00:52.692 --> 00:00:57.650
+The model sees the examples as ordinary text and
+still predicts the next token.
+
+00:00:58.050 --> 00:01:04.052
+What happens on a real benchmark? Trivia Q A asks
+questions with short factual answers.
+
+00:01:04.452 --> 00:01:10.942
+In appendix H, the thirteen billion parameter model
+goes from forty-one point eight percent in zero shot
+
+00:01:10.942 --> 00:01:13.995
+to fifty-seven point five percent in few shot.
+
+00:01:14.395 --> 00:01:20.952
+For the largest model, the scores are sixty-four
+point three, sixty-eight, and seventy-one point two
+
+00:01:20.952 --> 00:01:23.138
+percent across the three settings.
+
+00:01:23.538 --> 00:01:27.323
+Here, the larger model starts higher and finishes
+higher.
+
+00:01:27.723 --> 00:01:34.375
+More examples are only part of the story. On LAMBADA,
+the goal is to guess the last word of a passage.
+
+00:01:34.775 --> 00:01:38.943
+The authors use a fill-in-the-blank prompt for one
+shot and few shot.
+
+00:01:39.343 --> 00:01:46.212
+Table three point two shows seventy-six point two
+percent for zero shot, seventy-two point five for one
+
+00:01:46.212 --> 00:01:49.444
+shot, and eighty-six point four for few shot.
+
+00:01:49.844 --> 00:01:54.557
+One example with that format scored below ordinary
+zero-shot completion.
+
+00:01:54.957 --> 00:02:01.262
+In-context learning changes the text the model sees
+while keeping its learned parameters fixed.

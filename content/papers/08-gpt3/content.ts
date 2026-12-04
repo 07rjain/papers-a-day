@@ -1,5 +1,7 @@
 import type { PaperMeta } from "@/content/types";
 
+const video = "/videos/08-gpt3";
+
 export const meta = {
   number: 8,
   slug: "08-gpt3",
@@ -8,24 +10,27 @@ export const meta = {
   year: 2020,
   url: "https://arxiv.org/abs/2005.14165",
   sent: "2026-11-06",
-  hook: "Paste a few examples into the prompt, and a 175-billion-parameter model often rivals fine-tuning.",
+  hook: "Can a language model learn what to do from a few examples in its prompt?",
+  abstract: "GPT-3 is a language model trained to predict the next token, a piece of text. The largest version has 175 billion parameters (Table 2.1). The paper tests whether the same pretrained model can answer questions, translate text, and complete passages when instructions and examples are supplied as text. Its weights stay fixed throughout these tests. Few-shot prompting reaches or beats some fine-tuned results, with weaker scores on tasks such as judging whether a word has the same meaning in two sentences.",
+  video: {
+    src: video + "/explainer.mp4",
+    poster: video + "/poster.jpg",
+    captions: video + "/captions.vtt",
+  },
   explanation: [
     [
-      "Today's paper is ",
-      {
-        text: "Language Models are Few-Shot Learners",
-        href: "https://arxiv.org/abs/2005.14165",
-      },
-      " by Brown and others at OpenAI (2020) — the GPT-3 paper. It follows ",
-      { text: "yesterday's GPT-2", href: "/papers/07-gpt2" },
-      " idea: a big decoder language model that predicts the next word. GPT-3 turns the dial way up to 175 billion parameters and asks a simple question: what if, instead of fine-tuning, you just paste a few examples into the prompt?",
+      { text: "GPT-2 (#07)", href: "/papers/07-gpt2" },
+      " showed that a model trained to continue text could handle tasks described in a prompt. GPT-3 uses the same basic decoder architecture, alternating attention over all earlier positions with attention over nearby positions. The study trains eight model sizes from 125 million to 175 billion parameters on 300 billion tokens each (Table 2.1). Each model can use up to 2,048 tokens of context (§2.1).",
     ],
     [
-      "That is zero-shot, one-shot and few-shot learning: how many worked examples you put in the context (none, one, or a handful), with the model's weights left completely frozen. No new training run. On many tasks, few-shot GPT-3 comes surprisingly close to models that were fine-tuned on thousands of labeled examples — and as the model gets bigger, those in-prompt examples help more, not less.",
+      "Imagine a prompt with “tea → hot” and “snow → cold” followed by “ice →”. A completion of “cold” would follow the pattern. Zero-shot gives the task without worked examples. One-shot gives one worked example. Few-shot gives several. The new input follows the examples so the model can use them as context when it predicts its answer.",
+    ],
+    [
+      "In-context learning uses the prompt to change the prediction. Fine-tuning uses another training run to change the weights. The authors found that examples often helped, especially at larger scales across their benchmark suite. The effect also depended on the task and how the prompt was written. ",
+      { text: "Chain-of-thought prompting (#14)", href: "/papers/14-chain-of-thought" },
+      " later asks what happens when the examples include intermediate reasoning as well as answers.",
     ],
   ],
-  question:
-    "In your own words, what is the difference between fine-tuning and few-shot (in-context) learning in this paper, and why might a bigger model be better at learning from just a few examples in the prompt?",
-  answer:
-    "Fine-tuning updates the model's weights on thousands of labeled examples for one task. Few-shot / in-context learning leaves the weights frozen: you put a few demos (and maybe an instruction) in the prompt and the model continues by next-token prediction. Bigger models absorb more skills in pretraining and use in-context demos more efficiently (steeper in-context learning curves in the paper), so the gap between zero-shot and few-shot often grows with size.",
+  question: "How would you test whether the examples taught a model a new rule or just showed it how to format an answer?",
+  answer: "Keep the model, test inputs, and prompt format fixed. Compare prompts with correctly labeled demonstrations against prompts with the same inputs and shuffled labels. Use test inputs that require applying the rule to new cases, and score answer correctness and format separately. Repeat with several example sets and orders to see whether the difference holds.",
 } satisfies PaperMeta;
