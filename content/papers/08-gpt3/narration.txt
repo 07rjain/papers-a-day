@@ -1,0 +1,26 @@
+# Can examples in a prompt teach a task?
+Suppose a language model already knows how to continue text.
+Can a few worked examples tell it which task to do, without another training run?
+# Setup · A model that continues text
+This is a toy prompt about sorting words by temperature.
+The prompt goes into a pretrained model. The model predicts what text comes next.
+The largest model in the paper has one hundred seventy-five billion parameters, the adjustable numbers learned during training.
+Those numbers are fixed throughout the evaluation.
+# 1 · Examples go in the prompt
+With zero shots, the instruction and the new query are all the model sees.
+With one shot, a worked example shows how an input maps to an answer.
+With a few shots, both a hot example and a cold example appear before the query.
+Together, the examples show which labels to use and where to put the answer.
+The model sees the examples as ordinary text and still predicts the next token.
+# 2 · Scale changes the results
+What happens on a real benchmark? Trivia Q A asks questions with short factual answers.
+In appendix H, the thirteen billion parameter model goes from forty-one point eight percent in zero shot to fifty-seven point five percent in few shot.
+For the largest model, the scores are sixty-four point three, sixty-eight, and seventy-one point two percent across the three settings.
+Here, the larger model starts higher and finishes higher.
+# 3 · Prompt format matters
+More examples are only part of the story. On LAMBADA, the goal is to guess the last word of a passage.
+The authors use a fill-in-the-blank prompt for one shot and few shot.
+Table three point two shows seventy-six point two percent for zero shot, seventy-two point five for one shot, and eighty-six point four for few shot.
+One example with that format scored below ordinary zero-shot completion.
+# Lesson · Change the context
+In-context learning changes the text the model sees while keeping its learned parameters fixed.
