@@ -9,7 +9,11 @@ export type Block = {
   color: string;
 };
 
-export function Scene({ blocks, description }: { blocks: Block[]; description: string }) {
+export function Scene({ blocks, description, viewScale = 1 }: {
+  blocks: Block[];
+  description: string;
+  viewScale?: number;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const data = useRef(blocks);
   const update = useRef<(() => void) | null>(null);
@@ -59,7 +63,7 @@ export function Scene({ blocks, description }: { blocks: Block[]; description: s
         if (!clientWidth || !clientHeight) return;
         renderer.setSize(clientWidth, clientHeight, false);
         const aspect = clientWidth / clientHeight;
-        const halfWidth = Math.max(3.2, 1.7 * aspect);
+        const halfWidth = Math.max(3.2, 1.7 * aspect) * viewScale;
         camera.left = -halfWidth;
         camera.right = halfWidth;
         camera.top = halfWidth / aspect;
@@ -91,7 +95,7 @@ export function Scene({ blocks, description }: { blocks: Block[]; description: s
       cancelled = true;
       dispose();
     };
-  }, []);
+  }, [viewScale]);
 
   return (
     <>

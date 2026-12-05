@@ -1,0 +1,84 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.088
+Can a transformer learn to turn noise into an image?
+
+00:00:03.298 --> 00:00:10.311
+Peebles and Xie asked what happens if a vision transformer takes
+over the denoising job in a latent diffusion model.
+
+00:00:10.521 --> 00:00:16.395
+The inputs and outputs still belong to diffusion. The change is
+what happens inside the denoiser.
+
+00:00:16.605 --> 00:00:24.999
+First, a pretrained autoencoder represents a two hundred fifty-six
+pixel square image as a thirty-two by thirty-two grid, with four
+channels.
+
+00:00:25.209 --> 00:00:33.685
+During training, we add noise to that grid. The model sees the
+noisy latent, the current timestep, and the requested image class.
+
+00:00:33.895 --> 00:00:43.508
+It predicts the noise and a variance parameter. At generation
+time, the sampler repeats the update, then the decoder turns the
+final latent into pixels.
+
+00:00:43.718 --> 00:00:47.270
+One. The transformer sees patches of the noisy latent.
+
+00:00:47.480 --> 00:00:53.483
+Each square patch is projected into one token, with a positional
+embedding to mark where it came from.
+
+00:00:53.693 --> 00:01:03.143
+Patches eight cells wide give sixteen tokens. Patches four cells
+wide give sixty-four. Patches two cells wide give two hundred
+fifty-six.
+
+00:01:03.353 --> 00:01:09.251
+Halving the patch width quadruples the sequence length. Now
+attention has more positions to compare.
+
+00:01:09.461 --> 00:01:13.397
+Two. The way the timestep and class enter the network matters.
+
+00:01:13.607 --> 00:01:20.143
+The authors tried adding condition tokens, cross-attention, and
+two versions of adaptive layer normalization.
+
+00:01:20.353 --> 00:01:27.493
+The winning version uses the sum of the time and class embeddings
+to produce scales, shifts, and residual gates.
+
+00:01:27.703 --> 00:01:32.684
+The gates start at zero, so each block initially passes its input
+through unchanged.
+
+00:01:32.894 --> 00:01:41.543
+After four hundred thousand updates, this design reached nineteen
+point four seven FID. Adding condition tokens gave thirty-five
+point two four.
+
+00:01:41.753 --> 00:01:46.920
+Three. Both bigger models and smaller patches raise the compute
+per forward pass.
+
+00:01:47.130 --> 00:01:56.394
+For the extra large model, switching from eight-cell to two-cell
+patches raised compute from seven point three nine to a hundred
+eighteen point six four billion operations.
+
+00:01:56.604 --> 00:02:03.953
+At the same training step, FID fell from a hundred six point four
+one to nineteen point four seven. Lower is better.
+
+00:02:04.163 --> 00:02:14.160
+With longer training and classifier-free guidance, the best model
+reached two point two seven at two hundred fifty-six pixels, and
+three point zero four at five hundred twelve.
+
+00:02:14.370 --> 00:02:20.894
+The lesson is that the denoiser can be a transformer, and the
+token grid is one of its most important scaling choices.

@@ -1,0 +1,25 @@
+Can a transformer learn to turn noise into an image?
+Peebles and Xie asked what happens if a vision transformer takes over the denoising job in a latent diffusion model.
+The inputs and outputs still belong to diffusion. The change is what happens inside the denoiser.
+
+First, a pretrained autoencoder represents a two hundred fifty-six pixel square image as a thirty-two by thirty-two grid, with four channels.
+During training, we add noise to that grid. The model sees the noisy latent, the current timestep, and the requested image class.
+It predicts the noise and a variance parameter. At generation time, the sampler repeats the update, then the decoder turns the final latent into pixels.
+
+One. The transformer sees patches of the noisy latent.
+Each square patch is projected into one token, with a positional embedding to mark where it came from.
+Patches eight cells wide give sixteen tokens. Patches four cells wide give sixty-four. Patches two cells wide give two hundred fifty-six.
+Halving the patch width quadruples the sequence length. Now attention has more positions to compare.
+
+Two. The way the timestep and class enter the network matters.
+The authors tried adding condition tokens, cross-attention, and two versions of adaptive layer normalization.
+The winning version uses the sum of the time and class embeddings to produce scales, shifts, and residual gates.
+The gates start at zero, so each block initially passes its input through unchanged.
+After four hundred thousand updates, this design reached nineteen point four seven F I D. Adding condition tokens gave thirty-five point two four.
+
+Three. Both bigger models and smaller patches raise the compute per forward pass.
+For the extra large model, switching from eight-cell to two-cell patches raised compute from seven point three nine to a hundred eighteen point six four billion operations.
+At the same training step, F I D fell from a hundred six point four one to nineteen point four seven. Lower is better.
+With longer training and classifier-free guidance, the best model reached two point two seven at two hundred fifty-six pixels, and three point zero four at five hundred twelve.
+
+The lesson is that the denoiser can be a transformer, and the token grid is one of its most important scaling choices.

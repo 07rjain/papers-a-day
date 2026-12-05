@@ -110,6 +110,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "Continues the vision–language thread with prompt-conditioned generation, and the later Stable Diffusion v1 release uses CLIP’s text encoder." },
     { slug: "05-transformer", reason: "Uses the Transformer’s cross-attention to let U-Net image features query encoded text tokens." },
   ] },
+  "34-dit": { title: "Diffusion Transformer", cluster: "vision", buildsOn: [
+    { slug: "30-vit", reason: "Uses ViT’s patch projection and self-attention to process a spatial grid as a token sequence." },
+    { slug: "33-latent-diffusion", reason: "Performs denoising in the spatial latent grid of a pretrained autoencoder." },
+    { slug: "32-ddpm", reason: "Learns to predict Gaussian noise at a given diffusion timestep for repeated reverse updates." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

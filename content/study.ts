@@ -165,6 +165,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Cross-attention lets each image feature draw on a different mix of prompt token values.",
     "Moderate downsampling saves repeated work while preserving detail the decoder needs.",
   ],
+  "34-dit": [
+    "Patchify a noisy latent, mix patch tokens with self-attention, and reassemble spatial noise and variance predictions.",
+    "In adaLN-Zero, timestep and class embeddings control scale, shift and residual gates, with each block starting as the identity.",
+    "More compute per forward pass correlated with lower FID across the paper’s model and patch-size sweep.",
+    "Guided DiT-XL/2 reached 2.27 FID at 256 × 256 and 3.04 at 512 × 512 on class-conditional ImageNet.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -234,6 +240,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "31-clip", buildsOn: "ViT’s image encoder (paper 30), the Transformer (paper 05), and zero-shot prompting (paper 08)" },
   { slug: "32-ddpm", buildsOn: "the Transformer’s sinusoidal embeddings and self-attention (paper 05), continuing the Vision sequence after ViT and CLIP" },
   { slug: "33-latent-diffusion", buildsOn: "DDPM’s noise prediction, CLIP’s vision–language connection, and the Transformer’s cross-attention" },
+  { slug: "34-dit", buildsOn: "ViT’s patch tokens, Latent Diffusion’s feature grid, and DDPM’s noise prediction" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -469,4 +476,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "latent-grid", term: "Latent grid", definition: "A two-dimensional array of learned feature vectors that encodes an image." },
   { id: "downsampling-factor", term: "Downsampling factor", definition: "The ratio of input to latent size along each spatial axis. A factor f reduces the number of grid positions by f squared." },
   { id: "classifier-free-guidance", term: "Classifier-free guidance", definition: "A sampling technique that amplifies how much a condition changes the denoiser’s prediction, using predictions with and without that condition." },
+  { id: "patchify", term: "Patchify", definition: "Divide a spatial grid into non-overlapping squares and project each square, including all its channels, into a token." },
+  { id: "adaln-zero", term: "adaLN-Zero", definition: "Adaptive layer normalization with condition-dependent residual gates that start at zero, so the block initially acts as the identity." },
+  { id: "dit-gflops", term: "Gflops (model compute)", definition: "Billions of floating-point operations for one model forward pass in the DiT paper." },
+  { id: "fid", term: "Fréchet Inception Distance (FID)", definition: "A distance between generated and reference image feature distributions. Lower scores are better under the same evaluation protocol." },
 ];
