@@ -110,6 +110,9 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "Continues the vision–language thread with prompt-conditioned generation, and the later Stable Diffusion v1 release uses CLIP’s text encoder." },
     { slug: "05-transformer", reason: "Uses the Transformer’s cross-attention to let U-Net image features query encoded text tokens." },
   ] },
+  "35-classifier-free-guidance": { title: "Classifier-Free Guidance", cluster: "vision", buildsOn: [
+    { slug: "32-ddpm", reason: "Guidance combines the noise predictions used in DDPM’s reverse diffusion steps." },
+  ] },
   "34-dit": { title: "Diffusion Transformer", cluster: "vision", buildsOn: [
     { slug: "30-vit", reason: "Uses ViT’s patch projection and self-attention to process a spatial grid as a token sequence." },
     { slug: "33-latent-diffusion", reason: "Performs denoising in the spatial latent grid of a pretrained autoencoder." },

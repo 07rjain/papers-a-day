@@ -165,6 +165,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Cross-attention lets each image feature draw on a different mix of prompt token values.",
     "Moderate downsampling saves repeated work while preserving detail the decoder needs.",
   ],
+  "35-classifier-free-guidance": [
+    "Randomly drop the label during training so one denoiser learns conditional and unconditional predictions.",
+    "At each guided step, add a weighted copy of their difference to the conditional prediction.",
+    "In the paper’s notation, w = 0 gives ordinary conditional sampling, while w > 0 extrapolates.",
+    "On ImageNet, mild guidance yielded the best FID in the featured runs, while stronger guidance raised IS and reduced visible variety.",
+  ],
   "34-dit": [
     "Patchify a noisy latent, mix patch tokens with self-attention, and reassemble spatial noise and variance predictions.",
     "In adaLN-Zero, timestep and class embeddings control scale, shift and residual gates, with each block starting as the identity.",
@@ -241,6 +247,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "32-ddpm", buildsOn: "the Transformer’s sinusoidal embeddings and self-attention (paper 05), continuing the Vision sequence after ViT and CLIP" },
   { slug: "33-latent-diffusion", buildsOn: "DDPM’s noise prediction, CLIP’s vision–language connection, and the Transformer’s cross-attention" },
   { slug: "34-dit", buildsOn: "ViT’s patch tokens, Latent Diffusion’s feature grid, and DDPM’s noise prediction" },
+  { slug: "35-classifier-free-guidance", buildsOn: "DDPM’s noise predictions, explaining the guidance used in DiT" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
