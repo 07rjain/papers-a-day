@@ -1,0 +1,27 @@
+How can a diffusion model follow a label more strongly without training a separate classifier?
+Imagine asking for a picture of a malamute. Some plausible pictures barely show the features that distinguish the breed.
+Ho and Salimans asked whether the denoiser itself could supply an extra push toward the requested class.
+
+Start with a noisy image at one step of reverse diffusion.
+The denoiser predicts the noise in that image. Its answer depends on the noise level and, if supplied, the class label.
+The two arrows in this example represent predictions at the same image and noise level.
+
+One. Train one network to take either kind of input.
+On a randomly chosen fraction of training examples, replace the label with a null token. Keep the image and the noise prediction target.
+The paper tested label dropout rates of ten, twenty, and fifty percent on sixty-four pixel ImageNet.
+Ten and twenty percent gave similar trade-off curves. Fifty percent gave a worse frontier.
+
+Two. Ask the same denoiser twice at each guided sampling step.
+The difference between its two answers shows how the label changes the noise prediction.
+Start at the conditional arrow and extend it in the direction from the unconditional arrow tip to the conditional tip.
+The guidance weight controls the length of that extension. At zero you get ordinary conditional sampling.
+The sampler uses the combined noise prediction to update the image. Then the process repeats.
+
+Three. A stronger push changes the kinds of images the model makes.
+On sixty-four pixel ImageNet, with ten percent label dropout, a weight of zero point one gave an F I D of one point five five.
+At weight four, F I D rose to twenty-six point two two while Inception Score rose from sixty-six point one one to two hundred sixty point two.
+On one hundred twenty-eight pixel ImageNet, at two hundred fifty-six sampling steps, F I D reached two point four three at weight zero point three.
+At weight four it rose to twenty-one point five three, while Inception Score reached four hundred twenty-one point zero three.
+Strong guidance can make individual images look more typical of their class, but the collection can lose variety.
+
+The lesson. Amplify what the condition changes, and tune the weight for the balance of fidelity and variety you need.
