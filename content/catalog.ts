@@ -34,13 +34,14 @@ import { meta as ddpm } from "@/content/papers/32-ddpm/content";
 import { meta as latentDiffusion } from "@/content/papers/33-latent-diffusion/content";
 import { meta as dit } from "@/content/papers/34-dit/content";
 import { meta as cfg } from "@/content/papers/35-classifier-free-guidance/content";
+import { meta as ddim } from "@/content/papers/36-ddim/content";
 
 /**
  * Every paper's metadata. Interactive demos are registered separately in
  * `content/interactives.tsx` so the homepage does not load them.
  * Adding a paper: see README, "Adding a new paper".
  */
-export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg];
+export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim];
 
 export function learningOrder(): PaperMeta[] {
   return [...papers].sort((a, b) => a.sent.localeCompare(b.sent) || a.number - b.number);
