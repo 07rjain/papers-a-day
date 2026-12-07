@@ -177,6 +177,11 @@ export const keyIdeas: Record<string, string[]> = {
     "More compute per forward pass correlated with lower FID across the paper’s model and patch-size sweep.",
     "Guided DiT-XL/2 reached 2.27 FID at 256 × 256 and 3.04 at 512 × 512 on class-conditional ImageNet.",
   ],
+  "36-ddim": [
+    "The DDPM surrogate loss depends on the corruption at each noise level, so the sampler can change how it connects those levels.",
+    "η controls fresh noise. At η = 0 a fixed initial noise tensor and schedule determine the output.",
+    "Sampling along a subsequence saves denoiser calls. Reversing the continuous deterministic dynamics gives an approximate encoder when discretized.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -248,6 +253,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "33-latent-diffusion", buildsOn: "DDPM’s noise prediction, CLIP’s vision–language connection, and the Transformer’s cross-attention" },
   { slug: "34-dit", buildsOn: "ViT’s patch tokens, Latent Diffusion’s feature grid, and DDPM’s noise prediction" },
   { slug: "35-classifier-free-guidance", buildsOn: "DDPM’s noise predictions, explaining the guidance used in DiT" },
+  { slug: "36-ddim", buildsOn: "DDPM’s denoiser, with applications to the latent space, Transformer denoiser, and guided predictions of papers 33–35" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -487,4 +493,7 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "adaln-zero", term: "adaLN-Zero", definition: "Adaptive layer normalization with condition-dependent residual gates that start at zero, so the block initially acts as the identity." },
   { id: "dit-gflops", term: "Gflops (model compute)", definition: "Billions of floating-point operations for one model forward pass in the DiT paper." },
   { id: "fid", term: "Fréchet Inception Distance (FID)", definition: "A distance between generated and reference image feature distributions. Lower scores are better under the same evaluation protocol." },
+  { id: "ddim-eta", term: "DDIM stochasticity (η)", definition: "A multiplier on the standard deviation of fresh sampling noise. At zero the reverse update is deterministic." },
+  { id: "ddim-trajectory", term: "Sampling subsequence", definition: "A selected subset of training timesteps visited in reverse order during generation." },
+  { id: "ddim-ode", term: "Ordinary differential equation (ODE)", definition: "A rule giving the instantaneous change of a state. DDIM’s deterministic jumps approximate such a flow in rescaled coordinates." },
 ];

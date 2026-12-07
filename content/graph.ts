@@ -118,6 +118,12 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "33-latent-diffusion", reason: "Performs denoising in the spatial latent grid of a pretrained autoencoder." },
     { slug: "32-ddpm", reason: "Learns to predict Gaussian noise at a given diffusion timestep for repeated reverse updates." },
   ] },
+  "36-ddim": { title: "DDIM", cluster: "vision", buildsOn: [
+    { slug: "32-ddpm", reason: "Reuses DDPM’s noise-prediction training objective while changing the sampling transitions." },
+    { slug: "33-latent-diffusion", reason: "On the reading path, Latent Diffusion explains the compressed space in which a DDIM sampler can operate." },
+    { slug: "34-dit", reason: "DiT illustrates how a Transformer can supply the noise prediction that a DDIM update consumes." },
+    { slug: "35-classifier-free-guidance", reason: "Classifier-free guidance illustrates how a conditional prediction can be adjusted before a DDIM update." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

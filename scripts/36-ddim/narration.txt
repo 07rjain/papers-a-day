@@ -1,0 +1,22 @@
+Can a diffusion model draw the same kind of picture while skipping most of its steps?
+This diagram tracks a sample from noise on the left to a clean image on the right.
+A standard diffusion sampler takes many small steps, calling a neural network at each one.
+The DDIM paper asks what can change after the network has already been trained.
+During training, the network sees an image at a chosen noise level and learns to predict the noise.
+That task depends on what the image looks like at that noise level.
+It leaves room to change how the noisy states are connected across levels.
+First, keep the noise predictor and change the route.
+Use the noise prediction to estimate the clean image, then combine the estimate and predicted noise at the next noise level.
+Eta controls how much fresh randomness enters this update.
+At eta zero the fresh noise term vanishes. The same starting noise and schedule now give the same output.
+Second, call the network at fewer noise levels.
+Keep a subsequence of the original timesteps and run through it backwards, recalculating the update for each jump.
+On Celeb A, twenty deterministic steps gave an F I D of thirteen point seven three.
+One hundred steps with eta one gave thirteen point nine three. Under this metric, lower is better.
+The authors report ten to fifty times faster sampling for comparable quality in their experiments, relative to the original thousand step sampler.
+Third, the starting noise becomes a useful code.
+The paper shows that twenty and a thousand deterministic steps from the same starting noise often preserve the same broad features.
+Vary the starting code between two endpoints and the decoded images can change smoothly.
+In the continuous limit, the deterministic updates approximate an ordinary differential equation.
+Following that equation toward noise gives an encoding. Following it back gives an approximate reconstruction with finite steps.
+The lesson is that the denoiser learns what to predict at each noise level, and the sampler decides which levels to visit and how to move between them.
