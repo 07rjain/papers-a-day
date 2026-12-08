@@ -124,6 +124,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "34-dit", reason: "DiT illustrates how a Transformer can supply the noise prediction that a DDIM update consumes." },
     { slug: "35-classifier-free-guidance", reason: "Classifier-free guidance illustrates how a conditional prediction can be adjusted before a DDIM update." },
   ] },
+  "37-controlnet": { title: "ControlNet", cluster: "vision", buildsOn: [
+    { slug: "33-latent-diffusion", reason: "Stable Diffusion supplies the pretrained latent denoiser and the U-Net features that ControlNet corrects." },
+    { slug: "35-classifier-free-guidance", reason: "Classifier-free guidance explains why placing the spatial condition in one or both noise predictions changes its influence." },
+    { slug: "34-dit", reason: "DiT’s adaLN-Zero is a parallel example of initializing a residual path to zero so it preserves the starting computation." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

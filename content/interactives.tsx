@@ -42,4 +42,5 @@ export const interactives: Record<string, ComponentType> = {
   "35-classifier-free-guidance": dynamic(() => import("@/content/papers/35-classifier-free-guidance/interactive")),
   "34-dit": dynamic(() => import("@/content/papers/34-dit/interactive")),
   "36-ddim": dynamic(() => import("@/content/papers/36-ddim/interactive")),
+  "37-controlnet": dynamic(() => import("@/content/papers/37-controlnet/interactive")),
 };

@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.542
+How do you tell a diffusion model exactly where to put something?
+
+00:00:03.542 --> 00:00:10.417
+A prompt can ask for a dancer in a studio. A pose map can specify where the elbows and knees should go.
+
+00:00:10.417 --> 00:00:16.125
+ControlNet adds that kind of spatial instruction to a model that already knows how to make pictures.
+
+00:00:16.125 --> 00:00:23.417
+Start with Stable Diffusion. At each denoising step, its U-Net reads noisy image features along with the timestep and text.
+
+00:00:23.417 --> 00:00:30.958
+The encoder passes features to the decoder over shortcuts. The decoder uses features at several resolutions to predict the noise.
+
+00:00:30.958 --> 00:00:36.417
+First, freeze the trained model and copy its encoder and middle block into a new branch.
+
+00:00:36.417 --> 00:00:42.042
+The paper copies twelve encoder blocks and one middle block. The original decoder is shared.
+
+00:00:42.042 --> 00:00:46.875
+The copy sees the same model input, plus a feature map made from the condition image.
+
+00:00:46.875 --> 00:00:54.833
+An output connector converts each trainable feature map into a correction. The decoder receives the sum of the original features and the correction.
+
+00:00:54.833 --> 00:01:04.000
+Second, make the new branch silent at the start. In the block diagram, Z stands for a one-by-one convolution initialized with zero weights and bias.
+
+00:01:04.000 --> 00:01:11.583
+The inner connector starts by adding zero to the copy's input. The outer connector starts by adding zero to the frozen block's output.
+
+00:01:11.583 --> 00:01:17.458
+So the new system begins with the original model's behavior, even when a condition image is present.
+
+00:01:17.458 --> 00:01:24.333
+The outer weights can still learn. A small change in those weights changes the output when the copied features are nonzero.
+
+00:01:24.333 --> 00:01:30.542
+Once the output weights move away from zero, gradients can flow back through that connector into the copy.
+
+00:01:30.542 --> 00:01:39.500
+Third, train the branch to read visual instructions. Edges tell it where contours run. Depth tells it which surfaces are near or far.
+
+00:01:39.500 --> 00:01:45.333
+Pose gives it joints and limbs. A scribble offers a rough layout while leaving many details open.
+
+00:01:45.333 --> 00:01:52.125
+The authors replaced half of the training prompts with empty strings, so the visual condition often had to supply the subject.
+
+00:01:52.125 --> 00:02:01.458
+In their sketch study, ControlNet averaged 4.28 out of 5 for fidelity to the sketch. ControlNet-lite averaged 4.09.
+
+00:02:01.458 --> 00:02:10.208
+Figure eight also compares zero initialization with random initialization. The randomly initialized variant struggled with weak or missing prompts.
+
+00:02:10.208 --> 00:02:17.375
+At generation time, you can add corrections from multiple ControlNets. The paper shows depth and pose working together.
+
+00:02:17.375 --> 00:02:23.125
+The lesson: preserve what the denoiser knows, then learn a correction that tells it where things should go.

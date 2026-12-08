@@ -182,6 +182,11 @@ export const keyIdeas: Record<string, string[]> = {
     "η controls fresh noise. At η = 0 a fixed initial noise tensor and schedule determine the output.",
     "Sampling along a subsequence saves denoiser calls. Reversing the continuous deterministic dynamics gives an approximate encoder when discretized.",
   ],
+  "37-controlnet": [
+    "Freeze Stable Diffusion and copy its encoder and middle block to learn spatial control.",
+    "Zero-initialized output connectors preserve the pretrained prediction at initialization, then learn to pass corrections.",
+    "Add trained corrections at matching feature resolutions, including when composing multiple spatial conditions.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -254,6 +259,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "34-dit", buildsOn: "ViT’s patch tokens, Latent Diffusion’s feature grid, and DDPM’s noise prediction" },
   { slug: "35-classifier-free-guidance", buildsOn: "DDPM’s noise predictions, explaining the guidance used in DiT" },
   { slug: "36-ddim", buildsOn: "DDPM’s denoiser, with applications to the latent space, Transformer denoiser, and guided predictions of papers 33–35" },
+  { slug: "37-controlnet", buildsOn: "Stable Diffusion’s latent U-Net (#33), classifier-free guidance (#35), and the parallel zero-initialization idea in DiT (#34)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -496,4 +502,6 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "ddim-eta", term: "DDIM stochasticity (η)", definition: "A multiplier on the standard deviation of fresh sampling noise. At zero the reverse update is deterministic." },
   { id: "ddim-trajectory", term: "Sampling subsequence", definition: "A selected subset of training timesteps visited in reverse order during generation." },
   { id: "ddim-ode", term: "Ordinary differential equation (ODE)", definition: "A rule giving the instantaneous change of a state. DDIM’s deterministic jumps approximate such a flow in rescaled coordinates." },
+  { id: "spatial-condition", term: "Spatial condition", definition: "A visual signal whose position carries information, such as a joint or an edge at a particular location." },
+  { id: "zero-convolution", term: "Zero convolution", definition: "A 1 × 1 convolution with initially zero weights and bias. It starts by outputting zero for every input." },
 ];

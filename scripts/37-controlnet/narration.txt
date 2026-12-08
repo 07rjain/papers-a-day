@@ -1,0 +1,21 @@
+How do you tell a diffusion model exactly where to put something?
+A prompt can ask for a dancer in a studio. A pose map can specify where the elbows and knees should go.
+ControlNet adds that kind of spatial instruction to a model that already knows how to make pictures.
+Start with Stable Diffusion. At each denoising step, its U-Net reads noisy image features along with the timestep and text.
+The encoder passes features to the decoder over shortcuts. The decoder uses features at several resolutions to predict the noise.
+First, freeze the trained model and copy its encoder and middle block into a new branch.
+The paper copies twelve encoder blocks and one middle block. The original decoder is shared.
+The copy sees the same model input, plus a feature map made from the condition image.
+An output connector converts each trainable feature map into a correction. The decoder receives the sum of the original features and the correction.
+Second, make the new branch silent at the start. In the block diagram, Z stands for a one-by-one convolution initialized with zero weights and bias.
+The inner connector starts by adding zero to the copy's input. The outer connector starts by adding zero to the frozen block's output.
+So the new system begins with the original model's behavior, even when a condition image is present.
+The outer weights can still learn. A small change in those weights changes the output when the copied features are nonzero.
+Once the output weights move away from zero, gradients can flow back through that connector into the copy.
+Third, train the branch to read visual instructions. Edges tell it where contours run. Depth tells it which surfaces are near or far.
+Pose gives it joints and limbs. A scribble offers a rough layout while leaving many details open.
+The authors replaced half of the training prompts with empty strings, so the visual condition often had to supply the subject.
+In their sketch study, ControlNet averaged 4.28 out of 5 for fidelity to the sketch. ControlNet-lite averaged 4.09.
+Figure eight also compares zero initialization with random initialization. The randomly initialized variant struggled with weak or missing prompts.
+At generation time, you can add corrections from multiple ControlNets. The paper shows depth and pose working together.
+The lesson: preserve what the denoiser knows, then learn a correction that tells it where things should go.
