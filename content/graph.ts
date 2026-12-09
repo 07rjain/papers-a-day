@@ -129,6 +129,10 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "35-classifier-free-guidance", reason: "Classifier-free guidance explains why placing the spatial condition in one or both noise predictions changes its influence." },
     { slug: "34-dit", reason: "DiT’s adaLN-Zero is a parallel example of initializing a residual path to zero so it preserves the starting computation." },
   ] },
+  "38-flow-matching": { title: "Flow Matching", cluster: "vision", buildsOn: [
+    { slug: "32-ddpm", reason: "DDPM’s variance-preserving Gaussian corruption illustrates a diffusion probability path that Flow Matching can learn." },
+    { slug: "36-ddim", reason: "DDIM’s deterministic sampling gives context for using an ODE to turn noise into data." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.125
+How can a model turn a cloud of random noise into images by learning which way to move?
+
+00:00:05.125 --> 00:00:12.792
+Each dot in this toy diagram stands for a whole sample. In an image model, a position can hold every pixel of an image.
+
+00:00:12.792 --> 00:00:21.208
+A vector field gives the velocity at each position and time. Starting at noise, a numerical solver follows that field until time one.
+
+00:00:21.208 --> 00:00:29.542
+To teach the field, pick one training image and one noise sample. Choose a simple curve between them, and sample a time on that curve.
+
+00:00:29.542 --> 00:00:37.750
+The derivative of the curve gives a target velocity at that instant. Training compares the predicted velocity with this target using squared error.
+
+00:00:37.750 --> 00:00:47.458
+That gives supervision directly from one sampled time. The training loop can skip integrating an entire trajectory. Generation still follows the learned field.
+
+00:00:47.458 --> 00:00:57.958
+Different images can give different velocity targets at the same position and time. The network receives the position and time, while the training image supplies the target.
+
+00:00:57.958 --> 00:01:06.167
+Squared error makes the best prediction the average of those targets, weighted by how likely each training image is at that position and time.
+
+00:01:06.167 --> 00:01:15.750
+The paper proves that the weighted field moves the whole mixture correctly. The conditional training loss gives the same expected gradient as matching that field directly.
+
+00:01:15.750 --> 00:01:24.250
+Diffusion schedules fit into this framework. Their conditional means and spreads can change at different rates, so the resulting trajectories can bend.
+
+00:01:24.250 --> 00:01:34.208
+For conditional optimal transport, the mean and standard deviation change linearly. Each noise draw then travels to its endpoint in a straight line at constant speed.
+
+00:01:34.208 --> 00:01:43.250
+That straight line describes a path for one chosen training example. The learned field combines many such examples, so its sampling trajectories can still curve.
+
+00:01:43.250 --> 00:01:52.208
+On unconditional ImageNet at sixty-four by sixty-four, flow matching with diffusion paths took an average of one hundred eighty-seven model evaluations.
+
+00:01:52.208 --> 00:02:03.917
+Using optimal transport paths brought that down to one hundred thirty-eight at the same solver tolerance. The sample quality score, F I D, fell from sixteen point eight eight to fourteen point four five.
+
+00:02:03.917 --> 00:02:10.833
+Negative log likelihood also fell from three point three three to three point three one bits per dimension in that comparison.
+
+00:02:10.833 --> 00:02:17.500
+The lesson is to choose a probability path, learn its local velocities, then follow the learned field to generate.

@@ -1,0 +1,16 @@
+How can a model turn a cloud of random noise into images by learning which way to move?
+Each dot in this toy diagram stands for a whole sample. In an image model, a position can hold every pixel of an image.
+A vector field gives the velocity at each position and time. Starting at noise, a numerical solver follows that field until time one.
+To teach the field, pick one training image and one noise sample. Choose a simple curve between them, and sample a time on that curve.
+The derivative of the curve gives a target velocity at that instant. Training compares the predicted velocity with this target using squared error.
+That gives supervision directly from one sampled time. The training loop can skip integrating an entire trajectory. Generation still follows the learned field.
+Different images can give different velocity targets at the same position and time. The network receives the position and time, while the training image supplies the target.
+Squared error makes the best prediction the average of those targets, weighted by how likely each training image is at that position and time.
+The paper proves that the weighted field moves the whole mixture correctly. The conditional training loss gives the same expected gradient as matching that field directly.
+Diffusion schedules fit into this framework. Their conditional means and spreads can change at different rates, so the resulting trajectories can bend.
+For conditional optimal transport, the mean and standard deviation change linearly. Each noise draw then travels to its endpoint in a straight line at constant speed.
+That straight line describes a path for one chosen training example. The learned field combines many such examples, so its sampling trajectories can still curve.
+On unconditional ImageNet at sixty-four by sixty-four, flow matching with diffusion paths took an average of one hundred eighty-seven model evaluations.
+Using optimal transport paths brought that down to one hundred thirty-eight at the same solver tolerance. The sample quality score, F I D, fell from sixteen point eight eight to fourteen point four five.
+Negative log likelihood also fell from three point three three to three point three one bits per dimension in that comparison.
+The lesson is to choose a probability path, learn its local velocities, then follow the learned field to generate.
