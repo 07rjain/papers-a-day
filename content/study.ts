@@ -187,6 +187,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Zero-initialized output connectors preserve the pretrained prediction at initialization, then learn to pass corrections.",
     "Add trained corrections at matching feature resolutions, including when composing multiple spatial conditions.",
   ],
+  "38-flow-matching": [
+    "Train on local velocities from per-example paths and integrate the learned field only at generation time.",
+    "Conditional Flow Matching gives the same expected parameter gradient as matching the marginal field directly.",
+    "Conditional optimal transport yields straight trajectories with constant speed, while the combined field may curve.",
+    "On unconditional ImageNet 64 × 64, FM with OT improved FID from 16.88 to 14.45 and reduced NFE from 187 to 138 compared with FM with diffusion paths.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -260,6 +266,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "35-classifier-free-guidance", buildsOn: "DDPM’s noise predictions, explaining the guidance used in DiT" },
   { slug: "36-ddim", buildsOn: "DDPM’s denoiser, with applications to the latent space, Transformer denoiser, and guided predictions of papers 33–35" },
   { slug: "37-controlnet", buildsOn: "Stable Diffusion’s latent U-Net (#33), classifier-free guidance (#35), and the parallel zero-initialization idea in DiT (#34)" },
+  { slug: "38-flow-matching", buildsOn: "DDPM’s Gaussian paths (#32) and DDIM’s deterministic sampling (#36), with connections to latent generation, transformers, and conditioning (#33–35, #37)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -504,4 +511,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "ddim-ode", term: "Ordinary differential equation (ODE)", definition: "A rule giving the instantaneous change of a state. DDIM’s deterministic jumps approximate such a flow in rescaled coordinates." },
   { id: "spatial-condition", term: "Spatial condition", definition: "A visual signal whose position carries information, such as a joint or an edge at a particular location." },
   { id: "zero-convolution", term: "Zero convolution", definition: "A 1 × 1 convolution with initially zero weights and bias. It starts by outputting zero for every input." },
+  { id: "probability-path", term: "Probability path", definition: "A distribution at every time along a continuous route from noise to data." },
+  { id: "conditional-flow-matching", term: "Conditional Flow Matching", definition: "Train a velocity field on local targets derived from individual data examples. Their posterior-weighted average moves the full distribution." },
+  { id: "optimal-transport", term: "Optimal transport (OT)", definition: "Moving one distribution to another at minimum transport cost. The Flow Matching paper uses Gaussian-to-Gaussian transport conditioned on each training example." },
+  { id: "nfe", term: "Number of function evaluations (NFE)", definition: "How many times a solver calls the model’s vector field to generate a sample." },
 ];
