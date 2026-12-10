@@ -13,6 +13,20 @@ export function normalizeArxivId(input: string): string | null {
   return id?.[1].toLowerCase() ?? null;
 }
 
+// Match complete URL tokens before looking for IDs so paths on other sites
+// cannot be mistaken for arXiv references.
+const arxivCandidate = /(?<![\p{L}\p{N}_.@/+-])(?:https?:\/\/[^\s<>"\]]+|(?:export\.)?arxiv\.org\/[^\s<>"\]]+|(?:arxiv:\s*)?(?:\d{4}\.\d{4,5}|[a-z][a-z.-]*\/\d{7})(?:v[1-9]\d*)?)(?![\p{L}\p{N}_/+-]|\.\w)/giu;
+
+export function extractArxivId(input: string): string | null {
+  for (const [candidate] of input.normalize("NFKC").matchAll(arxivCandidate)) {
+    const link = candidate.replace(/[).,;!?]+$/, "")
+      .replace(/^((?:https?:\/\/)?(?:export\.)?arxiv\.org)\/html\//i, "$1/abs/");
+    const id = normalizeArxivId(link);
+    if (id) return id;
+  }
+  return null;
+}
+
 export function normalizeTitle(title: string): string {
   return title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Sm}]/gu, "");
 }

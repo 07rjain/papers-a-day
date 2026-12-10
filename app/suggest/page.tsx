@@ -13,7 +13,7 @@ export default function SuggestPage() {
     <div className="community-page">
       <header className="home-intro">
         <h1>Suggest a paper</h1>
-        {enabled && <p className="lede">Enter an arXiv link, an arXiv ID, or the title of a paper.</p>}
+        {enabled && <p className="lede">Enter an arXiv URL or ID, a paper title, or any text. GitHub links are fine.</p>}
       </header>
       {enabled ? <SuggestionForm /> : <p className="community-note">{unavailable}</p>}
       <p><Link href="/suggestions">Browse suggestions</Link></p>

@@ -1,4 +1,5 @@
 import "server-only";
+import { domainToUnicode } from "node:url";
 import { normalizeArxivId } from "./arxiv";
 
 const blockedWords = [
@@ -63,6 +64,52 @@ function removeArxivLinks(value: string) {
   });
 }
 
+const suggestionLink = /(?<![\p{L}\p{N}@/])(?:https?:\/\/|(?:export\.)?arxiv\.org\/)[^\s<>"\]]+/giu;
+const unsafeScheme = /\b(?:(?!https?:)[a-z][a-z\d+.-]*:\/\/|(?:file|ftp|ftps|mailto|tel|sms|magnet|blob|vbscript|about|chrome|intent|view-source|ws|wss)\s*:)/i;
+const markdownReference = /!?\[[^\]\n]+\]\s*\[[^\]\n]*\]|(?:^|\n)\s*\[[^\]\n]+\]:/;
+
+function hasUnsafeSuggestionContent(value: string) {
+  const phraseText = value.replace(/[^\S\n]+/g, " ");
+  const singleLine = phraseText.replace(/\s+/g, " ");
+  return invisible.test(value) || unsafeMarkup.test(value) || unsafeScheme.test(value) ||
+    markdownReference.test(value) || profanity.test(foldProfanity(value)) || violentPhrases.test(singleLine) ||
+    injection.some((pattern) => pattern.test(singleLine) || pattern.test(phraseText));
+}
+
+function hasUnsafeSuggestionLink(value: string) {
+  for (const [link] of value.matchAll(suggestionLink)) {
+    try {
+      const url = new URL(/^https?:\/\//i.test(link) ? link : `https://${link}`);
+      const decoded = decodeURIComponent(link).normalize("NFKC");
+      if (url.username || url.password || /\p{Cc}/u.test(decoded) ||
+          hasUnsafeSuggestionContent(decoded) || hasMixedScriptWords(decoded) || hasMixedScriptWords(domainToUnicode(url.hostname))) return true;
+    } catch {
+      return true;
+    }
+  }
+  return false;
+}
+
+const latin = /\p{Script=Latin}/u;
+const greekOrCyrillic = /[\p{Script=Cyrillic}\p{Script=Greek}]/u;
+
+function hasMixedScriptWords(value: string) {
+  return (value.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [])
+    .some((word) => latin.test(word) && greekOrCyrillic.test(word));
+}
+
+export function validateSuggestion(raw: unknown, max = 500): string | null {
+  if (typeof raw !== "string" || raw.length > max) return null;
+  const value = raw.normalize("NFKC").replace(/\r\n/g, "\n").trim();
+  if (!value || value.length > max || /\p{Cc}/u.test(raw.replace(/\r?\n/g, "")) ||
+      invisible.test(raw) || hasUnsafeSuggestionContent(value) || hasMixedScriptWords(value)) return null;
+  return hasUnsafeSuggestionLink(value) ? null : value;
+}
+
+export function isSuggestionTitle(value: string) {
+  return !value.includes("\n") && !urlOrDomain.test(value) && /\p{L}/u.test(value);
+}
+
 const fields = {
   arxiv: { max: 100, multiline: false },
   title: { max: 300, multiline: false },
@@ -89,8 +136,7 @@ export function validateText(raw: unknown, field: keyof typeof fields): string |
   if (validArxiv) return trimmed;
 
   if (opaqueText.test(prose)) return null;
-  const words = prose.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
-  if (words.some((word) => /\p{Script=Latin}/u.test(word) && /[\p{Script=Cyrillic}\p{Script=Greek}]/u.test(word))) return null;
+  if (hasMixedScriptWords(prose)) return null;
 
   const letters = prose.match(/\p{L}/gu) ?? [];
   const nonLatin = letters.filter((letter) => !/\p{Script=Latin}/u.test(letter)).length;

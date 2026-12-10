@@ -1,7 +1,8 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 import { unavailable } from "./community-types";
 
-export const suggestionError = "This submission can't be accepted. Please submit only an arXiv link or paper title, and a short plain-text reason.";
+export const suggestionError = "This submission can't be accepted. Please enter an arXiv URL or ID, a paper title, or other plain text.";
 export const commentError = "This comment can't be accepted. Please use a short plain-text name and a plain-text comment.";
 export const invalidRequest = "This request can't be accepted.";
 export const paperNotFound = "Paper not found.";
@@ -10,8 +11,9 @@ export const rateLimited = "Too many requests. Please try again later.";
 export const arxivUnavailable = "arXiv is temporarily unavailable. Please try again later.";
 
 export function apiError(status: number, error: string, category: string, extra?: Record<string, string>) {
-  console.info(JSON.stringify({ event: "community_rejection", category, count: 1 }));
-  return Response.json({ error, ...extra }, { status });
+  const requestId = randomUUID();
+  console.info(JSON.stringify({ event: "community_rejection", requestId, category, count: 1 }));
+  return Response.json({ error, ...extra }, { status, headers: { "X-Request-ID": requestId } });
 }
 
 export function storageUnavailable() {

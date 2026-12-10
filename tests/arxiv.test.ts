@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lookupArxiv, normalizeArxivId } from "../lib/arxiv";
+import { extractArxivId, lookupArxiv, normalizeArxivId } from "../lib/arxiv";
 import { validateText } from "../lib/guardrails";
 
 const ids = {
@@ -26,6 +26,17 @@ test("rejects malformed or off-site arXiv identifiers", () => {
   for (const value of ["2307.123", "2307.09288v0", "https://evil.net/abs/2307.09288", "https://arxiv.org@evil.net/abs/2307.09288"]) {
     assert.equal(normalizeArxivId(value), null);
   }
+});
+
+test("extracts embedded arXiv references and ignores other URL paths", () => {
+  for (const [input, id] of Object.entries(ids)) {
+    assert.equal(extractArxivId(`A related result (${input}).`), id);
+  }
+  assert.equal(extractArxivId("See https://arxiv.org/html/2307.09288v2#abstract"), "2307.09288");
+  assert.equal(extractArxivId("https://github.com/example/2307.09288"), null);
+  assert.equal(extractArxivId("https://arxiv.org.evil.net/abs/2307.09288"), null);
+  assert.equal(extractArxivId("See 2307.09288v0 for context"), null);
+  assert.equal(extractArxivId("See 2307.092888 for context"), null);
 });
 
 test("queries arXiv by ID or title and uses canonical metadata", async (t) => {

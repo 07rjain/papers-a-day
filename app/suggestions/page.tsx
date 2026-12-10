@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SuggestionVote } from "@/components/community/CommunityForms";
+import { normalizeArxivId } from "@/lib/arxiv";
 import { formatCommunityDate } from "@/lib/community-date";
 import { communityStore, listSuggestions } from "@/lib/community-store";
 import { unavailable, type Suggestion, type SuggestionStatus } from "@/lib/community-types";
@@ -41,20 +42,23 @@ export default async function SuggestionsPage() {
         <p className="community-note">No suggestions yet.</p>
       ) : (
         <ol className="community-list">
-          {suggestions.map((item) => (
-            <li key={item.id}>
-              <h2 className="community-title">
-                {item.arxivId ? <a href={`https://arxiv.org/abs/${item.arxivId}`}>{item.title}</a> : item.title}
-              </h2>
-              {item.authors && <p className="community-note">{item.authors}</p>}
-              <div className="community-meta">
-                <span className="community-badge" data-status={item.status}>{statusLabels[item.status]}</span>
-                <span className="community-badge">{item.verified ? "Verified" : "Unverified title"}</span>
-                <time dateTime={item.createdAt}>{formatCommunityDate(item.createdAt)}</time>
-              </div>
-              <SuggestionVote id={item.id} initialVotes={item.votes} />
-            </li>
-          ))}
+          {suggestions.map((item) => {
+            const arxivId = normalizeArxivId(item.arxivId ?? "");
+            return (
+              <li key={item.id}>
+                <h2 className="community-title community-suggestion-text">{item.text ?? item.title}</h2>
+                {item.text === undefined && item.reason && <p className="community-suggestion-text">{item.reason}</p>}
+                {arxivId && <p><a href={`https://arxiv.org/abs/${arxivId}`}>arXiv:{arxivId}</a></p>}
+                {item.authors && <p className="community-note">{item.authors}</p>}
+                <div className="community-meta">
+                  <span className="community-badge" data-status={item.status}>{statusLabels[item.status]}</span>
+                  <span className="community-badge">{item.verified ? "Verified" : "Unverified"}</span>
+                  <time dateTime={item.createdAt}>{formatCommunityDate(item.createdAt)}</time>
+                </div>
+                <SuggestionVote id={item.id} initialVotes={item.votes} />
+              </li>
+            );
+          })}
         </ol>
       )}
     </div>

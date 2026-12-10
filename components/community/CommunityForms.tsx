@@ -69,16 +69,8 @@ export function SuggestionForm() {
     <form className="community-form" onSubmit={submit}>
       <fieldset disabled={pending}>
         <label>
-          arXiv URL or ID
-          <input name="arxiv" maxLength={100} spellCheck={false} />
-        </label>
-        <label>
-          Paper title
-          <input name="title" maxLength={300} />
-        </label>
-        <label>
-          Short reason <small>(optional, 280 characters)</small>
-          <textarea name="reason" maxLength={280} rows={3} />
+          Paper suggestion
+          <textarea name="text" maxLength={500} rows={3} required />
         </label>
         <Honeypot />
         <button className="community-button" type="submit">{pending ? "Submitting…" : "Submit suggestion"}</button>
