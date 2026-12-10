@@ -193,6 +193,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Conditional optimal transport yields straight trajectories with constant speed, while the combined field may curve.",
     "On unconditional ImageNet 64 × 64, FM with OT improved FID from 16.88 to 14.45 and reduced NFE from 187 to 138 compared with FM with diffusion paths.",
   ],
+  "39-rectified-flow": [
+    "Regress on the displacement X₁ − X₀ at random points along straight training lines.",
+    "Solve the field to get a new coupling with the same ideal marginals and distinct trajectories at each time.",
+    "Train on the flow’s own start–end pairs to straighten trajectories and reduce the work of numerical sampling.",
+    "Distilling 2-rectified flow yielded 4.85 FID in one network evaluation on CIFAR-10.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -267,6 +273,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "36-ddim", buildsOn: "DDPM’s denoiser, with applications to the latent space, Transformer denoiser, and guided predictions of papers 33–35" },
   { slug: "37-controlnet", buildsOn: "Stable Diffusion’s latent U-Net (#33), classifier-free guidance (#35), and the parallel zero-initialization idea in DiT (#34)" },
   { slug: "38-flow-matching", buildsOn: "DDPM’s Gaussian paths (#32) and DDIM’s deterministic sampling (#36), with connections to latent generation, transformers, and conditioning (#33–35, #37)" },
+  { slug: "39-rectified-flow", buildsOn: "Flow Matching’s velocity regression (#38) and DDIM’s deterministic sampling (#36)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
