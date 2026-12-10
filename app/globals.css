@@ -1171,6 +1171,8 @@ input[type="range"] {
   font-weight: 550;
 }
 
+.community-suggestion-text { overflow-wrap: anywhere; white-space: pre-wrap; }
+
 .community-form { max-width: 34rem; }
 
 .community-form fieldset {

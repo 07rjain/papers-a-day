@@ -1,8 +1,8 @@
 import { papers } from "@/content/catalog";
-import { lookupArxiv, normalizeArxivId, normalizeTitle } from "@/lib/arxiv";
+import { extractArxivId, lookupArxiv, normalizeArxivId, normalizeTitle } from "@/lib/arxiv";
 import { apiError, arxivUnavailable, rateLimited, readJson, storageUnavailable, suggestionError } from "@/lib/community-api";
 import { allowRequest, communityStore, hashVisitor, submitSuggestion } from "@/lib/community-store";
-import { passesFormChecks, validateText } from "@/lib/guardrails";
+import { isSuggestionTitle, passesFormChecks, validateSuggestion } from "@/lib/guardrails";
 
 export const runtime = "nodejs";
 
@@ -17,22 +17,42 @@ function alreadyCovered(arxivId: string | null, title: string) {
     (title && paper.title === normalizeTitle(title)));
 }
 
+const legacyFields = { arxiv: 100, title: 300, reason: 280 } as const;
+
+function readSuggestion(fields: Record<string, unknown>) {
+  if ("text" in fields) {
+    if (Object.keys(legacyFields).some((key) => key in fields) || typeof fields.text !== "string") return null;
+    const value = validateSuggestion(fields.text);
+    return value ? { text: fields.text, value, title: isSuggestionTitle(value) ? value : "", reason: "" } : null;
+  }
+
+  const legacy: Record<string, string> = {};
+  for (const [key, max] of Object.entries(legacyFields)) {
+    const raw = fields[key] === undefined ? "" : fields[key];
+    if (typeof raw !== "string" || raw.length > max) return null;
+    legacy[key] = raw;
+  }
+  const text = Object.values(legacy).filter((part) => part.trim()).join("\n");
+  const value = validateSuggestion(text, 682);
+  if (!value) return null;
+  const title = legacy.title.normalize("NFKC").trim();
+  return { text, value, title: isSuggestionTitle(title) ? title : "", reason: legacy.reason };
+}
+
 export async function POST(request: Request) {
   const redis = communityStore();
   if (!redis) return storageUnavailable();
 
   const fields = await readJson(request);
-  const arxiv = validateText(fields?.arxiv === undefined ? "" : fields.arxiv, "arxiv");
-  const title = validateText(fields?.title === undefined ? "" : fields.title, "title");
-  const reason = validateText(fields?.reason === undefined ? "" : fields.reason, "reason");
-  if (!fields || arxiv === null || title === null || reason === null ||
-      !passesFormChecks(fields.website, fields.renderedAt) ||
-      (!arxiv && !normalizeTitle(title)) || Object.keys(fields).some((key) =>
-        !["arxiv", "title", "reason", "website", "renderedAt"].includes(key))) {
+  if (!fields || !passesFormChecks(fields.website, fields.renderedAt) || Object.keys(fields).some((key) =>
+    !["text", "arxiv", "title", "reason", "website", "renderedAt"].includes(key))) {
     return apiError(400, suggestionError, "suggestion_input");
   }
-  const id = normalizeArxivId(arxiv);
-  if (arxiv && !id) return apiError(400, suggestionError, "arxiv_input");
+  const input = readSuggestion(fields);
+  if (!input) return apiError(400, suggestionError, "suggestion_input");
+
+  const { text, value, title, reason } = input;
+  const id = extractArxivId(value);
 
   const visitor = hashVisitor(request.headers);
   if (!visitor) return storageUnavailable();
@@ -46,9 +66,9 @@ export async function POST(request: Request) {
 
     let paper;
     try {
-      paper = await lookupArxiv(id ? { id } : { title });
+      if (id || title) paper = await lookupArxiv(id ? { id } : { title });
     } catch {
-      return apiError(503, arxivUnavailable, "arxiv_unavailable");
+      if (id) return apiError(503, arxivUnavailable, "arxiv_unavailable");
     }
     if (id && !paper) {
       return apiError(400, "We couldn't find that paper on arXiv.", "arxiv_unknown");
@@ -62,7 +82,8 @@ export async function POST(request: Request) {
       arxivId: paper?.arxivId ?? null,
       authors: paper?.authors ?? null,
       abstractUrl: paper?.abstractUrl ?? null,
-      title: paper?.title ?? title,
+      title: paper?.title ?? (title || value),
+      text,
       reason,
       verified: Boolean(paper),
     }, visitor);

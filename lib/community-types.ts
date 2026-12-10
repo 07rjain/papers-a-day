@@ -7,6 +7,7 @@ export interface Suggestion {
   id: string;
   arxivId: string | null;
   title: string;
+  text?: string;
   authors: string | null;
   abstractUrl: string | null;
   reason: string;

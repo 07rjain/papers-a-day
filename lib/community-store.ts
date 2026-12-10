@@ -63,12 +63,12 @@ const vote = `
 `;
 
 function titleKey(title: string) {
-  return `sugg:byTitle:${createHash("sha256").update(normalizeTitle(title)).digest("hex")}`;
+  return `sugg:byTitle:${createHash("sha256").update(normalizeTitle(title) || title).digest("hex")}`;
 }
 
 export async function submitSuggestion(
   redis: Redis,
-  input: Pick<Suggestion, "arxivId" | "title" | "authors" | "abstractUrl" | "reason" | "verified">,
+  input: Pick<Suggestion, "arxivId" | "title" | "authors" | "abstractUrl" | "text" | "reason" | "verified">,
   visitor: string,
 ) {
   const id = randomUUID();
