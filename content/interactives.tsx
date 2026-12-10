@@ -44,4 +44,5 @@ export const interactives: Record<string, ComponentType> = {
   "36-ddim": dynamic(() => import("@/content/papers/36-ddim/interactive")),
   "37-controlnet": dynamic(() => import("@/content/papers/37-controlnet/interactive")),
   "38-flow-matching": dynamic(() => import("@/content/papers/38-flow-matching/interactive")),
+  "39-rectified-flow": dynamic(() => import("@/content/papers/39-rectified-flow/interactive")),
 };

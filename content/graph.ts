@@ -133,6 +133,10 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "32-ddpm", reason: "DDPM’s variance-preserving Gaussian corruption illustrates a diffusion probability path that Flow Matching can learn." },
     { slug: "36-ddim", reason: "DDIM’s deterministic sampling gives context for using an ODE to turn noise into data." },
   ] },
+  "39-rectified-flow": { title: "Rectified Flow", cluster: "vision", buildsOn: [
+    { slug: "38-flow-matching", reason: "Flow Matching explains how regression on per-pair velocities learns a single field for the whole distribution." },
+    { slug: "36-ddim", reason: "DDIM introduces deterministic sampling and the trade-off between solver steps and sample quality." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.792
+How can a model turn random noise into an image with just one prediction? Rectified flow approaches the problem by changing the routes from noise to data.
+
+00:00:08.792 --> 00:00:19.750
+Think of each dot as a whole image or noise sample. Time runs from left to right. In this toy diagram, the first noise sample is paired with the lower target, and the second with the upper target.
+
+00:00:19.750 --> 00:00:31.583
+During training, pick a time and interpolate along the line between the paired samples. The target velocity is the endpoint minus the start. It stays constant along that particular training line.
+
+00:00:31.583 --> 00:00:43.375
+The network sees only the position and time. If several training pairs give that same input, squared-error regression learns their average velocity, weighted by how likely each pair is at that position.
+
+00:00:43.375 --> 00:00:56.333
+Now follow that learned field from each noise sample. Under a unique ODE solution, two trajectories cannot meet at the same place and time. The resulting paths can bend around one another, as in this schematic.
+
+00:00:56.333 --> 00:01:08.667
+The ideal flow preserves the distribution at each time, so it reaches the same target distribution. But it can change which starting sample ends up at which target. This is what it means to rectify the coupling.
+
+00:01:08.667 --> 00:01:19.000
+Reflow uses those new pairs. Solve the current flow for each noise sample, keep its generated endpoint, and train again on straight lines connecting each start to its own output.
+
+00:01:19.000 --> 00:01:30.625
+In this picture, the new lines no longer disagree in the middle. Repeating the process can make the learned trajectories straighter. The paper gives a straightness bound for the best iterate under its idealized assumptions.
+
+00:01:30.625 --> 00:01:40.708
+For sampling, Euler takes the current velocity and multiplies it by the time step. On a curved path the direction changes, so a single long step can miss the endpoint.
+
+00:01:40.708 --> 00:01:52.042
+If velocity stays constant along the trajectory, the same step lands exactly. After reflow, distillation trains a network to predict the teacher’s final output directly from the starting noise.
+
+00:01:52.042 --> 00:02:03.375
+On unconditional CIFAR-10, Table one reports that raw one-step FID fell from 378 to 12.21, then 8.15 across the three flows.
+
+00:02:03.375 --> 00:02:14.042
+Distillation brought the second flow to 4.85 FID in one call. The fully solved first flow reached 2.58, so the quality ranking depends on the inference budget.
+
+00:02:14.042 --> 00:02:20.750
+The lesson is simple. Pair starts with their own generated endpoints, and straighter paths can make generation cheaper.

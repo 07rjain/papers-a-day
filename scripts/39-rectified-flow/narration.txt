@@ -1,0 +1,13 @@
+How can a model turn random noise into an image with just one prediction? Rectified flow approaches the problem by changing the routes from noise to data.
+Think of each dot as a whole image or noise sample. Time runs from left to right. In this toy diagram, the first noise sample is paired with the lower target, and the second with the upper target.
+During training, pick a time and interpolate along the line between the paired samples. The target velocity is the endpoint minus the start. It stays constant along that particular training line.
+The network sees only the position and time. If several training pairs give that same input, squared-error regression learns their average velocity, weighted by how likely each pair is at that position.
+Now follow that learned field from each noise sample. Under a unique O D E solution, two trajectories cannot meet at the same place and time. The resulting paths can bend around one another, as in this schematic.
+The ideal flow preserves the distribution at each time, so it reaches the same target distribution. But it can change which starting sample ends up at which target. This is what it means to rectify the coupling.
+Reflow uses those new pairs. Solve the current flow for each noise sample, keep its generated endpoint, and train again on straight lines connecting each start to its own output.
+In this picture, the new lines no longer disagree in the middle. Repeating the process can make the learned trajectories straighter. The paper gives a straightness bound for the best iterate under its idealized assumptions.
+For sampling, Euler takes the current velocity and multiplies it by the time step. On a curved path the direction changes, so a single long step can miss the endpoint.
+If velocity stays constant along the trajectory, the same step lands exactly. After reflow, distillation trains a network to predict the teacher’s final output directly from the starting noise.
+On unconditional C I F A R ten, Table one reports that raw one-step F I D fell from three hundred seventy-eight to twelve point two one, then eight point one five across the three flows.
+Distillation brought the second flow to four point eight five F I D in one call. The fully solved first flow reached two point five eight, so the quality ranking depends on the inference budget.
+The lesson is simple. Pair starts with their own generated endpoints, and straighter paths can make generation cheaper.
