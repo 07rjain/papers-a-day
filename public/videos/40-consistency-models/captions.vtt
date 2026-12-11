@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.625
+Can an image generator jump straight from noise to an image in a single model call?
+
+00:00:04.625 --> 00:00:11.375
+Start with this diagram. Each blue curve represents a different probability flow ODE trajectory.
+
+00:00:11.375 --> 00:00:17.583
+On the right is strong noise. On the left is the nearly clean starting point of the forward process.
+
+00:00:17.583 --> 00:00:24.583
+Generation goes right to left. An ODE solver typically follows the curve through a sequence of small updates.
+
+00:00:24.583 --> 00:00:30.875
+A consistency model learns a different prediction. Give it a point on the curve and the time of that point.
+
+00:00:30.875 --> 00:00:37.458
+It predicts the nearly clean end directly. Every gold arrow on this curve should land on the same point.
+
+00:00:37.458 --> 00:00:45.042
+The identity at epsilon anchors the prediction. At the nearly clean end, the model must return the input itself.
+
+00:00:45.042 --> 00:00:50.375
+How do we teach those arrows to agree? One option is consistency distillation.
+
+00:00:50.375 --> 00:00:58.458
+Add noise to a training image, then use a pretrained diffusion score model and one solver step to find a slightly less noisy neighbor.
+
+00:00:58.458 --> 00:01:04.667
+The student predicts from the noisier point. A slowly moving average of the student predicts from the neighbor.
+
+00:01:04.667 --> 00:01:11.667
+Training pulls these two predictions together. Repeating this across neighboring pairs spreads agreement along the curve.
+
+00:01:11.667 --> 00:01:19.083
+Consistency training builds the pair without a pretrained model. Start with one image and draw one Gaussian noise vector.
+
+00:01:19.083 --> 00:01:27.250
+Multiply that same vector by two nearby noise levels. Small gaps make this a better training proxy for the solver based objective.
+
+00:01:27.250 --> 00:01:35.042
+As training proceeds, the time grid gets finer. The target copy still moves by exponential averaging in this paper.
+
+00:01:35.042 --> 00:01:43.417
+At sampling time, use the model once on pure noise. For an extra pass, add fresh noise at a lower level and predict again.
+
+00:01:43.417 --> 00:01:50.292
+This creates a new noisy input around the first prediction. The second call gives the model a chance to improve it.
+
+00:01:50.292 --> 00:01:58.458
+In the revised paper, distilled CIFAR-10 FID drops from 3.55 to 2.93 with a second call.
+
+00:01:58.458 --> 00:02:05.083
+On ImageNet 64 × 64, it drops from 6.20 to 4.70.
+
+00:02:05.083 --> 00:02:12.417
+Training from scratch achieves one call scores of 8.70 and 13.0 on those two datasets.
+
+00:02:12.417 --> 00:02:18.458
+The lesson is to learn where the curve ends. One prediction can replace the many updates needed to trace it.

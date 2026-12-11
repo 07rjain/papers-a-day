@@ -38,13 +38,14 @@ import { meta as ddim } from "@/content/papers/36-ddim/content";
 import { meta as controlnet } from "@/content/papers/37-controlnet/content";
 import { meta as flowMatching } from "@/content/papers/38-flow-matching/content";
 import { meta as rectifiedFlow } from "@/content/papers/39-rectified-flow/content";
+import { meta as consistencyModels } from "@/content/papers/40-consistency-models/content";
 
 /**
  * Every paper's metadata. Interactive demos are registered separately in
  * `content/interactives.tsx` so the homepage does not load them.
  * Adding a paper: see README, "Adding a new paper".
  */
-export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow];
+export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow, consistencyModels];
 
 export function learningOrder(): PaperMeta[] {
   return [...papers].sort((a, b) => a.sent.localeCompare(b.sent) || a.number - b.number);

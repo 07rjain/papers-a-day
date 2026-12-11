@@ -45,4 +45,5 @@ export const interactives: Record<string, ComponentType> = {
   "37-controlnet": dynamic(() => import("@/content/papers/37-controlnet/interactive")),
   "38-flow-matching": dynamic(() => import("@/content/papers/38-flow-matching/interactive")),
   "39-rectified-flow": dynamic(() => import("@/content/papers/39-rectified-flow/interactive")),
+  "40-consistency-models": dynamic(() => import("@/content/papers/40-consistency-models/interactive")),
 };

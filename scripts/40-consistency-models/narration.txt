@@ -1,0 +1,20 @@
+Can an image generator jump straight from noise to an image in a single model call?
+Start with this diagram. Each blue curve represents a different probability flow O D E trajectory.
+On the right is strong noise. On the left is the nearly clean starting point of the forward process.
+Generation goes right to left. An O D E solver typically follows the curve through a sequence of small updates.
+A consistency model learns a different prediction. Give it a point on the curve and the time of that point.
+It predicts the nearly clean end directly. Every gold arrow on this curve should land on the same point.
+The identity at epsilon anchors the prediction. At the nearly clean end, the model must return the input itself.
+How do we teach those arrows to agree? One option is consistency distillation.
+Add noise to a training image, then use a pretrained diffusion score model and one solver step to find a slightly less noisy neighbor.
+The student predicts from the noisier point. A slowly moving average of the student predicts from the neighbor.
+Training pulls these two predictions together. Repeating this across neighboring pairs spreads agreement along the curve.
+Consistency training builds the pair without a pretrained model. Start with one image and draw one Gaussian noise vector.
+Multiply that same vector by two nearby noise levels. Small gaps make this a better training proxy for the solver based objective.
+As training proceeds, the time grid gets finer. The target copy still moves by exponential averaging in this paper.
+At sampling time, use the model once on pure noise. For an extra pass, add fresh noise at a lower level and predict again.
+This creates a new noisy input around the first prediction. The second call gives the model a chance to improve it.
+In the revised paper, distilled C I F A R ten F I D drops from three point five five to two point nine three with a second call.
+On ImageNet sixty four by sixty four, it drops from six point two zero to four point seven zero.
+Training from scratch achieves one call scores of eight point seven zero and thirteen point zero on those two datasets.
+The lesson is to learn where the curve ends. One prediction can replace the many updates needed to trace it.
