@@ -137,6 +137,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "38-flow-matching", reason: "Flow Matching explains how regression on per-pair velocities learns a single field for the whole distribution." },
     { slug: "36-ddim", reason: "DDIM introduces deterministic sampling and the trade-off between solver steps and sample quality." },
   ] },
+  "40-consistency-models": { title: "Consistency Models", cluster: "vision", buildsOn: [
+    { slug: "36-ddim", reason: "DDIM introduces deterministic diffusion sampling, which gives context for tracing an ODE from noise to data." },
+    { slug: "38-flow-matching", reason: "Flow Matching explains the velocity field and probability path behind ODE-based generation." },
+    { slug: "39-rectified-flow", reason: "Rectified Flow introduces endpoint distillation as a way to turn an integrated flow into a direct prediction." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

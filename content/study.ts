@@ -199,6 +199,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Train on the flow’s own start–end pairs to straighten trajectories and reduce the work of numerical sampling.",
     "Distilling 2-rectified flow yielded 4.85 FID in one network evaluation on CIFAR-10.",
   ],
+  "40-consistency-models": [
+    "Map every point on a probability flow ODE trajectory to its endpoint at ε, where the model returns its input.",
+    "Distill from adjacent solver states or train from two noise levels using the same Gaussian draw and a progressively finer grid.",
+    "Generate in one network evaluation, or alternate fresh noise and endpoint prediction for optional refinement.",
+    "In arXiv v2, distilled CIFAR-10 FID improved from 3.55 to 2.93 with a second model call.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -274,6 +280,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "37-controlnet", buildsOn: "Stable Diffusion’s latent U-Net (#33), classifier-free guidance (#35), and the parallel zero-initialization idea in DiT (#34)" },
   { slug: "38-flow-matching", buildsOn: "DDPM’s Gaussian paths (#32) and DDIM’s deterministic sampling (#36), with connections to latent generation, transformers, and conditioning (#33–35, #37)" },
   { slug: "39-rectified-flow", buildsOn: "Flow Matching’s velocity regression (#38) and DDIM’s deterministic sampling (#36)" },
+  { slug: "40-consistency-models", buildsOn: "deterministic sampling in DDIM (#36), ODE paths in Flow Matching (#38), and endpoint distillation in Rectified Flow (#39)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -522,4 +529,9 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "conditional-flow-matching", term: "Conditional Flow Matching", definition: "Train a velocity field on local targets derived from individual data examples. Their posterior-weighted average moves the full distribution." },
   { id: "optimal-transport", term: "Optimal transport (OT)", definition: "Moving one distribution to another at minimum transport cost. The Flow Matching paper uses Gaussian-to-Gaussian transport conditioned on each training example." },
   { id: "nfe", term: "Number of function evaluations (NFE)", definition: "How many times a solver calls the model’s vector field to generate a sample." },
+  { id: "probability-flow-ode", term: "Probability flow ODE", definition: "A deterministic differential equation with the same distribution at each time as the corresponding diffusion process." },
+  { id: "consistency-function", term: "Consistency function", definition: "A map that sends every point and time on a probability flow ODE trajectory to that trajectory’s endpoint at the minimum noise level." },
+  { id: "ema-target-network", term: "EMA target network", definition: "A copy whose weights are an exponential moving average of the online network’s weights, used to supply target predictions during training." },
+  { id: "consistency-distillation", term: "Consistency distillation", definition: "Learning endpoint agreement on neighboring points estimated with a pretrained diffusion score and an ODE solver." },
+  { id: "consistency-training", term: "Consistency training", definition: "Learning endpoint agreement directly from data by perturbing the same example with shared noise at nearby noise levels." },
 ];
