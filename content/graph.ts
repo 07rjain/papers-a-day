@@ -142,6 +142,9 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "38-flow-matching", reason: "Flow Matching explains the velocity field and probability path behind ODE-based generation." },
     { slug: "39-rectified-flow", reason: "Rectified Flow introduces endpoint distillation as a way to turn an integrated flow into a direct prediction." },
   ] },
+  "41-score-sde": { title: "Score SDEs", cluster: "vision", buildsOn: [
+    { slug: "32-ddpm", reason: "DDPM provides the discrete Gaussian noising chain that the paper recovers from the variance-preserving SDE." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

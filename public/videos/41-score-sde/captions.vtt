@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.792
+How can a model turn random noise into an image, when adding noise has already erased the original?
+
+00:00:05.792 --> 00:00:16.333
+Imagine an entire population of images. The toy diagram represents that population as points. On the right, the cloud has spread into a simple noise distribution.
+
+00:00:16.333 --> 00:00:26.250
+A stochastic differential equation describes this forward trip. Its drift gives a systematic push. Its diffusion coefficient controls the strength of the random kicks.
+
+00:00:26.250 --> 00:00:36.542
+Variance exploding diffusion adds increasingly strong noise. Variance preserving diffusion also shrinks the signal, like the continuous limit of DDPM.
+
+00:00:36.542 --> 00:00:46.292
+To travel backward, the model learns the score. That is the gradient of log density at a particular noise level. Its arrows point toward locally more likely states.
+
+00:00:46.292 --> 00:00:57.500
+In the reverse equation, the score changes the drift. Read the equation with time running backward. Random kicks still occur, so repeating the same starting point can give different paths.
+
+00:00:57.500 --> 00:01:06.250
+A predictor moves to a lower noise level. A Langevin corrector uses the score and fresh noise to refine the sample while holding that level fixed.
+
+00:01:06.250 --> 00:01:14.583
+There is also a deterministic route. The probability flow ODE removes the random kicks and uses half the score correction in its velocity.
+
+00:01:14.583 --> 00:01:24.458
+At any fixed time, the ideal stochastic and deterministic processes have the same distribution. Follow one particle, though, and the paths can look very different.
+
+00:01:24.458 --> 00:01:34.042
+With the ODE, the same starting point follows the same path. Run it forward for an encoding, and track how the flow expands or compresses to compute likelihood.
+
+00:01:34.042 --> 00:01:44.125
+The authors also steer generation. A noisy image classifier can guide toward a class. Known pixels or gray levels can constrain inpainting or colorization.
+
+00:01:44.125 --> 00:01:55.167
+On unconditional CIFAR-10, deep continuous NCSN++ with variance exploding diffusion reached FID 2.20 and Inception Score 9.89.
+
+00:01:55.167 --> 00:02:06.500
+The deep continuous DDPM++ model with sub-VP achieved 2.99 bits per dimension on uniformly dequantized CIFAR-10 using the probability flow ODE.
+
+00:02:06.500 --> 00:02:14.333
+The authors also reported the first high fidelity score based samples at 1024 × 1024 on CelebA-HQ.
+
+00:02:14.333 --> 00:02:21.833
+The lesson is that one learned score gives two routes from noise to data: a stochastic reverse process and a deterministic flow.
