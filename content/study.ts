@@ -205,6 +205,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Generate in one network evaluation, or alternate fresh noise and endpoint prediction for optional refinement.",
     "In arXiv v2, distilled CIFAR-10 FID improved from 3.55 to 2.93 with a second model call.",
   ],
+  "41-score-sde": [
+    "The forward SDE gradually corrupts data. VE adds noise while VP also shrinks the signal.",
+    "The learned score changes the reverse SDE drift and supplies the deterministic probability flow ODE velocity.",
+    "Predictors advance time. Langevin correctors refine samples at the current time.",
+    "The ideal ODE and SDE share time marginals. The ODE also gives deterministic encoding and a likelihood formula.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -529,6 +535,11 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "conditional-flow-matching", term: "Conditional Flow Matching", definition: "Train a velocity field on local targets derived from individual data examples. Their posterior-weighted average moves the full distribution." },
   { id: "optimal-transport", term: "Optimal transport (OT)", definition: "Moving one distribution to another at minimum transport cost. The Flow Matching paper uses Gaussian-to-Gaussian transport conditioned on each training example." },
   { id: "nfe", term: "Number of function evaluations (NFE)", definition: "How many times a solver calls the model’s vector field to generate a sample." },
+  { id: "score-function", term: "Score function", definition: "The gradient of the log probability density with respect to the sample. It points toward increasing density at a given noise level." },
+  { id: "stochastic-differential-equation", term: "Stochastic differential equation (SDE)", definition: "A continuous-time rule combining systematic drift and random increments." },
+  { id: "time-marginal", term: "Time marginal", definition: "The distribution of sample positions at one time, regardless of how samples reached those positions." },
+  { id: "langevin-corrector", term: "Langevin corrector", definition: "A fixed-time sampling update that combines a step along the score with fresh Gaussian noise." },
+  { id: "ve-vp", term: "VE and VP diffusion", definition: "Variance exploding diffusion grows the noise variance through additive corruption. Variance preserving diffusion also shrinks the signal to preserve unit variance for unit-variance data." },
   { id: "probability-flow-ode", term: "Probability flow ODE", definition: "A deterministic differential equation with the same distribution at each time as the corresponding diffusion process." },
   { id: "consistency-function", term: "Consistency function", definition: "A map that sends every point and time on a probability flow ODE trajectory to that trajectory’s endpoint at the minimum noise level." },
   { id: "ema-target-network", term: "EMA target network", definition: "A copy whose weights are an exponential moving average of the online network’s weights, used to supply target predictions during training." },

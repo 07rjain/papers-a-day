@@ -1,0 +1,15 @@
+How can a model turn random noise into an image, when adding noise has already erased the original?
+Imagine an entire population of images. The toy diagram represents that population as points. On the right, the cloud has spread into a simple noise distribution.
+A stochastic differential equation describes this forward trip. Its drift gives a systematic push. Its diffusion coefficient controls the strength of the random kicks.
+Variance exploding diffusion adds increasingly strong noise. Variance preserving diffusion also shrinks the signal, like the continuous limit of D D P M.
+To travel backward, the model learns the score. That is the gradient of log density at a particular noise level. Its arrows point toward locally more likely states.
+In the reverse equation, the score changes the drift. Read the equation with time running backward. Random kicks still occur, so repeating the same starting point can give different paths.
+A predictor moves to a lower noise level. A Langevin corrector uses the score and fresh noise to refine the sample while holding that level fixed.
+There is also a deterministic route. The probability flow O D E removes the random kicks and uses half the score correction in its velocity.
+At any fixed time, the ideal stochastic and deterministic processes have the same distribution. Follow one particle, though, and the paths can look very different.
+With the O D E, the same starting point follows the same path. Run it forward for an encoding, and track how the flow expands or compresses to compute likelihood.
+The authors also steer generation. A noisy image classifier can guide toward a class. Known pixels or gray levels can constrain inpainting or colorization.
+On unconditional CIFAR ten, deep continuous N C S N plus plus with variance exploding diffusion reached F I D two point two zero and Inception Score nine point eight nine.
+The deep continuous D D P M plus plus model with sub V P achieved two point nine nine bits per dimension on uniformly dequantized CIFAR ten using the probability flow O D E.
+The authors also reported the first high fidelity score based samples at ten twenty four by ten twenty four on Celeb A H Q.
+The lesson is that one learned score gives two routes from noise to data: a stochastic reverse process and a deterministic flow.
