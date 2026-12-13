@@ -211,6 +211,13 @@ export const keyIdeas: Record<string, string[]> = {
     "Predictors advance time. Langevin correctors refine samples at the current time.",
     "The ideal ODE and SDE share time marginals. The ODE also gives deterministic encoding and a likelihood formula.",
   ],
+  "42-edm": [
+    "With σ(t) = t and s(t) = 1, the probability flow velocity is (x − D(x, t))/t.",
+    "Heun averages two slopes at positive noise levels. The final step to zero uses Euler.",
+    "Sampling with ρ = 7 gives finer spacing at low noise. Training samples σ from a lognormal distribution.",
+    "Precondition the input and output and set λ = 1/c_out² to balance the effective loss weights.",
+    "CIFAR-10 reached FID 1.79 conditional and 1.97 unconditional at 35 network evaluations each.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -287,6 +294,8 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "38-flow-matching", buildsOn: "DDPM’s Gaussian paths (#32) and DDIM’s deterministic sampling (#36), with connections to latent generation, transformers, and conditioning (#33–35, #37)" },
   { slug: "39-rectified-flow", buildsOn: "Flow Matching’s velocity regression (#38) and DDIM’s deterministic sampling (#36)" },
   { slug: "40-consistency-models", buildsOn: "deterministic sampling in DDIM (#36), ODE paths in Flow Matching (#38), and endpoint distillation in Rectified Flow (#39)" },
+  { slug: "41-score-sde", buildsOn: "DDPM’s discrete noising chain (#32) and DDIM’s deterministic generation path (#36), expressed in continuous time" },
+  { slug: "42-edm", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic sampling (#36), with separate choices for the solver, noise levels, and denoiser training" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -545,4 +554,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "ema-target-network", term: "EMA target network", definition: "A copy whose weights are an exponential moving average of the online network’s weights, used to supply target predictions during training." },
   { id: "consistency-distillation", term: "Consistency distillation", definition: "Learning endpoint agreement on neighboring points estimated with a pretrained diffusion score and an ODE solver." },
   { id: "consistency-training", term: "Consistency training", definition: "Learning endpoint agreement directly from data by perturbing the same example with shared noise at nearby noise levels." },
+  { id: "edm-preconditioning", term: "Denoiser preconditioning", definition: "Noise-dependent scaling of the network input, output, and skip connection, plus a noise-level encoding for the network." },
+  { id: "heun-method", term: "Heun’s method", definition: "A second-order ODE solver that averages the starting slope and the slope at an Euler prediction." },
+  { id: "edm-noise-grid", term: "EDM noise grid", definition: "Positive sampling noise levels spaced uniformly in σ to the power 1/ρ, followed by a final step to zero." },
+  { id: "lognormal-noise", term: "Lognormal noise-level distribution", definition: "A distribution over positive noise levels whose logarithms follow a normal distribution." },
 ];
