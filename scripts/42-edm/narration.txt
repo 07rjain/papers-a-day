@@ -1,0 +1,13 @@
+How can the same diffusion model make better pictures just by changing how we take a step?
+Imagine starting with a screen full of static. At each noise level, a denoiser estimates a clean image. The sampler uses that estimate to decide which direction to move.
+The probability flow equation gives a direction at every point. Set the noise level equal to time and leave the signal scale at one. Then the velocity is the difference between the current state and its denoised estimate, divided by the noise level.
+We run time backward. Euler uses the direction at the start of a step. If the path bends, following that direction for the whole interval can miss the curve.
+Heun first makes an Euler prediction, then asks the model for the direction there. It averages both directions and steps again from the original point.
+That second call costs compute, but the correction makes larger steps more accurate. The final step uses Euler because the direction formula divides by the noise level.
+There is also a choice about where to put the steps. Increasing rho shrinks the intervals at low noise, where sampling errors can hurt fine details. The paper uses rho equal to seven.
+Now follow the denoiser inside the same loop. At low noise, it can keep most of the input through a direct skip connection. At higher noise, the network output contributes more.
+Other coefficients scale the input and encode the noise level for the network. The output scaling also sets the loss weight, so the effective weights seen by the network balance out.
+During training the authors draw noise from a lognormal distribution. This puts much of the training effort at intermediate noise levels, where the model has useful structure to recover.
+On CIFAR ten, the combined training and sampling improvements reached F I D one point seven nine with class labels and one point nine seven without them. Both settings used thirty five network evaluations per image.
+On class conditional ImageNet sixty four, the authors trained a model from scratch and used stochastic sampling to reach F I D one point three six.
+The lesson is to treat the solver, noise levels, and denoiser training as separate choices. Once you can swap one piece at a time, you can measure what each change buys.

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.042
+How can the same diffusion model make better pictures just by changing how we take a step?
+
+00:00:05.042 --> 00:00:15.250
+Imagine starting with a screen full of static. At each noise level, a denoiser estimates a clean image. The sampler uses that estimate to decide which direction to move.
+
+00:00:15.250 --> 00:00:29.542
+The probability flow equation gives a direction at every point. Set the noise level equal to time and leave the signal scale at one. Then the velocity is the difference between the current state and its denoised estimate, divided by the noise level.
+
+00:00:29.542 --> 00:00:38.542
+We run time backward. Euler uses the direction at the start of a step. If the path bends, following that direction for the whole interval can miss the curve.
+
+00:00:38.542 --> 00:00:47.208
+Heun first makes an Euler prediction, then asks the model for the direction there. It averages both directions and steps again from the original point.
+
+00:00:47.208 --> 00:00:57.125
+That second call costs compute, but the correction makes larger steps more accurate. The final step uses Euler because the direction formula divides by the noise level.
+
+00:00:57.125 --> 00:01:07.917
+There is also a choice about where to put the steps. Increasing rho shrinks the intervals at low noise, where sampling errors can hurt fine details. The paper uses ρ = 7.
+
+00:01:07.917 --> 00:01:18.458
+Now follow the denoiser inside the same loop. At low noise, it can keep most of the input through a direct skip connection. At higher noise, the network output contributes more.
+
+00:01:18.458 --> 00:01:28.917
+Other coefficients scale the input and encode the noise level for the network. The output scaling also sets the loss weight, so the effective weights seen by the network balance out.
+
+00:01:28.917 --> 00:01:39.083
+During training the authors draw noise from a lognormal distribution. This puts much of the training effort at intermediate noise levels, where the model has useful structure to recover.
+
+00:01:39.083 --> 00:01:51.625
+On CIFAR-10, the combined training and sampling improvements reached FID 1.79 with class labels and 1.97 without them. Both settings used 35 network evaluations per image.
+
+00:01:51.625 --> 00:02:00.458
+On class conditional ImageNet-64, the authors trained a model from scratch and used stochastic sampling to reach FID 1.36.
+
+00:02:00.458 --> 00:02:10.583
+The lesson is to treat the solver, noise levels, and denoiser training as separate choices. Once you can swap one piece at a time, you can measure what each change buys.
