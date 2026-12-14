@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.625
+How can a diffusion model make a convincing image in around ten network calls? Look at this path, running from random noise toward a clean sample.
+
+00:00:08.625 --> 00:00:16.958
+A probability flow equation gives the direction at every point. Ordinary Euler takes that whole direction at the start and follows it in a straight line.
+
+00:00:16.958 --> 00:00:25.583
+But the diffusion equation has two pieces. One rescales the current state by a known rule. The other depends on the network's prediction of the noise.
+
+00:00:25.583 --> 00:00:35.583
+First, solve the rescaling exactly. Multiplying by the ratio of signal scales gives the exact contribution of the starting state, even over a long interval.
+
+00:00:35.583 --> 00:00:43.333
+The noise predictions still have to be added up along the path. Switch clocks to lambda, the log of signal scale divided by noise scale.
+
+00:00:43.333 --> 00:00:51.333
+Lambda rises as we sample toward clean data. In this coordinate, the remaining integral weights each prediction by e to the minus lambda.
+
+00:00:51.333 --> 00:01:01.000
+Second, approximate how the prediction itself changes. Hold it constant throughout the interval, and you recover deterministic DDIM, exactly.
+
+00:01:01.000 --> 00:01:09.667
+Take a second network reading inside the interval to estimate a slope. Take a third to capture curvature. These give the second and third order solvers.
+
+00:01:09.667 --> 00:01:19.250
+The exponential weights are integrated analytically for each Taylor term. The extra readings estimate derivatives along the path, without differentiating the network.
+
+00:01:19.250 --> 00:01:29.042
+Third, choose how far to jump. With a fixed budget, the paper mixes solver orders to spend the available calls, and uses steps evenly spaced in lambda.
+
+00:01:29.042 --> 00:01:37.333
+An adaptive variant compares two orders on the same proposed interval. If their difference exceeds the tolerance, it retries with a smaller jump.
+
+00:01:37.333 --> 00:01:45.542
+In the discrete CIFAR-10 benchmark, ten calls gave FID 6.37, compared with 13.58 for DDIM.
+
+00:01:45.542 --> 00:01:55.417
+On ImageNet 64 × 64, at twenty calls, the same solver type scored 18.59 versus 30.67. Lower is better on each benchmark.
+
+00:01:55.417 --> 00:02:01.625
+The lesson is to solve the known part exactly, and spend the costly network calls on the part you have to estimate.

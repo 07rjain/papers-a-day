@@ -149,6 +149,10 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "41-score-sde", reason: "Score SDE derives the probability flow ODE that EDM rewrites in terms of a denoiser and separates into sampling choices." },
     { slug: "36-ddim", reason: "DDIM supplies a deterministic diffusion sampler with the same noise schedule and signal scaling as EDM in the common coordinates." },
   ] },
+  "43-dpm-solver": { title: "DPM-Solver", cluster: "vision", buildsOn: [
+    { slug: "41-score-sde", reason: "Score SDE gives the probability flow ODE whose semi-linear structure DPM-Solver exploits." },
+    { slug: "36-ddim", reason: "DDIM’s deterministic update is the first-order member of the DPM-Solver family." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
