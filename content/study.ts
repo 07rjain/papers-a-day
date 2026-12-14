@@ -218,6 +218,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Precondition the input and output and set λ = 1/c_out² to balance the effective loss weights.",
     "CIFAR-10 reached FID 1.79 conditional and 1.97 unconditional at 35 network evaluations each.",
   ],
+  "43-dpm-solver": [
+    "Variation of constants propagates the linear part exactly using the ratio of signal scales.",
+    "Half log-SNR turns the correction into an exponentially weighted integral of the noise predictor.",
+    "Constant, linear, and quadratic Taylor approximations give orders 1, 2, and 3. Order 1 is deterministic DDIM.",
+    "Comparing solver orders at a common endpoint gives an error estimate for adapting the step size.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -296,6 +302,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "40-consistency-models", buildsOn: "deterministic sampling in DDIM (#36), ODE paths in Flow Matching (#38), and endpoint distillation in Rectified Flow (#39)" },
   { slug: "41-score-sde", buildsOn: "DDPM’s discrete noising chain (#32) and DDIM’s deterministic generation path (#36), expressed in continuous time" },
   { slug: "42-edm", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic sampling (#36), with separate choices for the solver, noise levels, and denoiser training" },
+  { slug: "43-dpm-solver", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic update (#36), with EDM’s Heun sampler (#42) as a comparison" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -558,4 +565,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "heun-method", term: "Heun’s method", definition: "A second-order ODE solver that averages the starting slope and the slope at an Euler prediction." },
   { id: "edm-noise-grid", term: "EDM noise grid", definition: "Positive sampling noise levels spaced uniformly in σ to the power 1/ρ, followed by a final step to zero." },
   { id: "lognormal-noise", term: "Lognormal noise-level distribution", definition: "A distribution over positive noise levels whose logarithms follow a normal distribution." },
+  { id: "half-log-snr", term: "Half log-SNR (λ)", definition: "The natural logarithm of signal scale divided by noise scale, since SNR is their squared ratio." },
+  { id: "variation-of-constants", term: "Variation of constants", definition: "A solution formula that propagates the known linear dynamics exactly and adds an integral of the remaining terms." },
+  { id: "exponential-integrator", term: "Exponential integrator", definition: "A numerical solver that uses the exact linear evolution and approximates the remaining contribution." },
+  { id: "adaptive-step-size", term: "Adaptive step size", definition: "A solver’s choice to shorten or lengthen an interval based on an estimate of its local error." },
 ];
