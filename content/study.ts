@@ -224,6 +224,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Constant, linear, and quadratic Taylor approximations give orders 1, 2, and 3. Order 1 is deterministic DDIM.",
     "Comparing solver orders at a common endpoint gives an error estimate for adapting the step size.",
   ],
+  "44-imagen": [
+    "Frozen T5-XXL embeddings condition all three image models. Scaling the text encoder helped more than scaling the image U-Net in the reported ablations.",
+    "Dynamic thresholding clips the guided clean estimate at a per-step percentile bound and rescales it into [−1, 1].",
+    "The 64 → 256 → 1024 pixel cascade adds detail in two text-conditioned upsamplers trained with low-resolution noise augmentation.",
+    "Imagen reached 7.27 zero-shot COCO FID-30K at 256 × 256. DrawBench uses 200 prompts to probe harder forms of text alignment.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -303,6 +309,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "41-score-sde", buildsOn: "DDPM’s discrete noising chain (#32) and DDIM’s deterministic generation path (#36), expressed in continuous time" },
   { slug: "42-edm", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic sampling (#36), with separate choices for the solver, noise levels, and denoiser training" },
   { slug: "43-dpm-solver", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic update (#36), with EDM’s Heun sampler (#42) as a comparison" },
+  { slug: "44-imagen", buildsOn: "DDPM denoising (#32), classifier-free guidance (#35), and CLIP (#31) as a text-encoder comparison" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
@@ -569,4 +576,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "variation-of-constants", term: "Variation of constants", definition: "A solution formula that propagates the known linear dynamics exactly and adds an integral of the remaining terms." },
   { id: "exponential-integrator", term: "Exponential integrator", definition: "A numerical solver that uses the exact linear evolution and approximates the remaining contribution." },
   { id: "adaptive-step-size", term: "Adaptive step size", definition: "A solver’s choice to shorten or lengthen an interval based on an estimate of its local error." },
+  { id: "dynamic-thresholding", term: "Dynamic thresholding", definition: "Compute a high percentile s of absolute predicted pixel values, floor s at 1, clip the clean-image estimate to [−s, s], and divide by s." },
+  { id: "noise-conditioning-augmentation", term: "Noise conditioning augmentation", definition: "Corrupt a conditioning image and tell the denoiser the amount of corruption, so it can learn to handle imperfect inputs." },
+  { id: "diffusion-cascade", term: "Diffusion cascade", definition: "A sequence of diffusion models in which each upsampler uses the previous stage’s image as a condition." },
+  { id: "drawbench", term: "DrawBench", definition: "Imagen’s 200-prompt, 11-category benchmark for human comparison of text-to-image systems." },
 ];

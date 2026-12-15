@@ -1,0 +1,19 @@
+Why would a model that learned from text alone make a better image generator?
+Imagen starts with a prompt, such as a small blue book on a large red book.
+The encoder turns the words into a sequence of vectors. Three denoisers use that same sequence to build the image.
+The first result is about where to spend model capacity. Imagen freezes its pretrained T five encoder while training the image models.
+This encoder learned from text alone. The denoisers still learn to connect words to images using paired training data.
+In the paper's comparisons, growing the text encoder improved image quality and prompt alignment more than growing the image U Net.
+The second result is about guiding each denoising step. The network predicts a clean image with and without the prompt.
+Take the difference between those predictions, multiply by a guidance weight, and add it to the prediction without the prompt.
+A large weight can push predicted pixels outside the training range. Static clipping forces them back but can flatten distinct values into the same extreme.
+Dynamic thresholding takes a high percentile of the absolute pixel values. If it exceeds one, clip at that wider bound and divide by it.
+This brings predictions back into range while preserving more distinctions between bright pixels.
+The third idea is to generate detail in stages. The base model starts at sixty four pixels on a side.
+Two text guided diffusion models raise the resolution to two hundred fifty six and then one thousand twenty four.
+Each upsampler sees a noised version of the previous image and is told how much noise was added. This helps it handle upstream artifacts.
+The first upsampler uses an Efficient U Net that ran two to three times as many steps per second as the authors' baseline.
+At two hundred fifty six square, Imagen scored seven point two seven zero shot F I D on COCO.
+Human raters scored caption alignment at ninety one point four, compared with ninety one point nine for real images.
+On DrawBench, raters preferred Imagen over all four comparison systems on image quality and prompt alignment.
+The lesson is to invest in understanding the prompt, control strong guidance, and build fine detail in stages.

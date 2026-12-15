@@ -153,6 +153,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "41-score-sde", reason: "Score SDE gives the probability flow ODE whose semi-linear structure DPM-Solver exploits." },
     { slug: "36-ddim", reason: "DDIM’s deterministic update is the first-order member of the DPM-Solver family." },
   ] },
+  "44-imagen": { title: "Imagen", cluster: "vision", buildsOn: [
+    { slug: "32-ddpm", reason: "DDPM introduces iterative learned denoising, which Imagen applies at each image resolution." },
+    { slug: "35-classifier-free-guidance", reason: "Imagen uses classifier-free guidance in each stage and stabilizes large weights with dynamic thresholding." },
+    { slug: "31-clip", reason: "The paper compares the frozen T5 encoder against a CLIP text encoder pretrained on paired images and text." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
