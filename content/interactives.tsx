@@ -49,4 +49,5 @@ export const interactives: Record<string, ComponentType> = {
   "41-score-sde": dynamic(() => import("@/content/papers/41-score-sde/interactive")),
   "42-edm": dynamic(() => import("@/content/papers/42-edm/interactive")),
   "43-dpm-solver": dynamic(() => import("@/content/papers/43-dpm-solver/interactive")),
+  "44-imagen": dynamic(() => import("@/content/papers/44-imagen/interactive")),
 };
