@@ -230,6 +230,13 @@ export const keyIdeas: Record<string, string[]> = {
     "The 64 → 256 → 1024 pixel cascade adds detail in two text-conditioned upsamplers trained with low-resolution noise augmentation.",
     "Imagen reached 7.27 zero-shot COCO FID-30K at 256 × 256. DrawBench uses 200 prompts to probe harder forms of text alignment.",
   ],
+  "45-dalle-2": [
+    "A prior samples a CLIP image embedding conditioned on the caption and its CLIP text embedding.",
+    "The autoregressive prior predicts discrete codes. The diffusion prior denoises a continuous image vector.",
+    "A modified GLIDE decoder draws 64 × 64 pixels. Two diffusion upsamplers raise the resolution to 256 × 256 and then 1024 × 1024.",
+    "Fixing the image embedding enables variations. Moving it through CLIP space enables interpolation and text-driven edits.",
+    "Diffusion-prior unCLIP reached 10.39 zero-shot COCO FID at 256 × 256 and showed higher human-rated diversity than GLIDE.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -310,6 +317,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "42-edm", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic sampling (#36), with separate choices for the solver, noise levels, and denoiser training" },
   { slug: "43-dpm-solver", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic update (#36), with EDM’s Heun sampler (#42) as a comparison" },
   { slug: "44-imagen", buildsOn: "DDPM denoising (#32), classifier-free guidance (#35), and CLIP (#31) as a text-encoder comparison" },
+  { slug: "45-dalle-2", buildsOn: "CLIP’s shared embedding space (#31), diffusion denoising (#32), guidance (#35), and DDIM inversion (#36)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [

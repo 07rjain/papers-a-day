@@ -1,0 +1,16 @@
+What if an image generator could decide what an image should contain before drawing a single pixel?
+DALL-E two, also called unclip, starts with a caption and ends with an image. In between, it makes a prediction in Clip's shared space.
+Clip learned from paired images and captions. Its two encoders put matching descriptions and pictures near one another.
+One caption can describe many pictures. The prior learns to sample a plausible image embedding for the caption, using the text embedding as a condition.
+The authors tried two ways to do this. The autoregressive prior turns the image embedding into discrete codes, then predicts one code at a time.
+The diffusion prior starts with a noisy vector and iteratively predicts the clean image embedding. The authors sample twice and keep the vector closer to the text by dot product.
+The decoder starts with fresh noise. A modified Glide model uses the sampled image embedding to steer denoising into a sixty-four pixel square.
+Two diffusion upsamplers raise this to two hundred fifty-six, then one thousand twenty-four pixels on a side.
+Imagen steers its pixel cascade with a frozen T five text encoder. Unclip adds a learned bridge from a caption to a representation of a plausible image.
+Fix the image embedding and vary the decoder noise. You can get several images with similar subject or style and different details.
+The paper uses D D I M inversion to recover a noise state for a source image, then adds randomness while decoding its variations.
+You can also move between two image embeddings along an arc. A direction made from the difference between two text embeddings can steer an edit.
+Against Glide, human judges picked diffusion-prior unclip for diversity seventy point five percent of the time and for photorealism forty-eight point nine percent.
+On two hundred fifty-six pixel zero-shot COCO, the diffusion prior scored ten point three nine F I D. The autoregressive prior scored ten point six three. Glide scored twelve point two four.
+The model could still swap the colors of two cubes or misspell a sign. A representation that captures the scene can still lose the relationships and letters.
+The lesson. Predict a representation of a plausible image first, then sample the pixels that could have produced it.

@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.417
+What if an image generator could decide what an image should contain before drawing a single pixel?
+
+00:00:05.417 --> 00:00:13.708
+DALL·E 2, also called unCLIP, starts with a caption and ends with an image. In between, it makes a prediction in CLIP's shared space.
+
+00:00:13.708 --> 00:00:20.667
+CLIP learned from paired images and captions. Its two encoders put matching descriptions and pictures near one another.
+
+00:00:20.667 --> 00:00:29.125
+One caption can describe many pictures. The prior learns to sample a plausible image embedding for the caption, using the text embedding as a condition.
+
+00:00:29.125 --> 00:00:37.750
+The authors tried two ways to do this. The autoregressive prior turns the image embedding into discrete codes, then predicts one code at a time.
+
+00:00:37.750 --> 00:00:47.417
+The diffusion prior starts with a noisy vector and iteratively predicts the clean image embedding. The authors sample twice and keep the vector closer to the text by dot product.
+
+00:00:47.417 --> 00:00:56.042
+The decoder starts with fresh noise. A modified GLIDE model uses the sampled image embedding to steer denoising into a 64 pixel square.
+
+00:00:56.042 --> 00:01:02.208
+Two diffusion upsamplers raise this to 256, then 1024 pixels on a side.
+
+00:01:02.208 --> 00:01:11.167
+Imagen steers its pixel cascade with a frozen T5 text encoder. unCLIP adds a learned bridge from a caption to a representation of a plausible image.
+
+00:01:11.167 --> 00:01:18.833
+Fix the image embedding and vary the decoder noise. You can get several images with similar subject or style and different details.
+
+00:01:18.833 --> 00:01:26.458
+The paper uses DDIM inversion to recover a noise state for a source image, then adds randomness while decoding its variations.
+
+00:01:26.458 --> 00:01:33.833
+You can also move between two image embeddings along an arc. A direction made from the difference between two text embeddings can steer an edit.
+
+00:01:33.833 --> 00:01:42.917
+Against GLIDE, human judges picked diffusion-prior unCLIP for diversity 70.5 percent of the time and for photorealism 48.9 percent.
+
+00:01:42.917 --> 00:01:54.542
+On 256 pixel zero-shot COCO, the diffusion prior scored 10.39 FID. The autoregressive prior scored 10.63. GLIDE scored 12.24.
+
+00:01:54.542 --> 00:02:03.375
+The model could still swap the colors of two cubes or misspell a sign. A representation that captures the scene can still lose the relationships and letters.
+
+00:02:03.375 --> 00:02:10.500
+The lesson. Predict a representation of a plausible image first, then sample the pixels that could have produced it.
