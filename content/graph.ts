@@ -158,6 +158,12 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "35-classifier-free-guidance", reason: "Imagen uses classifier-free guidance in each stage and stabilizes large weights with dynamic thresholding." },
     { slug: "31-clip", reason: "The paper compares the frozen T5 encoder against a CLIP text encoder pretrained on paired images and text." },
   ] },
+  "45-dalle-2": { title: "DALL·E 2", cluster: "vision", buildsOn: [
+    { slug: "31-clip", reason: "CLIP supplies the shared space and the image embeddings that the prior learns to sample." },
+    { slug: "32-ddpm", reason: "Learned diffusion denoising underlies the continuous prior, decoder, and upsamplers." },
+    { slug: "35-classifier-free-guidance", reason: "The priors and decoder train with dropped conditions to enable classifier-free guidance." },
+    { slug: "36-ddim", reason: "DDIM inversion recovers a source noise state for image reconstructions and variations." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
