@@ -43,6 +43,7 @@ import { meta as scoreSDE } from "@/content/papers/41-score-sde/content";
 import { meta as edm } from "@/content/papers/42-edm/content";
 import { meta as dpmSolver } from "@/content/papers/43-dpm-solver/content";
 import { meta as imagen } from "@/content/papers/44-imagen/content";
+import { meta as glide } from "@/content/papers/46-glide/content";
 import { meta as dalle2 } from "@/content/papers/45-dalle-2/content";
 
 /**
@@ -50,7 +51,7 @@ import { meta as dalle2 } from "@/content/papers/45-dalle-2/content";
  * `content/interactives.tsx` so the homepage does not load them.
  * Adding a paper: see README, "Adding a new paper".
  */
-export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow, consistencyModels, scoreSDE, edm, dpmSolver, imagen, dalle2];
+export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow, consistencyModels, scoreSDE, edm, dpmSolver, imagen, dalle2, glide];
 
 export function learningOrder(): PaperMeta[] {
   return [...papers].sort((a, b) => a.sent.localeCompare(b.sent) || a.number - b.number);

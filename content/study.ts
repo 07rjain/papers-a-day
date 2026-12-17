@@ -237,6 +237,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Fixing the image embedding enables variations. Moving it through CLIP space enables interpolation and text-driven edits.",
     "Diffusion-prior unCLIP reached 10.39 zero-shot COCO FID at 256 × 256 and showed higher human-rated diversity than GLIDE.",
   ],
+  "46-glide": [
+    "A 3.5B-parameter base denoiser draws 64 × 64 pixels, then a 1.5B-parameter upsampler produces 256 × 256 pixels.",
+    "At the tested scales, humans preferred classifier-free guidance to CLIP guidance on realism and caption match.",
+    "Inpainting fine-tuning uses random masks and clean visible pixels so the model can fill a hole using both text and context.",
+    "GLIDE achieved 12.24 zero-shot COCO FID. The public 300M base model used filtered data and retained bias and editing risks.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -318,6 +324,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "43-dpm-solver", buildsOn: "Score SDE’s probability flow ODE (#41) and DDIM’s deterministic update (#36), with EDM’s Heun sampler (#42) as a comparison" },
   { slug: "44-imagen", buildsOn: "DDPM denoising (#32), classifier-free guidance (#35), and CLIP (#31) as a text-encoder comparison" },
   { slug: "45-dalle-2", buildsOn: "CLIP’s shared embedding space (#31), diffusion denoising (#32), guidance (#35), and DDIM inversion (#36)" },
+  { slug: "46-glide", buildsOn: "the decoder introduced on the DALL·E 2 page, with DDPM denoising (#32), CLIP (#31), and classifier-free guidance (#35)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [

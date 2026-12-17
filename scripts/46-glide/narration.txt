@@ -1,0 +1,14 @@
+How can a model turn static into a picture, then use the same process to edit just one part of it?
+Glide starts with a grid of random pixels. A text encoder reads the caption, here, a red sailboat on a lake.
+At every step, a diffusion network uses the caption and current noisy image to estimate how to remove a little noise.
+A three point five billion parameter model draws at sixty-four by sixty-four. A separate one point five billion parameter diffusion model upsamples to two hundred fifty-six by two hundred fifty-six.
+The authors tried two ways to steer the reverse process. Clip guidance nudges the noisy image toward a higher similarity score from a separate model trained on noisy images.
+Classifier-free guidance asks the same denoiser twice. First give it the caption. Then give it an empty caption.
+Take the difference between the predictions, scale it, and add it to the empty-caption prediction. A scale of one gives the ordinary caption prediction.
+Clip guidance could score better by its own similarity metric. Human raters preferred classifier-free guidance for both realism and caption match at the tested scales.
+For editing, the researchers fine-tuned the model by erasing random regions in training images. They gave it the remaining clean pixels, a mask, and a caption.
+Now the caption can ask for a yellow sail. The model fills in the missing patch using the surrounding scene as context.
+Against the original DALL-E with Clip reranking at temperature zero point eight five, Glide won eighty-seven percent for photorealism and sixty-nine percent for caption similarity.
+On the zero-shot COCO benchmark, Glide scored twelve point two four F I D versus about twenty-eight for DALL-E. Lower is better on this comparison.
+The authors released a smaller, three hundred million parameter model trained on filtered data. It still showed biases and retained editing capabilities.
+The lesson is that denoising can build an image from scratch or fill in a region. The caption and the visible context tell the model what belongs there.

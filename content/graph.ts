@@ -164,6 +164,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "35-classifier-free-guidance", reason: "The priors and decoder train with dropped conditions to enable classifier-free guidance." },
     { slug: "36-ddim", reason: "DDIM inversion recovers a source noise state for image reconstructions and variations." },
   ] },
+  "46-glide": { title: "GLIDE", cluster: "vision", buildsOn: [
+    { slug: "32-ddpm", reason: "GLIDE extends iterative pixel denoising with a caption as an additional input." },
+    { slug: "31-clip", reason: "CLIP supplies the image–caption similarity objective that GLIDE adapts to noisy images." },
+    { slug: "35-classifier-free-guidance", reason: "GLIDE combines captioned and empty-caption predictions to guide sampling." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
