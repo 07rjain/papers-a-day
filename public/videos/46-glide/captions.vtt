@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+How can a model turn static into a picture, then use the same process to edit just one part of it?
+
+00:00:06.000 --> 00:00:13.625
+GLIDE starts with a grid of random pixels. A text encoder reads the caption, here, a red sailboat on a lake.
+
+00:00:13.625 --> 00:00:20.958
+At every step, a diffusion network uses the caption and current noisy image to estimate how to remove a little noise.
+
+00:00:20.958 --> 00:00:32.958
+A 3.5 billion parameter model draws at 64 × 64. A separate 1.5 billion parameter diffusion model upsamples to 256 × 256.
+
+00:00:32.958 --> 00:00:43.667
+The authors tried two ways to steer the reverse process. CLIP guidance nudges the noisy image toward a higher similarity score from a separate model trained on noisy images.
+
+00:00:43.667 --> 00:00:51.042
+Classifier-free guidance asks the same denoiser twice. First give it the caption. Then give it an empty caption.
+
+00:00:51.042 --> 00:00:59.792
+Take the difference between the predictions, scale it, and add it to the empty-caption prediction. A scale of one gives the ordinary caption prediction.
+
+00:00:59.792 --> 00:01:09.708
+CLIP guidance could score better by its own similarity metric. Human raters preferred classifier-free guidance for both realism and caption match at the tested scales.
+
+00:01:09.708 --> 00:01:19.917
+For editing, the researchers fine-tuned the model by erasing random regions in training images. They gave it the remaining clean pixels, a mask, and a caption.
+
+00:01:19.917 --> 00:01:26.958
+Now the caption can ask for a yellow sail. The model fills in the missing patch using the surrounding scene as context.
+
+00:01:26.958 --> 00:01:37.750
+Against the original DALL·E with CLIP reranking at temperature 0.85, GLIDE won 87% for photorealism and 69% for caption similarity.
+
+00:01:37.750 --> 00:01:47.417
+On the zero-shot COCO benchmark, GLIDE scored 12.24 FID versus about 28 for DALL·E. Lower is better on this comparison.
+
+00:01:47.417 --> 00:01:57.292
+The authors released a smaller, 300 million parameter model trained on filtered data. It still showed biases and retained editing capabilities.
+
+00:01:57.292 --> 00:02:05.708
+The lesson is that denoising can build an image from scratch or fill in a region. The caption and the visible context tell the model what belongs there.
