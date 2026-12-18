@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.708
+How can an image generator learn one particular dog from a handful of photos?
+
+00:00:04.708 --> 00:00:09.792
+Imagine asking for that dog on a beach, even though its photos were all taken indoors.
+
+00:00:09.792 --> 00:00:14.417
+DreamBooth starts with a model that already knows what dogs and beaches look like.
+
+00:00:14.417 --> 00:00:20.333
+It fine-tunes that model with 3–5 subject photos, each paired with the same short caption.
+
+00:00:20.333 --> 00:00:26.208
+The caption says a [V] dog. V stands for a rare identifier looked up in the model's vocabulary.
+
+00:00:26.208 --> 00:00:32.917
+Dog gives the model a familiar category. The rare identifier gives it a place to learn this particular dog's appearance.
+
+00:00:32.917 --> 00:00:40.750
+To train the model, add noise to a photo and ask the shared denoiser to recover the clean image from that noisy input and caption.
+
+00:00:40.750 --> 00:00:47.167
+But if those few photos are all the model sees during training, the word dog can start to evoke only this dog.
+
+00:00:47.167 --> 00:00:53.000
+Even with the identifier present, the model may keep copying poses or backgrounds from the photos.
+
+00:00:53.000 --> 00:01:00.292
+The second branch starts with the original, frozen model. Sample a collection of generic dog pictures with the caption a dog.
+
+00:01:00.292 --> 00:01:07.625
+Add noise to those pictures too. The same trainable denoiser now learns to reconstruct them when it sees the generic caption.
+
+00:01:07.625 --> 00:01:15.750
+The total loss adds the subject reconstruction error and the class reconstruction error, weighted by lambda. The paper used lambda equal to one.
+
+00:01:15.750 --> 00:01:24.208
+In an Imagen experiment with fifteen subjects, adding the prior loss reduced the tendency for generic outputs to resemble the reference subject.
+
+00:01:24.208 --> 00:01:32.125
+The drift score fell from 0.664 to 0.493. The diversity score rose, with a small cost to subject fidelity.
+
+00:01:32.125 --> 00:01:40.583
+The main evaluation covered thirty subjects, with twenty-five prompts each and four images per prompt. That's three thousand images for each method.
+
+00:01:40.583 --> 00:01:50.458
+On Stable Diffusion, DreamBooth scored 0.668 on the DINO subject similarity measure. Textual Inversion scored 0.569.
+
+00:01:50.458 --> 00:01:58.792
+In side-by-side ratings, DreamBooth was picked in 68% of subject comparisons and 81% of prompt comparisons.
+
+00:01:58.792 --> 00:02:04.667
+The lesson is to teach the model a new instance while giving it practice with the category it already knows.
