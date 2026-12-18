@@ -169,6 +169,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "CLIP supplies the image–caption similarity objective that GLIDE adapts to noisy images." },
     { slug: "35-classifier-free-guidance", reason: "GLIDE combines captioned and empty-caption predictions to guide sampling." },
   ] },
+  "47-dreambooth": { title: "DreamBooth", cluster: "vision", buildsOn: [
+    { slug: "44-imagen", reason: "DreamBooth personalizes Imagen’s pixel diffusion cascade and adapts its upsamplers to preserve subject details." },
+    { slug: "33-latent-diffusion", reason: "The Stable Diffusion experiments apply subject fine-tuning to a denoiser operating in latent space." },
+    { slug: "31-clip", reason: "CLIP image and text embeddings supply two distinct measures of subject and prompt fidelity." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

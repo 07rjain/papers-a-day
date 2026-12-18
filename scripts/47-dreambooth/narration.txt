@@ -1,0 +1,18 @@
+How can an image generator learn one particular dog from a handful of photos?
+Imagine asking for that dog on a beach, even though its photos were all taken indoors.
+DreamBooth starts with a model that already knows what dogs and beaches look like.
+It fine-tunes that model with three to five subject photos, each paired with the same short caption.
+The caption says a V dog. V stands for a rare identifier looked up in the model's vocabulary.
+Dog gives the model a familiar category. The rare identifier gives it a place to learn this particular dog's appearance.
+To train the model, add noise to a photo and ask the shared denoiser to recover the clean image from that noisy input and caption.
+But if those few photos are all the model sees during training, the word dog can start to evoke only this dog.
+Even with the identifier present, the model may keep copying poses or backgrounds from the photos.
+The second branch starts with the original, frozen model. Sample a collection of generic dog pictures with the caption a dog.
+Add noise to those pictures too. The same trainable denoiser now learns to reconstruct them when it sees the generic caption.
+The total loss adds the subject reconstruction error and the class reconstruction error, weighted by lambda. The paper used lambda equal to one.
+In an Imagen experiment with fifteen subjects, adding the prior loss reduced the tendency for generic outputs to resemble the reference subject.
+The drift score fell from point six six four to point four nine three. The diversity score rose, with a small cost to subject fidelity.
+The main evaluation covered thirty subjects, with twenty-five prompts each and four images per prompt. That's three thousand images for each method.
+On Stable Diffusion, DreamBooth scored point six six eight on the DINO subject similarity measure. Textual Inversion scored point five six nine.
+In side-by-side ratings, DreamBooth was picked in sixty-eight percent of subject comparisons and eighty-one percent of prompt comparisons.
+The lesson is to teach the model a new instance while giving it practice with the category it already knows.
