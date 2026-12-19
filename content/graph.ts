@@ -174,6 +174,11 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "33-latent-diffusion", reason: "The Stable Diffusion experiments apply subject fine-tuning to a denoiser operating in latent space." },
     { slug: "31-clip", reason: "CLIP image and text embeddings supply two distinct measures of subject and prompt fidelity." },
   ] },
+  "48-textual-inversion": { title: "Textual Inversion", cluster: "vision", buildsOn: [
+    { slug: "33-latent-diffusion", reason: "Textual Inversion reuses the latent denoising objective and freezes the pretrained generator." },
+    { slug: "06-bert", reason: "The original LDM uses a BERT text encoder whose input embedding lookup supplies the learned vector." },
+    { slug: "31-clip", reason: "The paper uses CLIP embeddings to measure concept likeness and editability." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
