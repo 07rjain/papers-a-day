@@ -1,0 +1,17 @@
+Could an image generator learn what your favorite teapot looks like by learning the meaning of just one new word?
+Imagine you have three to five photos of the same teapot. You want it in a moon landscape, or painted in oils.
+Dream Booth fine tunes generator weights. Textual Inversion keeps the pretrained model frozen and learns one vector at the input.
+The authors use a one point four billion parameter latent diffusion model, with a BERT text encoder.
+Start with a prompt such as A photo of S star. The placeholder S star looks up a trainable vector called V star.
+Initialize it with an ordinary word like teapot. The frozen text encoder mixes that vector with the rest of the prompt.
+Meanwhile an image encoder compresses a reference photo into a latent. Add noise at a randomly chosen diffusion step.
+The frozen U Net sees the noisy latent and the encoded prompt. It tries to predict the noise that was added.
+Compare the prediction with the actual noise. The squared error gives us a signal about how useful our new word was.
+Gradients pass through the denoiser and text encoder to the new vector. Only that vector receives a parameter update.
+The paper reports five thousand optimization steps. Repeating the task across photos helps the word capture details shared by the set.
+Once the vector is learned, keep using the same lookup. A photo of S star on the moon asks for a new setting.
+An oil painting of S star asks for a new style. You can also learn a separate word from examples of a style.
+The authors tested two and three word variants. In Figure ten, one word gave comparable concept similarity and better text alignment.
+They generated sixty four samples per prompt. CLIP measured likeness to the reference photos and alignment with the requested context separately.
+Two human ranking studies collected six hundred responses each. Their results showed a similar trade off between resemblance and editability.
+Here is the lesson. Teach the model a word for the concept, then let the rest of the sentence say what to do with it.
