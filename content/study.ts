@@ -255,6 +255,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Reuse the pseudo-word in fresh prompts for new scenes, objects, and styles.",
     "The single-word setup preserved similar concept likeness and followed edits better than multi-word variants in Figure 10.",
   ],
+  "49-ip-adapter": [
+    "Project one frozen CLIP image embedding into four text-width tokens.",
+    "Use the same U-Net query for two separate attention calculations, with learned image key and value projections.",
+    "Scale the image output by λ and add it to the unchanged text term.",
+    "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -339,9 +345,13 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "46-glide", buildsOn: "the decoder introduced on the DALL·E 2 page, with DDPM denoising (#32), CLIP (#31), and classifier-free guidance (#35)" },
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
+  { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "decoupled-cross-attention", term: "Decoupled cross-attention", definition: "Separate attention operations for text and image, sharing a query and adding their outputs." },
+  { id: "image-prompt-weight", term: "Image prompt weight λ", definition: "An inference-time multiplier on the image attention output before it is added to the text output." },
+  { id: "global-image-embedding", term: "Global image embedding", definition: "A single feature vector that summarizes a whole reference image." },
   { id: "ddpm-gaussian-noise", term: "Gaussian noise", definition: "Random perturbations drawn from a normal distribution, with values near zero more likely than values far from zero." },
   { id: "ddpm-noise-schedule", term: "Noise schedule (βₜ)", definition: "The list of variances for the fresh noise added at each forward diffusion step." },
   { id: "ddpm-alpha-bar", term: "Cumulative signal coefficient (ᾱₜ)", definition: "The product of 1 − β at all steps up to t. Its square root scales the clean input in the forward shortcut." },

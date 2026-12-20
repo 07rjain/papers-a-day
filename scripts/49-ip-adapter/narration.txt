@@ -1,0 +1,20 @@
+What if a single reference picture could guide a diffusion model while the model still listens to a written prompt?
+Suppose you have a photo of a ceramic fox, and want a variation in a snowy forest.
+Dream Booth tunes model weights for a subject. Textual Inversion learns a new word from that subject's pictures.
+I P Adapter trains once. At inference, a new reference image goes straight into an existing image encoder.
+Start with Stable Diffusion one point five. At each cross attention layer, a query comes from the current denoising features.
+The frozen text encoder supplies features for text keys and values. The query scores the keys and reads a weighted average of the values.
+First finding. A reference image can enter through a small set of tokens.
+A frozen Open CLIP image encoder compresses the picture into one global embedding.
+A trainable linear layer and layer normalization turn it into four tokens, each as wide as a text feature.
+Second finding. The two prompts get separate attention calculations, using the very same query.
+Image keys and values have their own trainable projections, initialized from the corresponding text projections.
+The two softmax operations normalize independently. There are sixteen image branches, one for each original cross attention layer.
+The adapter and image projection together have about twenty two million trainable parameters. The original denoiser stays frozen.
+Third finding. Add the image output to the text output, scaling the image contribution by lambda.
+At zero, the adapter contribution vanishes. At higher weights, the image branch has more influence, while the text term keeps its coefficient.
+On COCO, the authors generated four images per reference, for twenty thousand outputs per method.
+I P Adapter scored point eight two eight in image similarity, versus point seven six zero for Stable Diffusion Image Variations.
+Versatile Diffusion reached point eight three zero. The twenty two million parameter adapter was competitive on this measure.
+The global image embedding can lose specific details. A fine grained variant reads a grid with sixteen learned tokens and can also preserve more of the reference layout.
+Here is the lesson. Give each prompt its own attention, then choose how much of the image signal to add.
