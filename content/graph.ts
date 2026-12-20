@@ -179,6 +179,10 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "06-bert", reason: "The original LDM uses a BERT text encoder whose input embedding lookup supplies the learned vector." },
     { slug: "31-clip", reason: "The paper uses CLIP embeddings to measure concept likeness and editability." },
   ] },
+  "49-ip-adapter": { title: "IP-Adapter", cluster: "vision", buildsOn: [
+    { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
+    { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>

@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.417
+What if a single reference picture could guide a diffusion model while
+the model still listens to a written prompt?
+
+00:00:06.417 --> 00:00:11.667
+Suppose you have a photo of a ceramic fox, and want a variation in a
+snowy forest.
+
+00:00:11.667 --> 00:00:18.792
+DreamBooth tunes model weights for a subject. Textual Inversion learns a
+new word from that subject's pictures.
+
+00:00:18.792 --> 00:00:26.208
+IP-Adapter trains once. At inference, a new reference image goes
+straight into an existing image encoder.
+
+00:00:26.208 --> 00:00:34.250
+Start with Stable Diffusion one point five. At each cross-attention
+layer, a query comes from the current denoising features.
+
+00:00:34.250 --> 00:00:42.792
+The frozen text encoder supplies features for text keys and values. The
+query scores the keys and reads a weighted average of the values.
+
+00:00:42.792 --> 00:00:47.792
+First finding. A reference image can enter through a small set of
+tokens.
+
+00:00:47.792 --> 00:00:52.667
+A frozen OpenCLIP image encoder compresses the picture into one global
+embedding.
+
+00:00:52.667 --> 00:00:58.833
+A trainable linear layer and layer normalization turn it into four
+tokens, each as wide as a text feature.
+
+00:00:58.833 --> 00:01:05.292
+Second finding. The two prompts get separate attention calculations,
+using the very same query.
+
+00:01:05.292 --> 00:01:12.333
+Image keys and values have their own trainable projections, initialized
+from the corresponding text projections.
+
+00:01:12.333 --> 00:01:20.500
+The two softmax operations normalize independently. There are sixteen
+image branches, one for each original cross-attention layer.
+
+00:01:20.500 --> 00:01:28.417
+The adapter and image projection together have about twenty two million
+trainable parameters. The original denoiser stays frozen.
+
+00:01:28.417 --> 00:01:34.792
+Third finding. Add the image output to the text output, scaling the
+image contribution by lambda.
+
+00:01:34.792 --> 00:01:44.250
+At zero, the adapter contribution vanishes. At higher weights, the image
+branch has more influence, while the text term keeps its coefficient.
+
+00:01:44.250 --> 00:01:50.583
+On COCO, the authors generated four images per reference, for twenty
+thousand outputs per method.
+
+00:01:50.583 --> 00:01:59.625
+IP-Adapter scored 0.828 in image similarity, versus 0.760 for Stable
+Diffusion Image Variations.
+
+00:01:59.625 --> 00:02:06.958
+Versatile Diffusion reached 0.830. The twenty two million parameter
+adapter was competitive on this measure.
+
+00:02:06.958 --> 00:02:17.625
+The global image embedding can lose specific details. A fine-grained
+variant reads a grid with sixteen learned tokens and can also preserve
+more of the reference layout.
+
+00:02:17.625 --> 00:02:23.833
+Here is the lesson. Give each prompt its own attention, then choose how
+much of the image signal to add.
