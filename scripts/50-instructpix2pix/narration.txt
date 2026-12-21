@@ -1,0 +1,31 @@
+How can a diffusion model change a photo,
+while keeping the parts the instruction leaves alone?
+Imagine a red cabin by a lake. The edit is simple: paint the cabin blue.
+The lake, the trees, and the framing are all part of the source image.
+Instruct Pix to Pix takes that image and a short instruction.
+It learns from examples that show the same scene before and after an edit.
+Finding one. The authors make those examples with two pretrained models.
+They start with seven hundred captions paired with human-written edits.
+After fine-tuning, G P T three takes a caption and writes two things:
+an edit instruction, and a caption describing the result.
+Stable Diffusion turns the before and after captions into paired images.
+Both generations use the same noise and share attention early in sampling.
+For each caption pair the authors generate one hundred candidates.
+CLIP filters for matching scenes and matching changes, keeping up to four.
+The paper reports four hundred fifty-four thousand, four hundred forty-five text triplets.
+Finding two. Give the denoiser the source image at every step.
+Four channels hold the current noisy output latent.
+Four more hold the encoded source. Together they make eight input channels.
+The instruction feeds through the existing text attention.
+The model learns to predict the noise added to the edited image latent.
+At inference, it starts with noise and samples an edit over many steps.
+Finding three. Guide the source and the edit separately.
+At each step, the model makes three predictions: with neither condition,
+with the image alone, and with both the image and the instruction.
+Start with the unconditional prediction. Then add two scaled differences.
+The first measures what the image adds. The second measures what the text adds given the image.
+Higher image guidance tends to hold the scene together.
+Higher text guidance tends to push the edit further.
+In the paper, one to one point five for the image and five to ten for text worked well in typical cases.
+The authors show edits on real photos. They also report failures on counting and swapping objects.
+The lesson is to teach the change with paired examples, and give preservation its own control.

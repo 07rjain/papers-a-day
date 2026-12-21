@@ -183,6 +183,12 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "50-instructpix2pix": { title: "InstructPix2Pix", cluster: "vision", buildsOn: [
+    { slug: "08-gpt3", reason: "Fine-tuned GPT-3 writes instructions and revised captions for the synthetic dataset." },
+    { slug: "31-clip", reason: "CLIP embeddings help filter generated image pairs and measure the direction of their edits." },
+    { slug: "33-latent-diffusion", reason: "The editor adapts a pretrained latent denoiser by adding source channels to its first convolution." },
+    { slug: "35-classifier-free-guidance", reason: "The sampler extends conditional prediction differences to separately scale the image and text contributions." },
+  ] },
 };
 
 export const graphEdges = Object.entries(paperGraph).flatMap(([to, entry]) =>
