@@ -261,6 +261,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "50-instructpix2pix": [
+    "Generate an instruction and an edited caption with GPT-3, then render paired images with Stable Diffusion and shared attention.",
+    "Concatenate the four noisy output channels and four encoded source channels, and feed the instruction through text cross-attention.",
+    "Combine unconditional, image-only and image-plus-text predictions with separate guidance scales.",
+    "Evaluate edit strength and source consistency separately, especially when an edit changes spatial structure.",
+  ],
 };
 
 /** What each paper takes from the one before it on the reading path. The first paper starts the path. */
@@ -346,9 +352,14 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "50-instructpix2pix", buildsOn: "GPT-3’s text generation (#08), CLIP’s similarity measures (#31), latent denoising (#33), and classifier-free guidance (#35)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "paired-edit-supervision", term: "Paired edit supervision", definition: "Training examples that link a source image, an edit instruction, and the edited target image." },
+  { id: "source-latent-concatenation", term: "Source latent concatenation", definition: "Joining the compressed source image and the noisy output latent along their channel axis before the denoiser’s first convolution." },
+  { id: "dual-cfg", term: "Dual classifier-free guidance", definition: "Guidance that separately scales the contribution of the source image and the incremental contribution of the instruction given that image." },
+  { id: "clip-edit-direction", term: "Directional CLIP similarity", definition: "Cosine similarity between the before-to-after displacement in image embeddings and the corresponding displacement in caption embeddings." },
   { id: "decoupled-cross-attention", term: "Decoupled cross-attention", definition: "Separate attention operations for text and image, sharing a query and adding their outputs." },
   { id: "image-prompt-weight", term: "Image prompt weight λ", definition: "An inference-time multiplier on the image attention output before it is added to the text output." },
   { id: "global-image-embedding", term: "Global image embedding", definition: "A single feature vector that summarizes a whole reference image." },

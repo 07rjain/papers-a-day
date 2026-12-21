@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.958
+How can a diffusion model change a photo,
+
+00:00:02.958 --> 00:00:05.875
+while keeping the parts the instruction leaves alone?
+
+00:00:05.875 --> 00:00:11.042
+Imagine a red cabin by a lake. The edit is simple: paint the cabin blue.
+
+00:00:11.042 --> 00:00:15.000
+The lake, the trees, and the framing are all part of the source image.
+
+00:00:15.000 --> 00:00:18.917
+InstructPix2Pix takes that image and a short instruction.
+
+00:00:18.917 --> 00:00:23.333
+It learns from examples that show the same scene before and after an
+edit.
+
+00:00:23.333 --> 00:00:28.292
+Finding one. The authors make those examples with two pretrained models.
+
+00:00:28.292 --> 00:00:32.333
+They start with seven hundred captions paired with human-written edits.
+
+00:00:32.333 --> 00:00:37.042
+After fine-tuning, GPT-3 takes a caption and writes two things:
+
+00:00:37.042 --> 00:00:40.750
+an edit instruction, and a caption describing the result.
+
+00:00:40.750 --> 00:00:45.125
+Stable Diffusion turns the before and after captions into paired images.
+
+00:00:45.125 --> 00:00:49.708
+Both generations use the same noise and share attention early in
+sampling.
+
+00:00:49.708 --> 00:00:53.708
+For each caption pair the authors generate one hundred candidates.
+
+00:00:53.708 --> 00:00:58.667
+CLIP filters for matching scenes and matching changes, keeping up to
+four.
+
+00:00:58.667 --> 00:01:04.375
+The paper reports four hundred fifty-four thousand, four hundred
+forty-five text triplets.
+
+00:01:04.375 --> 00:01:08.208
+Finding two. Give the denoiser the source image at every step.
+
+00:01:08.208 --> 00:01:11.333
+Four channels hold the current noisy output latent.
+
+00:01:11.333 --> 00:01:16.250
+Four more hold the encoded source. Together they make eight input
+channels.
+
+00:01:16.250 --> 00:01:19.708
+The instruction feeds through the existing text attention.
+
+00:01:19.708 --> 00:01:23.500
+The model learns to predict the noise added to the edited image latent.
+
+00:01:23.500 --> 00:01:28.000
+At inference, it starts with noise and samples an edit over many steps.
+
+00:01:28.000 --> 00:01:31.667
+Finding three. Guide the source and the edit separately.
+
+00:01:31.667 --> 00:01:36.042
+At each step, the model makes three predictions: with neither condition,
+
+00:01:36.042 --> 00:01:40.125
+with the image alone, and with both the image and the instruction.
+
+00:01:40.125 --> 00:01:44.667
+Start with the unconditional prediction. Then add two scaled
+differences.
+
+00:01:44.667 --> 00:01:50.542
+The first measures what the image adds. The second measures what the
+text adds given the image.
+
+00:01:50.542 --> 00:01:53.958
+Higher image guidance tends to hold the scene together.
+
+00:01:53.958 --> 00:01:57.500
+Higher text guidance tends to push the edit further.
+
+00:01:57.500 --> 00:02:03.958
+In the paper, one to one point five for the image and five to ten for
+text worked well in typical cases.
+
+00:02:03.958 --> 00:02:10.792
+The authors show edits on real photos. They also report failures on
+counting and swapping objects.
+
+00:02:10.792 --> 00:02:16.208
+The lesson is to teach the change with paired examples, and give
+preservation its own control.
