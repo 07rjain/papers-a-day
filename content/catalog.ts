@@ -50,12 +50,14 @@ import { meta as instructPix2Pix } from "@/content/papers/50-instructpix2pix/con
 import { meta as ipAdapter } from "@/content/papers/49-ip-adapter/content";
 import { meta as dreambooth } from "@/content/papers/47-dreambooth/content";
 
+import { meta as promptToPrompt } from "@/content/papers/51-prompt-to-prompt/content";
+
 /**
  * Every paper's metadata. Interactive demos are registered separately in
  * `content/interactives.tsx` so the homepage does not load them.
  * Adding a paper: see README, "Adding a new paper".
  */
-export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow, consistencyModels, scoreSDE, edm, dpmSolver, imagen, dalle2, glide, dreambooth, textualInversion, ipAdapter, instructPix2Pix];
+export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow, consistencyModels, scoreSDE, edm, dpmSolver, imagen, dalle2, glide, dreambooth, textualInversion, ipAdapter, instructPix2Pix, promptToPrompt];
 
 export function learningOrder(): PaperMeta[] {
   return [...papers].sort((a, b) => a.sent.localeCompare(b.sent) || a.number - b.number);

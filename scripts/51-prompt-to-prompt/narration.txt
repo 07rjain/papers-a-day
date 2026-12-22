@@ -1,0 +1,21 @@
+Can you change a bicycle into a car without moving the cat riding it?
+Changing a word and reusing the same seed can still rearrange the scene.
+Prompt to Prompt gives both denoising runs the same starting noise.
+At each step, locations in the image features query the text tokens.
+Key similarity, scaled and passed through softmax, gives a weight to each token at each location.
+The weights form spatial maps. The edited run uses its own text values even when it borrows those weights.
+First, a word swap can put the new object where the old one was.
+Here, the bicycle map tells the car where to go. The car token supplies the new content.
+The paper sweeps the injection duration from zero to one hundred percent.
+Early sharing anchors the layout. Sharing all the way can force the new object into the old shape.
+Second, an added phrase can change a detail while keeping the main scene.
+For a rusty car, copy the aligned maps for shared tokens.
+The new token, rusty, uses its own map, so the model can decide where rust belongs.
+Third, you can increase or decrease the effect of a single token.
+Scale its map before mixing the text values. The authors report coefficients from minus two to two.
+The paper uses Imagen’s sixty-four by sixty-four base model and leaves both super-resolution stages untouched.
+The public release also demonstrates Latent Diffusion and Stable Diffusion. The paper’s evidence is primarily visual.
+For a real photo, first run deterministic D D I M in reverse to estimate starting noise.
+Reconstruction can drift. Lower guidance can help preserve the photo but makes larger edits harder.
+An attention-derived mask can restore the original outside the edit region.
+The lesson is to reuse the weights that place content, then let the edited prompt supply what goes there.
