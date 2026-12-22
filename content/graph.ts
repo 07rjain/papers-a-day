@@ -183,7 +183,14 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "51-prompt-to-prompt": { title: "Prompt-to-Prompt", cluster: "vision", buildsOn: [
+    { slug: "44-imagen", reason: "Prompt-to-Prompt intervenes in the text attention of Imagen’s base denoiser." },
+    { slug: "33-latent-diffusion", reason: "The public implementation edits text-conditioned spatial features in a latent denoiser." },
+    { slug: "35-classifier-free-guidance", reason: "Guidance strength affects the trade-off between reconstruction and editability." },
+    { slug: "36-ddim", reason: "Deterministic DDIM supplies the inversion procedure for real images." },
+  ] },
   "50-instructpix2pix": { title: "InstructPix2Pix", cluster: "vision", buildsOn: [
+    { slug: "51-prompt-to-prompt", reason: "InstructPix2Pix adapts shared attention to render before-and-after training pairs." },
     { slug: "08-gpt3", reason: "Fine-tuned GPT-3 writes instructions and revised captions for the synthetic dataset." },
     { slug: "31-clip", reason: "CLIP embeddings help filter generated image pairs and measure the direction of their edits." },
     { slug: "33-latent-diffusion", reason: "The editor adapts a pretrained latent denoiser by adding source channels to its first convolution." },

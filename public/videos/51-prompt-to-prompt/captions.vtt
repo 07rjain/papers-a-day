@@ -1,0 +1,78 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.125
+Can you change a bicycle into a car without moving the cat riding it?
+
+00:00:04.125 --> 00:00:09.292
+Changing a word and reusing the same seed can still rearrange the scene.
+
+00:00:09.292 --> 00:00:13.625
+Prompt to Prompt gives both denoising runs the same starting noise.
+
+00:00:13.625 --> 00:00:18.625
+At each step, locations in the image features query the text tokens.
+
+00:00:18.625 --> 00:00:25.292
+Key similarity, scaled and passed through softmax, gives a weight to
+each token at each location.
+
+00:00:25.292 --> 00:00:32.917
+The weights form spatial maps. The edited run uses its own text values
+even when it borrows those weights.
+
+00:00:32.917 --> 00:00:38.292
+First, a word swap can put the new object where the old one was.
+
+00:00:38.292 --> 00:00:44.875
+Here, the bicycle map tells the car where to go. The car token supplies
+the new content.
+
+00:00:44.875 --> 00:00:49.708
+The paper sweeps the injection duration from zero to one hundred
+percent.
+
+00:00:49.708 --> 00:00:56.167
+Early sharing anchors the layout. Sharing all the way can force the new
+object into the old shape.
+
+00:00:56.167 --> 00:01:01.167
+Second, an added phrase can change a detail while keeping the main
+scene.
+
+00:01:01.167 --> 00:01:05.458
+For a rusty car, copy the aligned maps for shared tokens.
+
+00:01:05.458 --> 00:01:11.583
+The new token, rusty, uses its own map, so the model can decide where
+rust belongs.
+
+00:01:11.583 --> 00:01:16.125
+Third, you can increase or decrease the effect of a single token.
+
+00:01:16.125 --> 00:01:23.000
+Scale its map before mixing the text values. The authors report
+coefficients from minus two to two.
+
+00:01:23.000 --> 00:01:30.708
+The paper uses Imagen’s sixty-four by sixty-four base model and leaves
+both super-resolution stages untouched.
+
+00:01:30.708 --> 00:01:38.292
+The public release also demonstrates Latent Diffusion and Stable
+Diffusion. The paper’s evidence is primarily visual.
+
+00:01:38.292 --> 00:01:44.458
+For a real photo, first run deterministic DDIM in reverse to estimate
+starting noise.
+
+00:01:44.458 --> 00:01:50.875
+Reconstruction can drift. Lower guidance can help preserve the photo but
+makes larger edits harder.
+
+00:01:50.875 --> 00:01:56.083
+An attention-derived mask can restore the original outside the edit
+region.
+
+00:01:56.083 --> 00:02:02.833
+The lesson is to reuse the weights that place content, then let the
+edited prompt supply what goes there.
