@@ -261,6 +261,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "52-null-text-inversion": [
+    "Save every DDIM inversion latent at guidance 1 and start reconstruction from the noisiest one.",
+    "At guidance 7.5, fit the unconditional embedding to minimize the next-step latent error against the pivot.",
+    "Carry the reconstructed latent and warm-start the next embedding with the one just fitted.",
+    "Reuse the noise and fitted embeddings for edits, and describe editable details in the source caption.",
+  ],
   "51-prompt-to-prompt": [
     "Start both runs from the same noise and edit token-to-location weights before mixing the edited prompt’s values.",
     "Swap attention columns early, align shared tokens during refinement, or scale a single token’s column.",
@@ -358,6 +364,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "52-null-text-inversion", buildsOn: "Prompt-to-Prompt’s attention editing (#51), DDIM inversion (#36), classifier-free guidance (#35), and Stable Diffusion’s latent space (#33)." },
   { slug: "51-prompt-to-prompt", buildsOn: "Imagen’s denoiser (#44), latent diffusion (#33), classifier-free guidance (#35), and DDIM inversion (#36). InstructPix2Pix (#50) used a variant to generate training pairs." },
   { slug: "50-instructpix2pix", buildsOn: "GPT-3’s text generation (#08), CLIP’s similarity measures (#31), latent denoising (#33), and classifier-free guidance (#35)" },
 ];
@@ -366,6 +373,8 @@ export const glossary: { id: string; term: string; definition: string }[] = [
   { id: "spatial-attention-map", term: "Spatial attention map", definition: "The attention weights for one text token across image-feature locations in one layer and head." },
   { id: "attention-injection", term: "Attention injection", definition: "Overriding attention weights in the edited denoising run while using values from the edited prompt." },
   { id: "token-alignment", term: "Token alignment", definition: "Matching positions in an edited prompt to corresponding source tokens, allowing for insertions and changes in tokenization." },
+  { id: "ddim-pivot", term: "DDIM pivot", definition: "A saved latent on the DDIM inversion trajectory used as a reconstruction target at its noise level." },
+  { id: "null-text-embedding", term: "Null-text embedding", definition: "The empty-prompt representation used in the unconditional branch of classifier-free guidance, fitted at each step in null-text inversion." },
   { id: "ddim-inversion", term: "DDIM inversion", definition: "Approximately reversing a deterministic DDIM trajectory from an image to estimate the noise needed to reconstruct it." },
   { id: "paired-edit-supervision", term: "Paired edit supervision", definition: "Training examples that link a source image, an edit instruction, and the edited target image." },
   { id: "source-latent-concatenation", term: "Source latent concatenation", definition: "Joining the compressed source image and the noisy output latent along their channel axis before the denoiser’s first convolution." },
