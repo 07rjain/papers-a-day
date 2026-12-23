@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.917
+How can you change the words of a real photograph and keep the rest of
+the scene? Prompt to Prompt steers an edit by sharing attention between
+two images generated from the same noise.
+
+00:00:10.917 --> 00:00:19.875
+A photo comes with no record of that original noise. We need to find a
+noisy latent that reconstructs the photo, then reuse it to make the
+edit.
+
+00:00:19.875 --> 00:00:32.250
+First, encode the photo and run DDIM inversion toward noise. At guidance
+one, the prediction comes entirely from the caption. Each saved latent
+is a target, called a pivot.
+
+00:00:32.250 --> 00:00:48.792
+Now start at the noisiest pivot and denoise with guidance seven point
+five. The caption prediction gets amplified relative to the empty prompt
+prediction. Even small mismatches can accumulate, so the reconstruction
+can drift away from the reference path.
+
+00:00:48.792 --> 00:01:03.125
+Second, tune the empty prompt embedding. At each step, use the current
+reconstructed latent and ask where a guided DDIM step lands. Move the
+empty prompt embedding to reduce the squared distance to the next pivot.
+
+00:01:03.125 --> 00:01:14.958
+Carry the resulting latent into the next step. Use the embedding you
+just tuned as a warm start, then optimize it for that step too. The
+caption embedding and the model weights stay frozen.
+
+00:01:14.958 --> 00:01:28.958
+The paper tested reconstruction on one hundred COCO validation image and
+caption pairs. It reports high quality inversion after two hundred fifty
+optimization iterations, around a minute on an A one hundred GPU.
+
+00:01:28.958 --> 00:01:42.875
+Third, edit the caption and start again from the same noisy latent.
+Reuse the fitted empty prompt embeddings. Prompt to Prompt shares
+selected attention maps from the reconstruction to guide where the new
+words take effect.
+
+00:01:42.875 --> 00:01:59.500
+The caption still matters. For example, to change a drawing on a shirt,
+describe the drawing in the source caption so that attention can locate
+it. In the paper's four way preference study, the authors' method
+received sixty five point one percent of selections.
+
+00:01:59.500 --> 00:02:04.542
+Fit the empty prompt to recover the photo, then change the caption to
+edit it.

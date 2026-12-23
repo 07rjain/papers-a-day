@@ -1,0 +1,10 @@
+How can you change the words of a real photograph and keep the rest of the scene? Prompt to Prompt steers an edit by sharing attention between two images generated from the same noise.
+A photo comes with no record of that original noise. We need to find a noisy latent that reconstructs the photo, then reuse it to make the edit.
+First, encode the photo and run D D I M inversion toward noise. At guidance one, the prediction comes entirely from the caption. Each saved latent is a target, called a pivot.
+Now start at the noisiest pivot and denoise with guidance seven point five. The caption prediction gets amplified relative to the empty prompt prediction. Even small mismatches can accumulate, so the reconstruction can drift away from the reference path.
+Second, tune the empty prompt embedding. At each step, use the current reconstructed latent and ask where a guided D D I M step lands. Move the empty prompt embedding to reduce the squared distance to the next pivot.
+Carry the resulting latent into the next step. Use the embedding you just tuned as a warm start, then optimize it for that step too. The caption embedding and the model weights stay frozen.
+The paper tested reconstruction on one hundred COCO validation image and caption pairs. It reports high quality inversion after two hundred fifty optimization iterations, around a minute on an A one hundred GPU.
+Third, edit the caption and start again from the same noisy latent. Reuse the fitted empty prompt embeddings. Prompt to Prompt shares selected attention maps from the reconstruction to guide where the new words take effect.
+The caption still matters. For example, to change a drawing on a shirt, describe the drawing in the source caption so that attention can locate it. In the paper's four way preference study, the authors' method received sixty five point one percent of selections.
+Fit the empty prompt to recover the photo, then change the caption to edit it.
