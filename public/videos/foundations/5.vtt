@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.963
+The puppy. What word popped into your
+head?
+
+00:00:02.963 --> 00:00:06.738
+Maybe barked, or slept, or something
+completely different.
+
+00:00:06.738 --> 00:00:10.513
+You probably imagined several endings
+that would make sense.
+
+00:00:10.513 --> 00:00:14.075
+A language model also considers many
+possibilities when it continues a
+
+00:00:14.075 --> 00:00:15.856
+sentence.
+
+00:00:15.856 --> 00:00:19.863
+First, the model needs a way to handle
+text as numbers.
+
+00:00:19.863 --> 00:00:24.385
+It splits text into pieces called
+tokens. One might be a word, part of a
+
+00:00:24.385 --> 00:00:26.646
+word, or punctuation.
+
+00:00:26.646 --> 00:00:29.851
+Each token gets a number that identifies
+it, and the model looks up a vector for
+
+00:00:29.851 --> 00:00:31.454
+it.
+
+00:00:31.454 --> 00:00:35.311
+For our little example, we'll treat each
+word as a single token.
+
+00:00:35.311 --> 00:00:39.481
+Imagine a training sentence that reads,
+the puppy slept.
+
+00:00:39.481 --> 00:00:43.581
+Show the model the first two words and
+have it predict what comes next.
+
+00:00:43.581 --> 00:00:48.529
+The original sentence gives us the
+answer. Here, the next word was slept.
+
+00:00:48.529 --> 00:00:51.820
+Training uses the prediction error to
+adjust the model's weights across many
+
+00:00:51.820 --> 00:00:53.465
+examples.
+
+00:00:53.465 --> 00:00:57.066
+Now imagine a trained model reading the
+puppy. We'll give it just three possible
+
+00:00:57.066 --> 00:00:58.866
+endings.
+
+00:00:58.866 --> 00:01:03.895
+Barked gets sixty percent, stopped gets
+ten, and slept gets thirty.
+
+00:01:03.895 --> 00:01:07.372
+These are made up chances for our
+experiment. Together they add up to a
+
+00:01:07.372 --> 00:01:09.110
+hundred percent.
+
+00:01:09.110 --> 00:01:13.547
+The most likely word is barked. Does
+that mean we have to choose it?
+
+00:01:13.547 --> 00:01:17.868
+Picture a bag of a hundred tickets, one
+for each percentage point.
+
+00:01:17.868 --> 00:01:22.212
+Sixty tickets say barked. Ten say
+stopped. Thirty say slept.
+
+00:01:22.212 --> 00:01:25.642
+Draw one at random. This time we got
+slept, even though barked was more
+
+00:01:25.642 --> 00:01:27.357
+likely.
+
+00:01:27.357 --> 00:01:30.413
+Choosing according to these chances is
+called sampling.
+
+00:01:30.413 --> 00:01:35.384
+Add slept to the sentence. Now the model
+has a longer opening to work with.
+
+00:01:35.384 --> 00:01:39.039
+It predicts another token, adds it to
+the text, and keeps going until it
+
+00:01:39.039 --> 00:01:40.866
+stops.
+
+00:01:40.866 --> 00:01:44.993
+That helps explain how a chatbot can
+write fluent sentences, even when it
+
+00:01:44.993 --> 00:01:47.056
+gets a fact wrong.
+
+00:01:47.056 --> 00:01:51.865
+Try switching puppy to truck below.
+Which ending changes the most, and why?

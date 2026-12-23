@@ -11,6 +11,10 @@ export default function HomePage() {
           with the figures, then try the question at the bottom.
         </p>
         <p><Link href="/suggest">Suggest a paper</Link></p>
+        <p className="lede">
+          New to AI? <Link href="/foundations">Start with Day 0 · AI foundations</Link>.
+          Five short experiments, no coding or advanced math required.
+        </p>
       </header>
       <section className="about" aria-labelledby="home-map-heading">
         <h2 id="home-map-heading"><Link href="/map">Explore the mind map</Link></h2>
@@ -29,7 +33,7 @@ export default function HomePage() {
       <section className="reading-path" aria-labelledby="path-heading">
         <h2 id="path-heading">How the papers connect</h2>
         <p>
-          One path, from the first idea to the latest. Read from 01 downward, or open any paper on
+          One path, from the first idea to the latest. Day 0 is optional. Read from 01 onward or open any paper on
           its own. Read and quiz marks stay in this browser.
         </p>
         <LearningPath />

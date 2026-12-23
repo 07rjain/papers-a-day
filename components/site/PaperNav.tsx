@@ -20,7 +20,10 @@ export function PaperNav({
           </span>
         </Link>
       ) : (
-        <span />
+        <Link className="prev" href="/foundations">
+          <span className="label">Previous</span>
+          <span className="dest">00 AI foundations</span>
+        </Link>
       )}
       {next ? (
         <Link className="next" href={`/papers/${next.slug}`}>

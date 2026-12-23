@@ -23,6 +23,7 @@ npm start
 | Route | Page |
 | --- | --- |
 | `/` | All papers, one reading path, oldest sent-date first |
+| `/foundations` | Day 0 · Optional AI foundations with five experiments and a quiz |
 | `/papers/01-word2vec` | Efficient Estimation of Word Representations in Vector Space (2013) |
 | `/papers/02-glove` | GloVe: Global Vectors for Word Representation (2014) |
 | `/papers/03-seq2seq` | Sequence to Sequence Learning with Neural Networks (2014) |

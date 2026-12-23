@@ -1,0 +1,187 @@
+Would you open this?
+Your phone lights up with an email from Dad.
+The subject says, free lunch with Dad.
+You know that's probably an invitation.
+How could a computer tell if it belongs in your inbox?
+
+A rule you write
+Sorting mail is one example of artificial intelligence, or A I.
+That's a broad name for machines doing tasks that usually need human judgment.
+Here's a first attempt. Send anything containing the word free to junk.
+That catches free prize today. But it also hides your lunch invitation.
+
+Examples you label
+Let's try something else. Give the computer four old messages.
+You've already marked two as junk, and two as safe.
+Those decisions are called labels. They tell the computer what happened in each example.
+Before we go on, which word do the two junk messages share?
+
+A pattern it learns
+Prize appears in both junk messages, and in neither safe one.
+A simple program could count those appearances and choose prize as its clue.
+That's machine learning. We gave the computer examples, and it found a pattern.
+The system that uses that pattern to make a prediction is called a model.
+
+A message it hasn’t seen
+Now a message arrives saying, claim your prize now.
+Our original rule sees no mention of free, so it lets the message through.
+The model spots prize and sends it to junk.
+Trying fresh messages like this helps us see whether the pattern works beyond the training examples.
+
+When a clue misleads
+Imagine your school sends an email about a prize you actually won.
+The model would hide it. A useful clue can still lead to a bad decision.
+We might give the model more examples, or let it consider who sent the message.
+Try the subject lines below. Can you find one where both filters agree for different reasons?
+
+---
+
+What would you pay?
+Imagine a street where all the homes look alike except for the number of rooms.
+A two room home sold for two hundred thousand dollars.
+A three room home sold for three hundred thousand.
+Can we use those two examples to guess the price of a home we haven't seen?
+
+One adjustable number
+Let's build a tiny model. Give every room the same price.
+Multiply that price by the number of rooms to get our prediction.
+The price per room is a parameter. That's a number we can adjust during training.
+We'll start with a deliberately low guess of fifty thousand dollars per room.
+
+Measure the miss
+For three rooms, that gives us a prediction of a hundred and fifty thousand dollars.
+We know the actual sale was three hundred thousand.
+The distance between those two amounts is a hundred and fifty thousand dollars.
+We'll call that gap our loss. It gives us a way to measure a mistake.
+
+Which way should we move?
+Try raising the price per room to eighty thousand dollars.
+Our three room prediction rises to two hundred and forty thousand.
+Now we're only sixty thousand dollars away. The loss has shrunk.
+Predicting, measuring a mistake, and adjusting a parameter is the basic training loop.
+
+Can we go too far?
+What if we raise our price all the way to a hundred and twenty thousand per room?
+Our estimate jumps past the actual sale, to three hundred and sixty thousand.
+The gap is sixty thousand again. We care about mistakes in either direction.
+This time we need to turn the price down. Can you see where to stop?
+
+Try a new house
+At a hundred thousand per room, both of our original sales fit exactly.
+The model now predicts four hundred thousand dollars for four rooms.
+But what if the new house needs a roof? Our model has no way to know.
+Try the slider below. Find zero loss, then think of another clue a real buyer would want.
+
+---
+
+Did we spot a dog?
+You're building a door camera that should let you know when a dog arrives.
+It can see a picture and hear a sound.
+The picture might show floppy ears. The microphone might pick up a bark.
+How could we combine these clues, especially when neither one is perfect?
+
+From signals to clues
+A computer receives numbers describing light and sound.
+A neural network passes these numbers through layers of small calculations.
+Early layers might pick out edges. Later ones can combine edges into shapes like ears.
+Training can teach the network which patterns to look for.
+
+How strong is each vote?
+Let's zoom in on the last decision and imagine both clues are present.
+Give floppy ears two points, and the bark three.
+We call these numbers weights. Each one controls how much a clue contributes.
+Notice that changing a weight doesn't change the sound recorded by the microphone.
+
+Draw a decision line
+Our tiny detector adds the points together. Two plus three makes five.
+Let's say it only reports a dog when the total reaches six.
+Five falls just short. What happens if we raise the weight for ears by one?
+Pause for a moment and make your prediction.
+
+One change flips the result
+Now the ears contribute three points, and the bark still contributes three.
+Together they hit six, so the detector reports a dog.
+The recording stayed exactly the same. We changed how the detector used it.
+In a real network, training adjusts many weights using mistakes across lots of recordings.
+
+What if one clue disappears?
+Suppose the microphone breaks. The bark can no longer contribute any points.
+Even five points for floppy ears won't reach our target of six.
+A network with many layers is called a deep neural network. It can still miss a quiet dog.
+Try the two sliders. Find two different ways to reach exactly six points.
+
+---
+
+Where would you put puppy?
+Imagine four cards on a table. They say dog, puppy, car, and truck.
+Arrange them so that words with related meanings are close together.
+You might group the animals on one side and the vehicles on the other.
+How could we save that arrangement using just numbers?
+
+Give a word an address
+Draw a grid and start at the bottom left corner.
+Move two steps to the right, then eight steps up. Put dog there.
+Write down the two numbers in order. Two, eight.
+An ordered list of numbers like this is called a vector.
+
+Find the nearest neighbor
+Now put puppy three steps right and seven steps up.
+To get from dog to puppy, move just one step right and one down.
+Car sits seven steps right and two up. That's a much longer trip from dog.
+A computer can compare these distances without ever seeing our drawing.
+
+Who draws the map?
+We chose these positions by hand. How could a computer learn them?
+Read this sentence. I took my dog for a walk.
+Now replace dog with puppy. All the surrounding words still make sense.
+Those surrounding words are the context. They give a clue about how a word is used.
+
+Similar company
+Imagine seeing dog and puppy near words like leash, walk, and bark, again and again.
+Meanwhile, car and truck often turn up near road, wheels, and fuel.
+A model trained to predict nearby words can learn similar vectors for words used in similar ways.
+We call a learned representation like this an embedding.
+
+Beyond two numbers
+Real word embeddings can have hundreds of numbers. We only needed two to draw our map.
+Closeness can also be surprising. Hot and cold both describe the weather.
+Words can share a context even when their meanings are opposite.
+Pick a word on the map below. Which word would you expect to be closest?
+
+---
+
+Finish the sentence
+The puppy. What word popped into your head?
+Maybe barked, or slept, or something completely different.
+You probably imagined several endings that would make sense.
+A language model also considers many possibilities when it continues a sentence.
+
+Small pieces of text
+First, the model needs a way to handle text as numbers.
+It splits text into pieces called tokens. One might be a word, part of a word, or punctuation.
+Each token gets a number that identifies it, and the model looks up a vector for it.
+For our little example, we'll treat each word as a single token.
+
+Practice on real sentences
+Imagine a training sentence that reads, the puppy slept.
+Show the model the first two words and have it predict what comes next.
+The original sentence gives us the answer. Here, the next word was slept.
+Training uses the prediction error to adjust the model's weights across many examples.
+
+A handful of possibilities
+Now imagine a trained model reading the puppy. We'll give it just three possible endings.
+Barked gets sixty percent, stopped gets ten, and slept gets thirty.
+These are made up chances for our experiment. Together they add up to a hundred percent.
+The most likely word is barked. Does that mean we have to choose it?
+
+Draw one word
+Picture a bag of a hundred tickets, one for each percentage point.
+Sixty tickets say barked. Ten say stopped. Thirty say slept.
+Draw one at random. This time we got slept, even though barked was more likely.
+Choosing according to these chances is called sampling.
+
+The answer becomes a clue
+Add slept to the sentence. Now the model has a longer opening to work with.
+It predicts another token, adds it to the text, and keeps going until it stops.
+That helps explain how a chatbot can write fluent sentences, even when it gets a fact wrong.
+Try switching puppy to truck below. Which ending changes the most, and why?

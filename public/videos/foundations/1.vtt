@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.951
+Your phone lights up with an email from
+Dad.
+
+00:00:02.951 --> 00:00:06.134
+The subject says, free lunch with Dad.
+
+00:00:06.134 --> 00:00:08.621
+You know that's probably an invitation.
+
+00:00:08.621 --> 00:00:11.897
+How could a computer tell if it belongs
+in your inbox?
+
+00:00:11.897 --> 00:00:16.136
+Sorting mail is one example of
+artificial intelligence, or A I.
+
+00:00:16.136 --> 00:00:21.073
+That's a broad name for machines doing
+tasks that usually need human judgment.
+
+00:00:21.073 --> 00:00:25.324
+Here's a first attempt. Send anything
+containing the word free to junk.
+
+00:00:25.324 --> 00:00:30.167
+That catches free prize today. But it
+also hides your lunch invitation.
+
+00:00:30.167 --> 00:00:34.558
+Let's try something else. Give the
+computer four old messages.
+
+00:00:34.558 --> 00:00:37.892
+You've already marked two as junk, and
+two as safe.
+
+00:00:37.892 --> 00:00:41.415
+Those decisions are called labels. They
+tell the computer what happened in each
+
+00:00:41.415 --> 00:00:43.177
+example.
+
+00:00:43.177 --> 00:00:47.533
+Before we go on, which word do the two
+junk messages share?
+
+00:00:47.533 --> 00:00:51.923
+Prize appears in both junk messages, and
+in neither safe one.
+
+00:00:51.923 --> 00:00:55.191
+A simple program could count those
+appearances and choose prize as its
+
+00:00:55.191 --> 00:00:56.825
+clue.
+
+00:00:56.825 --> 00:01:00.324
+That's machine learning. We gave the
+computer examples, and it found a
+
+00:01:00.324 --> 00:01:02.074
+pattern.
+
+00:01:02.074 --> 00:01:06.140
+The system that uses that pattern to
+make a prediction is called a model.
+
+00:01:06.140 --> 00:01:09.729
+Now a message arrives saying, claim your
+prize now.
+
+00:01:09.729 --> 00:01:14.770
+Our original rule sees no mention of
+free, so it lets the message through.
+
+00:01:14.770 --> 00:01:17.640
+The model spots prize and sends it to
+junk.
+
+00:01:17.640 --> 00:01:21.542
+Trying fresh messages like this helps us
+see whether the pattern works beyond the
+
+00:01:21.542 --> 00:01:23.493
+training examples.
+
+00:01:23.493 --> 00:01:27.559
+Imagine your school sends an email about
+a prize you actually won.
+
+00:01:27.559 --> 00:01:32.158
+The model would hide it. A useful clue
+can still lead to a bad decision.
+
+00:01:32.158 --> 00:01:36.688
+We might give the model more examples,
+or let it consider who sent the message.
+
+00:01:36.688 --> 00:01:40.746
+Try the subject lines below. Can you
+find one where both filters agree for
+
+00:01:40.746 --> 00:01:42.774
+different reasons?

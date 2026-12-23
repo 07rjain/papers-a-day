@@ -1,0 +1,58 @@
+.lessons {
+  max-width: 40rem;
+  line-height: 1.65;
+}
+.lessons nav { margin: 1.6rem 0; }
+.lessons ol { padding-left: 1.4rem; margin-bottom: .4rem; }
+.lessons li { padding: .18rem 0; }
+.lessons section {
+  border-top: 1px solid var(--border-default);
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  scroll-margin-top: 1rem;
+}
+.lessons h2 {
+  font: 520 clamp(1.55rem, 4vw, 2rem)/1.15 var(--font-display), Georgia, serif;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.demo {
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--text-accent);
+  font-variant-numeric: tabular-nums;
+}
+.demo p:last-child { margin-bottom: 0; }
+.demo svg { display: block; width: 100%; max-width: 28rem; margin: auto; }
+.demo label { display: block; font-weight: 600; }
+.demo label:not(:first-child) { margin-top: .8rem; }
+.demo input { display: block; width: 100%; margin: 0; height: 2rem; accent-color: var(--text-accent); }
+.choices { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
+.lessons button { min-height: 2.75rem; }
+.bar { margin: .7rem 0 1rem; }
+.bar > div { background: var(--bg-subtle); margin-top: .2rem; }
+.bar > div > div { background: var(--text-accent); height: .6rem; }
+.lessons fieldset { border: 0; padding: 0; min-width: 0; margin: 1.4rem 0; }
+.lessons legend { font-weight: 600; padding: 0; }
+.film { margin: 1.25rem 0; }
+.film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #122e32;
+  border-radius: .65rem;
+}
+.film figcaption {
+  margin-top: .45rem;
+  color: var(--text-secondary);
+  font-size: .88rem;
+}
+.more {
+  display: grid;
+  gap: .15rem;
+  margin-top: 1.4rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--border-strong);
+}
+.more strong { font-size: .9rem; color: var(--text-secondary); }
+.more span { white-space: nowrap; }

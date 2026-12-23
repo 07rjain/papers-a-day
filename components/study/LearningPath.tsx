@@ -16,6 +16,23 @@ export function LearningPath() {
   const progress = usePaperProgress();
   return (
     <ol className="path-map">
+      <li className="path-step">
+        <Link className="paper-row" href="/foundations">
+          <span className="num">00</span>
+          <span className="row-body">
+            <span className="row-title">AI foundations</span>
+            <span className="row-hook">How does a computer learn from examples and predict the next word?</span>
+            <span className="path-progress">
+              <span className={progress.foundations?.read ? "path-pill is-on" : "path-pill"}>
+                {progress.foundations?.read ? "Read" : "Optional introduction"}
+              </span>
+              <span className={progress.foundations?.answered ? "path-pill is-on" : "path-pill"}>
+                {quizLabel(progress.foundations)}
+              </span>
+            </span>
+          </span>
+        </Link>
+      </li>
       {papers.map((paper) => {
         const note = pathLinks.find((item) => item.slug === paper.slug);
         const entry = progress[paper.slug];
@@ -38,7 +55,7 @@ export function LearningPath() {
                     </>
                   ) : (
                     <>
-                      <span className="builds-label">Starts the path</span>
+                      <span className="builds-label">First paper</span>
                       {note?.introduction && ` ${note.introduction}`}
                     </>
                   )}

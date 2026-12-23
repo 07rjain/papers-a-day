@@ -1,0 +1,108 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.124
+You're building a door camera that
+should let you know when a dog arrives.
+
+00:00:04.124 --> 00:00:06.947
+It can see a picture and hear a sound.
+
+00:00:06.947 --> 00:00:11.303
+The picture might show floppy ears. The
+microphone might pick up a bark.
+
+00:00:11.303 --> 00:00:15.751
+How could we combine these clues,
+especially when neither one is perfect?
+
+00:00:15.751 --> 00:00:19.469
+A computer receives numbers describing
+light and sound.
+
+00:00:19.469 --> 00:00:24.683
+A neural network passes these numbers
+through layers of small calculations.
+
+00:00:24.683 --> 00:00:28.446
+Early layers might pick out edges. Later
+ones can combine edges into shapes like
+
+00:00:28.446 --> 00:00:30.328
+ears.
+
+00:00:30.328 --> 00:00:33.894
+Training can teach the network which
+patterns to look for.
+
+00:00:33.894 --> 00:00:38.204
+Let's zoom in on the last decision and
+imagine both clues are present.
+
+00:00:38.204 --> 00:00:41.619
+Give floppy ears two points, and the
+bark three.
+
+00:00:41.619 --> 00:00:46.393
+We call these numbers weights. Each one
+controls how much a clue contributes.
+
+00:00:46.393 --> 00:00:49.436
+Notice that changing a weight doesn't
+change the sound recorded by the
+
+00:00:49.436 --> 00:00:50.957
+microphone.
+
+00:00:50.957 --> 00:00:55.917
+Our tiny detector adds the points
+together. Two plus three makes five.
+
+00:00:55.917 --> 00:00:59.541
+Let's say it only reports a dog when the
+total reaches six.
+
+00:00:59.541 --> 00:01:04.118
+Five falls just short. What happens if
+we raise the weight for ears by one?
+
+00:01:04.118 --> 00:01:06.790
+Pause for a moment and make your
+prediction.
+
+00:01:06.790 --> 00:01:11.726
+Now the ears contribute three points,
+and the bark still contributes three.
+
+00:01:11.726 --> 00:01:15.246
+Together they hit six, so the detector
+reports a dog.
+
+00:01:15.246 --> 00:01:19.927
+The recording stayed exactly the same.
+We changed how the detector used it.
+
+00:01:19.927 --> 00:01:23.860
+In a real network, training adjusts many
+weights using mistakes across lots of
+
+00:01:23.860 --> 00:01:25.827
+recordings.
+
+00:01:25.827 --> 00:01:30.554
+Suppose the microphone breaks. The bark
+can no longer contribute any points.
+
+00:01:30.554 --> 00:01:34.910
+Even five points for floppy ears won't
+reach our target of six.
+
+00:01:34.910 --> 00:01:38.627
+A network with many layers is called a
+deep neural network. It can still miss a
+
+00:01:38.627 --> 00:01:40.485
+quiet dog.
+
+00:01:40.485 --> 00:01:45.282
+Try the two sliders. Find two different
+ways to reach exactly six points.

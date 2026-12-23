@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.994
+Imagine four cards on a table. They say
+dog, puppy, car, and truck.
+
+00:00:04.994 --> 00:00:09.130
+Arrange them so that words with related
+meanings are close together.
+
+00:00:09.130 --> 00:00:13.195
+You might group the animals on one side
+and the vehicles on the other.
+
+00:00:13.195 --> 00:00:16.599
+How could we save that arrangement using
+just numbers?
+
+00:00:16.599 --> 00:00:19.631
+Draw a grid and start at the bottom left
+corner.
+
+00:00:19.631 --> 00:00:23.987
+Move two steps to the right, then eight
+steps up. Put dog there.
+
+00:00:23.987 --> 00:00:27.019
+Write down the two numbers in order.
+Two, eight.
+
+00:00:27.019 --> 00:00:30.388
+An ordered list of numbers like this is
+called a vector.
+
+00:00:30.388 --> 00:00:33.827
+Now put puppy three steps right and
+seven steps up.
+
+00:00:33.827 --> 00:00:38.299
+To get from dog to puppy, move just one
+step right and one down.
+
+00:00:38.299 --> 00:00:43.339
+Car sits seven steps right and two up.
+That's a much longer trip from dog.
+
+00:00:43.339 --> 00:00:47.811
+A computer can compare these distances
+without ever seeing our drawing.
+
+00:00:47.811 --> 00:00:51.958
+We chose these positions by hand. How
+could a computer learn them?
+
+00:00:51.958 --> 00:00:55.431
+Read this sentence. I took my dog for a
+walk.
+
+00:00:55.431 --> 00:01:00.333
+Now replace dog with puppy. All the
+surrounding words still make sense.
+
+00:01:00.333 --> 00:01:03.763
+Those surrounding words are the context.
+They give a clue about how a word is
+
+00:01:03.763 --> 00:01:05.478
+used.
+
+00:01:05.478 --> 00:01:09.589
+Imagine seeing dog and puppy near words
+like leash, walk, and bark, again and
+
+00:01:09.589 --> 00:01:11.645
+again.
+
+00:01:11.645 --> 00:01:16.628
+Meanwhile, car and truck often turn up
+near road, wheels, and fuel.
+
+00:01:16.628 --> 00:01:21.203
+A model trained to predict nearby words
+can learn similar vectors for words used
+
+00:01:21.203 --> 00:01:23.491
+in similar ways.
+
+00:01:23.491 --> 00:01:26.802
+We call a learned representation like
+this an embedding.
+
+00:01:26.802 --> 00:01:30.565
+Real word embeddings can have hundreds
+of numbers. We only needed two to draw
+
+00:01:30.565 --> 00:01:32.447
+our map.
+
+00:01:32.447 --> 00:01:37.662
+Closeness can also be surprising. Hot
+and cold both describe the weather.
+
+00:01:37.662 --> 00:01:41.623
+Words can share a context even when
+their meanings are opposite.
+
+00:01:41.623 --> 00:01:46.315
+Pick a word on the map below. Which word
+would you expect to be closest?
