@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 16,
   slug: "16-react",
+  shortName: "ReAct",
+  beginnerQuestion: "How can AI check the world before it answers?",
+  whyToday: "A travel assistant can look up a train schedule, see that a route is closed and change its plan. The tool result gives it information its training could never have guaranteed for today.",
+  leadIn: "A vote can repeat the same outdated fact. Sometimes the missing step is to look something up.",
   title: "ReAct: Synergizing Reasoning and Acting in Language Models",
   authors:
     "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao, Princeton and Google Research",

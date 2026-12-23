@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 18,
   slug: "18-reflexion",
+  shortName: "Reflexion",
+  beginnerQuestion: "Can AI learn from a failed attempt without retraining?",
+  whyToday: "After a failed test, a coding assistant can save a reminder to handle empty inputs and consult it on the next attempt. This gives feedback a use beyond a single run.",
+  leadIn: "Exploring alternatives helps avoid dead ends. Starting over tomorrow raises another problem. How do we remember what went wrong?",
   title: "Reflexion: Language Agents with Verbal Reinforcement Learning",
   authors:
     "Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao, Northeastern, MIT, and Princeton",

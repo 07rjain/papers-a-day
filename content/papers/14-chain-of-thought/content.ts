@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 14,
   slug: "14-chain-of-thought",
+  shortName: "Chain of Thought",
+  beginnerQuestion: "Can showing the steps help AI solve a problem?",
+  whyToday: "A worked example can show a model how to break a bill into tax, tip and total. The intermediate numbers give you something to check, even when the final answer looks convincing.",
+  leadIn: "DPO changes a model through training. What can we do for a difficult problem when we can only change the instructions?",
   title: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
   authors:
     "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le, Denny Zhou, Google Research",

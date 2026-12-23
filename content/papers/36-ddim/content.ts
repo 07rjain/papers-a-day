@@ -5,6 +5,10 @@ const video = "/videos/36-ddim";
 export const meta: PaperMeta = {
   number: 36,
   slug: "36-ddim",
+  shortName: "DDIM",
+  beginnerQuestion: "Can AI draw a picture in fewer steps?",
+  whyToday: "A preview can take larger jumps through the drawing process using the same trained model. Choosing a repeatable route also helps compare edits from the same starting noise.",
+  leadIn: "Guidance changes where each step points. Another setting controls how many steps we take before showing a picture.",
   title: "Denoising Diffusion Implicit Models",
   authors: "Jiaming Song, Chenlin Meng, and Stefano Ermon",
   year: 2020,

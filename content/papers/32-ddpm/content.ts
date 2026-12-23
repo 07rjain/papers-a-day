@@ -5,6 +5,10 @@ const video = "/videos/32-ddpm";
 export const meta: PaperMeta = {
   number: 32,
   slug: "32-ddpm",
+  shortName: "DDPM",
+  beginnerQuestion: "How can a picture emerge from random noise?",
+  whyToday: "An image generator can start with TV-like static and gradually remove noise. Seeing this process explains why the same request can produce different pictures from different starting points.",
+  leadIn: "CLIP can recognize a picture that fits a description. Making a picture from scratch needs a way to create pixels.",
   title: "Denoising Diffusion Probabilistic Models",
   authors: "Jonathan Ho, Ajay Jain, Pieter Abbeel (UC Berkeley, NeurIPS 2020)",
   year: 2020,

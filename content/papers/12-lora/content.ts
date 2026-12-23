@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 12,
   slug: "12-lora",
+  shortName: "LoRA",
+  beginnerQuestion: "Can we teach a large model a new skill on a small budget?",
+  whyToday: "One base model can serve several writing styles by swapping small sets of learned changes. Teams can store and share each customization without copying the entire model.",
+  leadIn: "Chinchilla helps plan a training run from scratch. Most teams already have a trained model and only want to change a small part of what it does.",
   title: "LoRA: Low-Rank Adaptation of Large Language Models",
   authors:
     "Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen, Microsoft",

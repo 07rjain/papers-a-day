@@ -5,6 +5,10 @@ const video = "/videos/03-seq2seq";
 export const meta: PaperMeta = {
   number: 3,
   slug: "03-seq2seq",
+  shortName: "Seq2Seq",
+  beginnerQuestion: "How does a computer translate a sentence?",
+  whyToday: "A three-word request in one language might need six words in another. Separating the job of reading from the job of writing lets a translator produce an answer of a different length.",
+  leadIn: "A word map puts “dog” and “cat” in useful places, but “the dog chased the cat” changes meaning when they swap places. Translation needs word order too.",
   title: "Sequence to Sequence Learning with Neural Networks",
   authors: "Ilya Sutskever, Oriol Vinyals, Quoc V. Le",
   year: 2014,

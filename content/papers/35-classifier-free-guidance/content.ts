@@ -5,6 +5,10 @@ const video = "/videos/35-classifier-free-guidance";
 export const meta: PaperMeta = {
   number: 35,
   slug: "35-classifier-free-guidance",
+  shortName: "Classifier-Free Guidance",
+  beginnerQuestion: "How closely should AI follow your description?",
+  whyToday: "The guidance slider in many image tools changes how strongly the prompt steers each step. Turning it up can make a requested object clearer while making colors look unnatural.",
+  leadIn: "A model can produce a convincing image and still leave out the red umbrella you asked for. We need a way to control the influence of those words.",
   title: "Classifier-Free Diffusion Guidance",
   authors: "Jonathan Ho and Tim Salimans",
   year: 2022,

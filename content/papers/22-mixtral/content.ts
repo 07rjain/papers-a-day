@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 22,
   slug: "22-mixtral",
+  shortName: "Mixtral",
+  beginnerQuestion: "Does every part of a large AI need to work on every word?",
+  whyToday: "A model can store many specialist components and use only a few for each piece of text. That can reduce computation per reply, although the full set still needs storage.",
+  leadIn: "Checking and revising answers can mean running a model many times. That makes the cost of each pass worth examining.",
   title: "Mixtral of Experts",
   authors:
     "Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, and colleagues through William El Sayed, Mistral AI",

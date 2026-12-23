@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 17,
   slug: "17-tree-of-thoughts",
+  shortName: "Tree of Thoughts",
+  beginnerQuestion: "Can AI back up and try another plan?",
+  whyToday: "A scheduling assistant can explore two possible meeting times before committing to one. Keeping alternatives lets it recover when a later constraint rules out its first choice.",
+  leadIn: "ReAct changes course after an observation. What if we could compare several possible moves before taking any of them?",
   title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
   authors:
     "Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan, Princeton and Google DeepMind",

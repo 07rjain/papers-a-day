@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 19,
   slug: "19-toolformer",
+  shortName: "Toolformer",
+  beginnerQuestion: "How can AI learn when to use a tool?",
+  whyToday: "A writing assistant can learn that a calculator helps with a price total but adds little to a greeting. Selecting useful tool calls can save time and reduce arithmetic mistakes.",
+  leadIn: "A written reminder can help an assistant retry a task. Could a model learn for itself which outside help is worth asking for?",
   title: "Toolformer: Language Models Can Teach Themselves to Use Tools",
   authors:
     "Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria Lomeli, Luke Zettlemoyer, Nicola Cancedda, Thomas Scialom, Meta AI, and Universitat Pompeu Fabra",

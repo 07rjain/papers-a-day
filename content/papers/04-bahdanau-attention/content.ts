@@ -5,6 +5,10 @@ const video = "/videos/04-bahdanau-attention";
 export const meta: PaperMeta = {
   number: 4,
   slug: "04-bahdanau-attention",
+  shortName: "Attention",
+  beginnerQuestion: "How does AI know what to focus on?",
+  whyToday: "When translating a long recipe, a system can look back at the ingredient that goes with a quantity. Attention gives it a fresh view of the relevant words at each step.",
+  leadIn: "Seq2Seq squeezed a whole sentence into one summary. A translator working on the last word might need a detail that got lost at the start.",
   title: "Neural Machine Translation by Jointly Learning to Align and Translate",
   authors: "Dzmitry Bahdanau, Kyunghyun Cho, Yoshua Bengio",
   year: 2014,

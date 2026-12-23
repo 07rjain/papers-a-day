@@ -5,6 +5,10 @@ const video = "/videos/34-dit";
 export const meta: PaperMeta = {
   number: 34,
   slug: "34-dit",
+  shortName: "Diffusion Transformer",
+  beginnerQuestion: "Can the technology behind chatbots also draw pictures?",
+  whyToday: "A generator can compare patches across a scene while removing noise. This lets researchers test how much image quality improves as they add computing power to a familiar design.",
+  leadIn: "Once a picture is compressed into a grid, we can divide it into patches like the Vision Transformer did. Could it clean them up too?",
   title: "Scalable Diffusion Models with Transformers",
   authors: "William Peebles and Saining Xie (ICCV 2023)",
   year: 2022,

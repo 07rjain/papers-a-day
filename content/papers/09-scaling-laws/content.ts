@@ -5,6 +5,10 @@ const video = "/videos/09-scaling-laws";
 export const meta = {
   number: 9,
   slug: "09-scaling-laws",
+  shortName: "Scaling Laws",
+  beginnerQuestion: "Does making AI bigger make it smarter?",
+  whyToday: "Teams run small training experiments to estimate what a larger run might achieve before spending the money. Better next-word predictions are measurable, though they do not guarantee better judgment.",
+  leadIn: "GPT-3 gained new abilities as it grew. Before building something even bigger, how much improvement can we reasonably expect?",
   title: "Scaling Laws for Neural Language Models",
   authors:
     "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",

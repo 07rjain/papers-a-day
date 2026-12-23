@@ -5,6 +5,10 @@ const video = "/videos/50-instructpix2pix";
 export const meta: PaperMeta = {
   number: 50,
   slug: "50-instructpix2pix",
+  shortName: "InstructPix2Pix",
+  beginnerQuestion: "Can AI edit a photo just by following a request?",
+  whyToday: "A request like “make it winter” can change an existing street scene without requiring you to outline every tree. Training on examples of edits teaches the model how an instruction changes a picture.",
+  leadIn: "A reference can guide a new picture. Editing asks for something more specific. Change this picture while keeping the rest recognizable.",
   title: "InstructPix2Pix: Learning to Follow Image Editing Instructions",
   authors: "Tim Brooks, Aleksander Holynski & Alexei A. Efros · UC Berkeley · CVPR",
   year: 2023,

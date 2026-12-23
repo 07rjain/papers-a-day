@@ -5,6 +5,10 @@ const video = "/videos/40-consistency-models";
 export const meta: PaperMeta = {
   number: 40,
   slug: "40-consistency-models",
+  shortName: "Consistency Models",
+  beginnerQuestion: "Can AI make a picture in one step?",
+  whyToday: "A one-step preview lets an artist try ideas quickly and spend extra steps only on the promising ones. The trade-off is how much detail survives the shortcut.",
+  leadIn: "Even a straighter route may need several steps. Could the model learn to point straight to the destination from anywhere along it?",
   title: "Consistency Models",
   authors: "Yang Song, Prafulla Dhariwal, Mark Chen, and Ilya Sutskever",
   year: 2023,

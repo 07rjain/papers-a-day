@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 11,
   slug: "11-chinchilla",
+  shortName: "Chinchilla",
+  beginnerQuestion: "How much reading does a bigger AI need?",
+  whyToday: "With a fixed training budget, a smaller model that sees more text can outperform a larger one. That smaller model can also cost less to run every time someone asks a question.",
+  leadIn: "InstructGPT showed how much the training goal matters. Even before teaching a model to follow instructions, teams have to divide their budget between model size and reading material.",
   title: "Training Compute-Optimal Large Language Models",
   authors: "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch et al., DeepMind",
   year: 2022,

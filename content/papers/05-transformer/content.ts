@@ -5,6 +5,10 @@ const video = "/videos/05-transformer";
 export const meta = {
   number: 5,
   slug: "05-transformer",
+  shortName: "Transformer",
+  beginnerQuestion: "What made modern ChatGPT possible?",
+  whyToday: "When you ask a chatbot to rewrite a paragraph, words far apart can affect one another. The Transformer made these connections practical to learn by processing many positions at once during training.",
+  leadIn: "Attention let a translator look back at the source. Could the words in the source also look at each other without waiting in line?",
   title: "Attention Is All You Need",
   authors:
     "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin",

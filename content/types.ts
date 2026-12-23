@@ -5,7 +5,13 @@ export type PaperMeta = {
   number: number;
   /** Route segment, for example `01-word2vec`. Must match the folder name. */
   slug: string;
+  /** Published title, kept for citations and source matching. */
   title: string;
+  shortName: string;
+  beginnerQuestion: `${string}?`;
+  whyToday: string;
+  /** Shown on the preceding page, immediately before this paper’s beginner question. */
+  leadIn: string;
   authors: string;
   year: number;
   /** Canonical link to the paper. */

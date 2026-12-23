@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 23,
   slug: "23-deepseek-r1",
+  shortName: "DeepSeek-R1",
+  beginnerQuestion: "Can rewards teach AI to solve harder problems?",
+  whyToday: "When a program has tests or a puzzle has a checkable answer, success can provide feedback for training. The hard part is making sure the check rewards what we really want.",
+  leadIn: "Mixtral changes which parts of a model work on a task. Another way to improve results is to change what earns a reward during training.",
   title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
   authors: "DeepSeek-AI, about 200 contributors listed in the paper's appendix",
   year: 2025,

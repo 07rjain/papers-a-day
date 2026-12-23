@@ -5,6 +5,10 @@ const video = "/videos/37-controlnet";
 export const meta: PaperMeta = {
   number: 37,
   slug: "37-controlnet",
+  shortName: "ControlNet",
+  beginnerQuestion: "Can a sketch tell AI where to draw things?",
+  whyToday: "An illustrator can keep a character’s pose or a room’s outline while trying different styles. A sketch supplies positions that would be tedious to describe in words.",
+  leadIn: "Faster previews give us more attempts. But even a hundred attempts might miss the exact pose we have in mind.",
   title: "Adding Conditional Control to Text-to-Image Diffusion Models",
   authors: "Lvmin Zhang, Anyi Rao, and Maneesh Agrawala",
   year: 2023,

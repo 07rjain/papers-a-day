@@ -5,6 +5,10 @@ const video = "/videos/43-dpm-solver";
 export const meta: PaperMeta = {
   number: 43,
   slug: "43-dpm-solver",
+  shortName: "DPM-Solver",
+  beginnerQuestion: "Can better math speed up an existing image generator?",
+  whyToday: "Changing the calculation that moves between noise levels can cut the number of expensive model calls. Users can get quicker results from a model they already have.",
+  leadIn: "EDM separates the model from the stepping method. How much work can the stepping method do on its own?",
   title: "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
   authors: "Cheng Lu, Yuhao Zhou, Fan Bao, Jianfei Chen, Chongxuan Li, and Jun Zhu",
   year: 2022,

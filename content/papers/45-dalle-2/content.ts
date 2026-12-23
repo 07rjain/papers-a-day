@@ -5,6 +5,10 @@ const video = "/videos/45-dalle-2";
 export const meta: PaperMeta = {
   number: 45,
   slug: "45-dalle-2",
+  shortName: "DALL·E 2",
+  beginnerQuestion: "Can AI plan a picture before drawing the details?",
+  whyToday: "One caption can describe many plausible scenes. Choosing a rough visual representation first helps explain how image tools can produce variations that share the same idea.",
+  leadIn: "Imagen feeds a description to a generator. What if we first turn that description into a plan in the same space as pictures?",
   title: "Hierarchical Text-Conditional Image Generation with CLIP Latents",
   authors: "Aditya Ramesh, Prafulla Dhariwal, Alex Nichol, Casey Chu & Mark Chen · OpenAI",
   year: 2022,

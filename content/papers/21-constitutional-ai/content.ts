@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 21,
   slug: "21-constitutional-ai",
+  shortName: "Constitutional AI",
+  beginnerQuestion: "Can written principles guide safer AI answers?",
+  whyToday: "A team can write down a principle such as protecting private information and ask a model to critique a draft against it. The choice of principles affects which answers get revised.",
+  leadIn: "Retrieval can supply accurate information. An assistant still has to decide whether sharing it would harm someone.",
   title: "Constitutional AI: Harmlessness from AI Feedback",
   authors:
     "Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, and colleagues through Jared Kaplan, Anthropic",

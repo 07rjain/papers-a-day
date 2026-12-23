@@ -5,6 +5,10 @@ const video = "/videos/29-speculative-decoding";
 export const meta: PaperMeta = {
   number: 29,
   slug: "29-speculative-decoding",
+  shortName: "Speculative Decoding",
+  beginnerQuestion: "Can a small AI help a bigger one write faster?",
+  whyToday: "A small model can draft several words while a larger one checks them together. When enough guesses are accepted, readers wait less without changing the larger model’s output probabilities.",
+  leadIn: "QLoRA saves memory while teaching a model. Once people start using it, the next cost is waiting for each new word.",
   title: "Fast Inference from Transformers via Speculative Decoding",
   authors: "Yaniv Leviathan, Matan Kalman, Yossi Matias (Google Research, ICML)",
   year: 2023,

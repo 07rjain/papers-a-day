@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 13,
   slug: "13-dpo",
+  shortName: "DPO",
+  beginnerQuestion: "Can AI learn directly from the answers people prefer?",
+  whyToday: "An editor can choose the clearer of two summaries. DPO turns those choices into training examples without first building a separate model to score every answer.",
+  leadIn: "LoRA reduces how much we have to change. We still need a signal that tells us which changes would make the answers better.",
   title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
   authors:
     "Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, Chelsea Finn, Stanford",

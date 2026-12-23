@@ -5,6 +5,10 @@ const video = "/videos/44-imagen";
 export const meta: PaperMeta = {
   number: 44,
   slug: "44-imagen",
+  shortName: "Imagen",
+  beginnerQuestion: "Does better reading help AI draw what you meant?",
+  whyToday: "In a request for a blue cube on a red chair, the words must attach the right color to each object. Imagen showed why improving the part that reads the prompt can improve the picture.",
+  leadIn: "Faster drawing cannot rescue a misunderstood request. The next challenge starts before the first image step.",
   title: "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
   authors: "Chitwan Saharia, William Chan, Saurabh Saxena, et al. · Google Research",
   year: 2022,

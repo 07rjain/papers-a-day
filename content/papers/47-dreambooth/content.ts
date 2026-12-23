@@ -5,6 +5,10 @@ const video = "/videos/47-dreambooth";
 export const meta: PaperMeta = {
   number: 47,
   slug: "47-dreambooth",
+  shortName: "DreamBooth",
+  beginnerQuestion: "How can AI draw your own dog in a new scene?",
+  whyToday: "A few photos can teach a generator which markings belong to a particular pet. The challenge is keeping those details while letting the pose, lighting and setting change.",
+  leadIn: "A description can fill a space with a dog. Getting your particular dog into the picture requires more than the word “dog.”",
   title: "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation",
   authors: "Nataniel Ruiz, Yuanzhen Li, Varun Jampani, Yael Pritch, Michael Rubinstein & Kfir Aberman · Google Research / Boston University · CVPR 2023",
   year: 2022,

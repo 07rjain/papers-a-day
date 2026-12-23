@@ -5,6 +5,10 @@ const video = "/videos/52-null-text-inversion";
 export const meta: PaperMeta = {
   number: 52,
   slug: "52-null-text-inversion",
+  shortName: "Null-text Inversion",
+  beginnerQuestion: "How can AI edit a real photo as if it had drawn it?",
+  whyToday: "A camera photo has no record of how a generator might have made it. Reconstructing that record lets an editor try several caption changes while keeping the original scene recognizable.",
+  leadIn: "Prompt-to-Prompt reuses information from the original drawing process. A photograph from your phone never went through that process.",
   title: "Null-text Inversion for Editing Real Images using Guided Diffusion Models",
   authors: "Ron Mokady, Amir Hertz, Kfir Aberman, Yael Pritch & Daniel Cohen-Or · Google Research / Tel Aviv University · CVPR 2023",
   year: 2022,

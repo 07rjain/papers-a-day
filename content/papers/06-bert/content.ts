@@ -5,6 +5,10 @@ const video = "/videos/06-bert";
 export const meta = {
   number: 6,
   slug: "06-bert",
+  shortName: "BERT",
+  beginnerQuestion: "Can AI understand a missing word?",
+  whyToday: "In “I deposited cash at the bank,” words on both sides help identify the kind of bank. That skill helps search systems distinguish similar queries with different meanings.",
+  leadIn: "The Transformer connects distant words. Hiding a word gives us a simple way to test whether those connections carry meaning.",
   title: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
   authors: "Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova",
   year: 2018,

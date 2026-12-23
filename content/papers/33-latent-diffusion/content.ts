@@ -5,6 +5,10 @@ const video = "/videos/33-latent-diffusion";
 export const meta: PaperMeta = {
   number: 33,
   slug: "33-latent-diffusion",
+  shortName: "Latent Diffusion",
+  beginnerQuestion: "Can AI draw faster by working on a smaller picture?",
+  whyToday: "Image tools can do most of their work on a compact representation and expand it into pixels only at the end. That saves computation but can cost fine detail.",
+  leadIn: "Removing noise from every pixel again and again gets expensive as the picture grows.",
   title: "High-Resolution Image Synthesis with Latent Diffusion Models",
   authors: "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Björn Ommer (CVPR 2022)",
   year: 2022,

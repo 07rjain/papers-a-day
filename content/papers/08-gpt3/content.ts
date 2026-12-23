@@ -5,6 +5,10 @@ const video = "/videos/08-gpt3";
 export const meta = {
   number: 8,
   slug: "08-gpt3",
+  shortName: "GPT-3",
+  beginnerQuestion: "Can AI learn from just a few examples?",
+  whyToday: "To sort customer messages, you can show a few examples paired with labels such as “refund” or “delivery.” The model can follow the pattern for a new message without a training run.",
+  leadIn: "GPT-2 continues text. If the text contains examples of a task, the natural continuation might be an answer to a new example.",
   title: "Language Models are Few-Shot Learners",
   authors: "Tom B. Brown et al., OpenAI",
   year: 2020,

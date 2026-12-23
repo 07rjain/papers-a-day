@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 7,
   slug: "07-gpt2",
+  shortName: "GPT-2",
+  beginnerQuestion: "How does AI write the next word?",
+  whyToday: "Autocomplete can extend a few words into a paragraph by repeatedly guessing what comes next. Each choice changes the context for the next guess, which helps explain how a small error can grow.",
+  leadIn: "BERT can use clues on both sides of a blank. When writing from scratch, the words on the right do not exist yet.",
   title: "Language Models are Unsupervised Multitask Learners",
   authors: "Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever, OpenAI",
   year: 2019,

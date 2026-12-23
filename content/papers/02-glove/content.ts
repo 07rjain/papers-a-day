@@ -5,6 +5,10 @@ const video = "/videos/02-glove";
 export const meta = {
   number: 2,
   slug: "02-glove",
+  shortName: "GloVe",
+  beginnerQuestion: "Can counting words reveal their meaning?",
+  whyToday: "A word like “water” tells you little about whether a passage describes ice or steam. Comparing how often other words appear nearby helps reveal which clues actually distinguish the two.",
+  leadIn: "Word2Vec learns from one neighborhood at a time. What patterns appear if we count all those neighborhoods first?",
   title: "GloVe: Global Vectors for Word Representation",
   authors: "Jeffrey Pennington, Richard Socher, Christopher D. Manning",
   year: 2014,

@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta: PaperMeta = {
   number: 25,
   slug: "25-flashattention",
+  shortName: "FlashAttention",
+  beginnerQuestion: "How can AI read long conversations faster?",
+  whyToday: "Long chats create a lot of temporary data as words are compared. Processing comparisons in small blocks lets the chip move less data while computing the same attention result.",
+  leadIn: "A chat assistant needs to remember earlier messages. The more history we include, the more work it takes to compare all those words.",
   title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
   authors: "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher Ré",
   year: 2022,

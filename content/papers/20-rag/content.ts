@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 20,
   slug: "20-rag",
+  shortName: "RAG",
+  beginnerQuestion: "How can AI answer from documents it has never seen?",
+  whyToday: "A support assistant can retrieve the current return policy before answering. Updating the document can change tomorrow’s answer, and a reader can check the source.",
+  leadIn: "Toolformer learns when to ask for help. One especially useful tool is a search through documents too new or too private to be in the model’s training data.",
   title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
   authors:
     "Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, Douwe Kiela, Facebook AI Research, University College London, and New York University",

@@ -5,6 +5,10 @@ const video = "/videos/41-score-sde";
 export const meta: PaperMeta = {
   number: 41,
   slug: "41-score-sde",
+  shortName: "Score SDEs",
+  beginnerQuestion: "How does AI know which way to move through noise?",
+  whyToday: "Learning which changes make a noisy image more likely helps explain how several image generators work. The same information can also help restore missing parts of a photograph.",
+  leadIn: "A shortcut needs a destination. To understand how the longer route gets there, look at the clues available at each noise level.",
   title: "Score-Based Generative Modeling through Stochastic Differential Equations",
   authors: "Yang Song, Jascha Sohl-Dickstein, Diederik P. Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole",
   year: 2021,

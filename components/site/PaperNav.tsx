@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { PaperMeta } from "@/content/types";
-import { padNumber } from "@/content/format";
+import { padNumber, readingTitle } from "@/content/format";
 
 export function PaperNav({
   prev,
@@ -16,7 +16,7 @@ export function PaperNav({
         <Link className="prev" href={`/papers/${prev.slug}`}>
           <span className="label">Previous</span>
           <span className="dest">
-            {padNumber(prev.number)} {prev.title}
+            {padNumber(prev.number)} {readingTitle(prev)}
           </span>
         </Link>
       ) : (
@@ -29,7 +29,7 @@ export function PaperNav({
         <Link className="next" href={`/papers/${next.slug}`}>
           <span className="label">Next</span>
           <span className="dest">
-            {padNumber(next.number)} {next.title}
+            {padNumber(next.number)} {readingTitle(next)}
           </span>
         </Link>
       ) : (

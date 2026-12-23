@@ -5,6 +5,10 @@ const video = "/videos/30-vit";
 export const meta: PaperMeta = {
   number: 30,
   slug: "30-vit",
+  shortName: "Vision Transformer",
+  beginnerQuestion: "Can AI read a picture like a sentence?",
+  whyToday: "An image classifier can break a photograph into small tiles and compare distant parts, such as a bird’s beak and tail. This lets a design built for text recognize objects too.",
+  leadIn: "A text model works with a sequence of small pieces. A picture has no words, but cutting it into patches gives us a sequence to work with.",
   title: "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
   authors: "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, Neil Houlsby (Google Research, ICLR 2021)",
   year: 2020,

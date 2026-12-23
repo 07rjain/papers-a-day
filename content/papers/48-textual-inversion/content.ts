@@ -5,6 +5,10 @@ const video = "/videos/48-textual-inversion";
 export const meta: PaperMeta = {
   number: 48,
   slug: "48-textual-inversion",
+  shortName: "Textual Inversion",
+  beginnerQuestion: "Can a new word teach AI what an object looks like?",
+  whyToday: "A creator can save a small learned word representation for a recurring style and reuse it in prompts with a compatible model. The generator itself stays unchanged.",
+  leadIn: "DreamBooth changes the generator to remember a subject. Could we store the new idea in a single word instead?",
   title: "An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion",
   authors: "Rinon Gal, Yuval Alaluf, Yuval Atzmon, Or Patashnik, Amit H. Bermano, Gal Chechik & Daniel Cohen-Or · Tel Aviv University / NVIDIA · ICLR 2023",
   year: 2022,

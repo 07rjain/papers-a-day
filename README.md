@@ -52,7 +52,7 @@ Previous and next follow the sent date, oldest to newest. Unknown slugs 404.
 
 ## Adding a new paper
 
-A paper is one folder of content plus one registration line in each of two files.
+Each paper has its own folder, a reading guide and a place in the prerequisite graph.
 
 1. Pick a slug, zero-padded number plus a short name, for example `06-bert`. The URL will be `/papers/06-bert`.
 
@@ -62,7 +62,10 @@ A paper is one folder of content plus one registration line in each of two files
    - `slug` — same string as the folder name
    - `title`, `authors`, `year`, `url` — the paper itself. `url` is where the title links
    - `sent` — `YYYY-MM-DD`. The homepage and the previous/next links follow this date, oldest first
-   - `hook` — one line for the homepage
+   - `shortName` and `beginnerQuestion` — together these produce “Word2Vec - How can computers understand words?” Keep the full publication title in `title`.
+   - `whyToday` — a concrete use or limitation that matters to a reader today
+   - `leadIn` — connect the previous day’s problem to this question. The previous page shows it automatically. Check the following entry too if you insert a paper in the middle.
+   - `hook` — short summary for metadata and the video introduction
    - `explanation` — an array of paragraphs. Each paragraph is an array of strings and `{ text, href }` links
    - `question` — the question for today
    - `answer` — the answer key, hidden until "Check your answer" is opened
@@ -71,14 +74,16 @@ A paper is one folder of content plus one registration line in each of two files
 
    Keep any made-up numbers labelled as toy or example data in the visible caption, the same way the current pages do.
 
-4. Register it in two places, using the same slug:
+4. Register it in three places, using the same slug:
 
    - `content/catalog.ts` — import `meta` and append it to the `papers` array.
    - `content/interactives.tsx` — add `"06-bert": dynamic(() => import("@/content/papers/06-bert/interactive"))`.
 
-5. Check it with `npm run dev` at `/papers/06-bert`, then `npm run build`.
+   - `content/graph.ts` — add a short map title, cluster and direct prerequisites as documented in AGENTS.md.
 
-No other files need to change. The homepage, prev/next links, and static paths are generated from the catalog. A “builds on” line for the homepage timeline is optional: add the slug to `pathLinks` in `content/study.ts`. The paper still appears if that line is missing.
+5. Define unfamiliar terms in `content/study.ts`. The page automatically marks matching terms. Check the new page and the previous page with `npm run dev`, then run `npm test`, `npm run lint` and `npm run build`.
+
+The homepage, prev/next links, and static paths are generated from the catalog. A “builds on” line for the homepage timeline is optional: add the slug to `pathLinks` in `content/study.ts`. The paper still appears if that line is missing.
 
 ## Theme
 

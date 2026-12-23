@@ -5,6 +5,10 @@ const video = "/videos/49-ip-adapter";
 export const meta: PaperMeta = {
   number: 49,
   slug: "49-ip-adapter",
+  shortName: "IP-Adapter",
+  beginnerQuestion: "Can you show AI a reference picture instead of describing it?",
+  whyToday: "A designer can supply a reference for the look of a product and use words to describe a new scene. Adjusting the image influence helps balance resemblance against creative freedom.",
+  leadIn: "Learning a new word for each subject takes time. A reference image already contains visual clues that a generator could read directly.",
   title: "IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models",
   authors: "Hu Ye, Jun Zhang, Sibo Liu, Xiao Han & Wei Yang · Tencent AI Lab",
   year: 2023,

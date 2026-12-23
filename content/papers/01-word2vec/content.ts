@@ -5,6 +5,10 @@ const video = "/videos/01-word2vec";
 export const meta: PaperMeta = {
   number: 1,
   slug: "01-word2vec",
+  shortName: "Word2Vec",
+  beginnerQuestion: "How can computers understand words?",
+  whyToday: "A search for “puppy food” can turn up a guide to feeding dogs. Word2Vec showed how to put related words near each other on a map of numbers, an idea that still helps search engines match different wording.",
+  leadIn: "You placed words on a map by hand. A computer needs a way to find those positions from text.",
   title: "Efficient Estimation of Word Representations in Vector Space",
   authors: "Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean",
   year: 2013,

@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta: PaperMeta = {
   number: 28,
   slug: "28-qlora",
+  shortName: "QLoRA",
+  beginnerQuestion: "Can a large AI learn new skills on one graphics card?",
+  whyToday: "Storing the base model with fewer bits leaves room to train small additions. This puts some customization projects within reach of teams with limited hardware.",
+  leadIn: "A prompt can steer one reply. For a recurring task, you might want a lasting change that fits on the hardware you have.",
   title: "QLoRA: Efficient Finetuning of Quantized LLMs",
   authors: "Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer",
   year: 2023,

@@ -9,6 +9,10 @@ const video = {
 export const meta: PaperMeta = {
   number: 24,
   slug: "24-llama-2",
+  shortName: "Llama 2",
+  beginnerQuestion: "What turns a text predictor into a chat assistant?",
+  whyToday: "A helpful assistant should answer ordinary questions and decline dangerous requests without turning down harmless ones. Llama 2 shows how teams can evaluate those goals separately.",
+  leadIn: "An equation has a checkable answer. In conversation, people may disagree about what counts as helpful or safe.",
   title: "Llama 2: Open Foundation and Fine-Tuned Chat Models",
   authors: "Touvron et al., Meta AI",
   year: 2023,

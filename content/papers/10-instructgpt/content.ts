@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 10,
   slug: "10-instructgpt",
+  shortName: "InstructGPT",
+  beginnerQuestion: "How do we teach AI to follow instructions?",
+  whyToday: "A request for three bullet points should produce a short list. Showing people alternative answers and training on their preferences helps assistants learn what a useful response looks like.",
+  leadIn: "Scaling can improve predictions while leaving a model perfectly happy to continue your question instead of answering it.",
   title: "Training language models to follow instructions with human feedback",
   authors:
     "Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin et al., OpenAI",

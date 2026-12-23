@@ -5,6 +5,10 @@ const video = "/videos/39-rectified-flow";
 export const meta: PaperMeta = {
   number: 39,
   slug: "39-rectified-flow",
+  shortName: "Rectified Flow",
+  beginnerQuestion: "Would a straighter route make image generation faster?",
+  whyToday: "A curved route needs frequent steering corrections. Teaching a generator straighter routes can let it take larger steps, useful when a user is waiting for a preview.",
+  leadIn: "Flow matching teaches a direction at each point. Following those directions can still produce a winding path.",
   title: "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
   authors: "Xingchao Liu, Chengyue Gong, and Qiang Liu",
   year: 2022,

@@ -5,6 +5,10 @@ const video = "/videos/38-flow-matching";
 export const meta: PaperMeta = {
   number: 38,
   slug: "38-flow-matching",
+  shortName: "Flow Matching",
+  beginnerQuestion: "Can AI learn a route from noise to a picture?",
+  whyToday: "A generator can learn which way to move at each point between static and a picture. This gives designers a choice of routes that can affect how quickly images appear.",
+  leadIn: "ControlNet guides the layout of a picture. Zooming out, we can also change the entire route the generator takes to reach it.",
   title: "Flow Matching for Generative Modeling",
   authors: "Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le",
   year: 2023,

@@ -5,6 +5,10 @@ const video = "/videos/51-prompt-to-prompt";
 export const meta: PaperMeta = {
   number: 51,
   slug: "51-prompt-to-prompt",
+  shortName: "Prompt-to-Prompt",
+  beginnerQuestion: "How can changing one word leave the rest of a picture alone?",
+  whyToday: "An artist can swap a bicycle for a scooter while trying to keep the street layout. Reusing the links between words and image regions helps preserve the composition across versions.",
+  leadIn: "An editing instruction can accidentally rearrange the scene. When we generated the original, we can reuse records of where the model placed each word.",
   title: "Prompt-to-Prompt Image Editing with Cross Attention Control",
   authors: "Amir Hertz, Ron Mokady, Jay Tenenbaum, Kfir Aberman, Yael Pritch & Daniel Cohen-Or · Google Research / Tel Aviv University · ICLR 2023",
   year: 2022,

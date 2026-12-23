@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta: PaperMeta = {
   number: 26,
   slug: "26-mamba",
+  shortName: "Mamba",
+  beginnerQuestion: "Can AI follow a long story with a running memory?",
+  whyToday: "For a stream of text or audio, a model can keep updating a compact memory as new information arrives. This offers a way to handle long streams without storing every past comparison.",
+  leadIn: "FlashAttention makes comparisons cheaper, but still compares every pair. Could we keep a running summary instead?",
   title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
   authors: "Albert Gu and Tri Dao",
   year: 2023,

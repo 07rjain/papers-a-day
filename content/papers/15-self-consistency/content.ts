@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta = {
   number: 15,
   slug: "15-self-consistency",
+  shortName: "Self-Consistency",
+  beginnerQuestion: "Can several attempts beat one confident answer?",
+  whyToday: "For a question with one numerical answer, you can compare several independent attempts and take a vote. This can filter out a stray arithmetic slip, though repeated mistakes can still win.",
+  leadIn: "One worked solution can go wrong at the first step. Other routes to the same answer give us a way to check it.",
   title: "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
   authors:
     "Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed H. Chi, Sharan Narang, Aakanksha Chowdhery, Denny Zhou, Google Research",

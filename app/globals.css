@@ -602,13 +602,67 @@ main { padding-bottom: 2.5rem; }
   font-size: clamp(1.85rem, 4.2vw, 2.55rem);
 }
 
-.paper h1 a {
-  color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
+.source-title { margin: .7rem 0 .4rem; line-height: 1.45; }
+.source-title a { text-underline-offset: .18em; }
+.reading-note {
+  margin: 1.5rem 0 1rem;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--text-accent);
+  line-height: 1.6;
+  max-width: 42rem;
 }
-
-.paper h1 a:hover { color: var(--link); }
+.reading-note h2 {
+  font: 520 1.5rem/1.2 var(--font-display), Georgia, serif;
+  margin: 0 0 .45rem;
+}
+.reading-note p { margin: 0 0 .5rem; }
+.definition-hint { font-size: .9rem; color: var(--text-secondary); }
+.term-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--text-accent);
+  text-underline-offset: .22em;
+  cursor: help;
+  vertical-align: baseline;
+  max-width: 100%;
+  white-space: normal;
+}
+.term-trigger:hover, .term-trigger:focus-visible { color: var(--text-accent); }
+.term-definition {
+  width: min(21rem, 90vw);
+  padding: 1rem;
+  font: 400 1rem/1.55 var(--font-sans), sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: .65rem;
+  box-shadow: 0 .4rem 1.4rem #0002;
+  text-align: left;
+}
+.term-definition strong { display: block; padding-right: 2rem; margin-bottom: .35rem; }
+.term-definition button {
+  position: absolute;
+  top: .25rem;
+  right: .25rem;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font-size: 1.4rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+@supports (position-area: bottom) {
+  .term-definition {
+    position-area: bottom;
+    position-try-fallbacks: flip-block, bottom span-right, bottom span-left, top span-right, top span-left;
+    margin: .5rem auto;
+  }
+}
 
 .byline { margin: 0 0 1.1rem; }
 

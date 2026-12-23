@@ -5,6 +5,10 @@ const video = "/videos/46-glide";
 export const meta: PaperMeta = {
   number: 46,
   slug: "46-glide",
+  shortName: "GLIDE",
+  beginnerQuestion: "Can AI fill a missing part of a photo from a description?",
+  whyToday: "An editor can select an area and describe a replacement, such as flowers in an empty vase. The rest of the picture provides clues about the lighting and surroundings.",
+  leadIn: "Generating a variation can change the entire picture. Sometimes we want to replace just one part.",
   title: "GLIDE: Towards Photorealistic Image Generation and Editing with Text-Guided Diffusion Models",
   authors: "Alex Nichol, Prafulla Dhariwal, Aditya Ramesh, Pranav Shyam, Pamela Mishkin, Bob McGrew, Ilya Sutskever & Mark Chen · OpenAI",
   year: 2021,

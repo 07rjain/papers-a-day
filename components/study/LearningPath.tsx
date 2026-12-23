@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { learningOrder } from "@/content/catalog";
-import { padNumber } from "@/content/format";
+import { padNumber, readingTitle } from "@/content/format";
 import { pathLinks } from "@/content/study";
 import { usePaperProgress, type PaperProgress } from "@/components/study/progress";
 
@@ -43,11 +43,12 @@ export function LearningPath() {
             <Link className="paper-row" href={`/papers/${paper.slug}`}>
               <span className="num">{padNumber(paper.number)}</span>
               <span className="row-body">
-                <span className="row-title">{paper.title}</span>
+                <span className="row-title">{readingTitle(paper)}</span>
+                <span className="row-meta">{paper.title}</span>
                 <span className="row-meta">
                   {paper.authors} — {paper.year}
                 </span>
-                <span className="row-hook">{paper.hook}</span>
+                <span className="row-hook">{paper.whyToday}</span>
                 <span className="builds-on">
                   {note?.buildsOn ? (
                     <>

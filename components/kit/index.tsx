@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { DefinedText } from "@/components/site/DefinedText";
 import { useThemeKind } from "@/components/theme-mode";
 import { themeFor, type GrokTheme } from "@/components/kit/theme";
 
@@ -127,7 +128,7 @@ export function Section({
 }
 
 export function Text({ children }: { children?: ReactNode }) {
-  return <p className="k-text">{children}</p>;
+  return <p className="k-text">{typeof children === "string" ? <DefinedText text={children} /> : children}</p>;
 }
 
 export function Callout({

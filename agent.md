@@ -17,15 +17,7 @@ Day 0 is an optional introduction at `/foundations`. It lives outside the paper 
 - `components/study/progress.tsx` stores read status and aggregate quiz results in browser localStorage under `pad-progress-v1`. Day 0 uses the key `foundations`. QuizSync marks a lesson read after every question has an answer. Individual choices and demo state reset on reload.
 - Add papers using the README recipe. Register metadata in `content/catalog.ts` and demos in `content/interactives.tsx`. Add graph entries per AGENTS.md. Ordering uses sent date then paper number. Shared paper widgets live in `components/kit`. Add key ideas, connections and glossary entries to `content/study.ts`.
 
-## Day 0 baseline
-
-Added optional Day 0, five experiments, five review questions, glossary foundations and navigation into Word2Vec. Keep this guide current for the next agent.
-
-Verification for Day 0 passed. The production build generated 29 static pages. Chromium checks at 360px and 1280px covered all five demos, quiz scoring, persistence after reload, the homepage and round-trip Word2Vec navigation. The mobile check toggled the theme.
-
-For a local Day 0 preview, run `npm start -- -p 3182` after building and open `/foundations` in the thread browser panel. Rebuild after edits or use the development server for live changes.
-
-## Latest request — Day 0 video lessons
+## Day 0 video lessons
 
 Each lesson now opens with an original animated explainer and offers an optional external YouTube link after the experiment. Keep these links optional. They open in a new tab and the page loads no third-party player. The lesson tuples in `app/foundations/Lessons.tsx` set durations, creators and video IDs. Their order maps to numbered local MP4, JPG and English VTT files under `public/videos/foundations`. Keep all three files together when reordering. The five clips total about nine minutes and assets occupy 6.5 MB. No render tools are needed to run the site.
 
@@ -38,6 +30,18 @@ python3 scripts/foundations/render.py /tmp/day0
 
 Check new durations against the lesson tuples and review captions, diagrams and sound. Run the production build and restart the preview after changes. Build passed and Chromium at 360px and 1280px verified playback, captions, seeking, one active player, demos, quiz persistence and navigation. YouTube titles and creators were checked via oEmbed. External playback can vary by location.
 
-## Main branch integration
+## Beginner reading path
 
-Integrated Day 0 with the 52-paper catalog at cbb8dd1. Keep the existing AGENTS.md rules for daily-paper isolation and graph coverage. Day 0 stays outside the graph. Production build, lint, 57 tests and the mobile and desktop Day 0 playback and quiz checks passed on the combined tree.
+The first 52 papers now have distinct reader questions, present-day examples and transitions. Follow the beginner reading path rules in AGENTS.md for every addition. Keep published titles, URLs, slugs, graph node labels and progress keys stable. The homepage, document title, page heading and reader navigation use `readingTitle` in `content/format.ts` to show the short name, a hyphen and the question. The original paper title is linked below the heading.
+
+The current page reads the next paper’s `leadIn` through `paperNeighbors`. The last page omits this section until another paper appears. Day 0 reads the first entry in `learningOrder`. The prerequisite graph is independent of this narrative ordering.
+
+The glossary in `content/study.ts` powers `content/definitions.ts`. Prefer whole phrases, add aliases or irregular plurals as needed, and exclude context-specific meanings from automatic matching. `components/site/DefinedText.tsx` uses native popovers. Related paragraphs share a first-mention group. Keep links and interactive controls intact. The shared Text widget annotates plain string children only. Coverage checks live in `tests/reading-path.test.ts`.
+
+Last local verification covered the beginner path. All 59 tests, lint and the production build passed. Checked 52 rendered headings, relevance sections and inline definitions, 51 next-day links and the final page boundary. Keyboard popovers passed at 360px and 1280px on days 1, 5, 12, 35 and 52.
+
+## Production releases
+
+Vercel builds the production site from GitHub `07rjain/papers-a-day` on `main`. The public site is [paper-a-day.subdomain.wtf](https://paper-a-day.subdomain.wtf/). The older plural hostname redirects there. For local checks, run `npm run build` and then `npm start -- -p 3182`. Rebuild after edits or use `npm run dev` for live changes.
+
+For an authorized release, fetch `origin/main`, reconcile any incoming papers, run `npm test`, `npm run lint`, `npm run build` and `git diff --check`. Push the reviewed commit to main and check the Vercel deployment for that commit. Verify the public homepage, Day 0, the first paper and the last two papers. Confirm that each transition leads to the correct next page and that the newest paper has no outgoing transition. Use public page HTML for release checks and keep community endpoints and the database out of the daily-paper workflow.

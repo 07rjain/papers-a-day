@@ -5,6 +5,10 @@ const video = "/videos/31-clip";
 export const meta: PaperMeta = {
   number: 31,
   slug: "31-clip",
+  shortName: "CLIP",
+  beginnerQuestion: "How can AI match a picture to a description?",
+  whyToday: "Searching a photo collection for “a dog in snow” can work even if nobody typed those tags. CLIP learns to place matching descriptions and pictures close together.",
+  leadIn: "A picture classifier can choose from familiar labels. What if the user describes something the label list never included?",
   title: "Learning Transferable Visual Models From Natural Language Supervision",
   authors: "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, Ilya Sutskever (OpenAI, ICML 2021)",
   year: 2021,

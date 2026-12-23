@@ -3,6 +3,10 @@ import type { PaperMeta } from "@/content/types";
 export const meta: PaperMeta = {
   number: 27,
   slug: "27-zero-shot-cot",
+  shortName: "Zero-Shot CoT",
+  beginnerQuestion: "Can a simple instruction help AI reason step by step?",
+  whyToday: "A short request to work through a problem can change how some models approach it. It is an inexpensive experiment to try before collecting a library of worked examples.",
+  leadIn: "Mamba changes the machinery inside a model. Most people using a chatbot can only change the words they send it.",
   title: "Large Language Models are Zero-Shot Reasoners",
   authors: "Takeshi Kojima, Shixiang Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke Iwasawa",
   year: 2022,

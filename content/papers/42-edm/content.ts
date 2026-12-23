@@ -5,6 +5,10 @@ const video = "/videos/42-edm";
 export const meta: PaperMeta = {
   number: 42,
   slug: "42-edm",
+  shortName: "EDM",
+  beginnerQuestion: "Which choices make a noisy picture clearer?",
+  whyToday: "A team can test how it removes noise separately from how it chooses each step. That makes it easier to find a quality improvement without rebuilding every part of the generator.",
+  leadIn: "Knowing which way to move leaves design choices open, including which noise levels deserve the most practice.",
   title: "Elucidating the Design Space of Diffusion-Based Generative Models",
   authors: "Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine",
   year: 2022,

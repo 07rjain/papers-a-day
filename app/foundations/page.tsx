@@ -1,3 +1,5 @@
+import { learningOrder } from "@/content/catalog";
+import { readingTitle } from "@/content/format";
 import Link from "next/link";
 import { StudyStatus } from "@/components/study/progress";
 import { Lessons } from "./Lessons";
@@ -8,6 +10,7 @@ export const metadata = {
 };
 
 export default function Foundations() {
+  const [first] = learningOrder();
   return (
     <article className="paper">
       <p className="kicker"><Link href="/">All papers</Link> · Day 0</p>
@@ -18,11 +21,12 @@ export default function Foundations() {
       </p>
       <Lessons />
       <StudyStatus slug="foundations" />
+      <p>{first.leadIn}</p>
       <nav className="paper-nav" aria-label="Reading path">
         <Link href="/glossary">Review the glossary</Link>
-        <Link className="next" href="/papers/01-word2vec">
-          <span className="label">Day 1 · Word2Vec</span>
-          <span className="dest">How can a computer learn its own word map?</span>
+        <Link className="next" href={`/papers/${first.slug}`}>
+          <span className="label">Day {first.number}</span>
+          <span className="dest">{readingTitle(first)}</span>
         </Link>
       </nav>
     </article>
