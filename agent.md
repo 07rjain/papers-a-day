@@ -32,7 +32,7 @@ Check new durations against the lesson tuples and review captions, diagrams and 
 
 ## Beginner reading path
 
-The first 52 papers now have distinct reader questions, present-day examples and transitions. Follow the beginner reading path rules in AGENTS.md for every addition. Keep published titles, URLs, slugs, graph node labels and progress keys stable. The homepage, document title, page heading and reader navigation use `readingTitle` in `content/format.ts` to show the short name, a hyphen and the question. The original paper title is linked below the heading.
+The first 53 papers now have distinct reader questions, present-day examples and transitions. Follow the beginner reading path rules in AGENTS.md for every addition. Keep published titles, URLs, slugs, graph node labels and progress keys stable. The homepage, document title, page heading and reader navigation use `readingTitle` in `content/format.ts` to show the short name, a hyphen and the question. The original paper title is linked below the heading.
 
 The current page reads the next paper’s `leadIn` through `paperNeighbors`. The last page omits this section until another paper appears. Day 0 reads the first entry in `learningOrder`. The prerequisite graph is independent of this narrative ordering.
 
@@ -44,4 +44,22 @@ Last local verification covered the beginner path. All 59 tests, lint and the pr
 
 Vercel builds the production site from GitHub `07rjain/papers-a-day` on `main`. The public site is [paper-a-day.subdomain.wtf](https://paper-a-day.subdomain.wtf/). The older plural hostname redirects there. For local checks, run `npm run build` and then `npm start -- -p 3182`. Rebuild after edits or use `npm run dev` for live changes.
 
-For an authorized release, fetch `origin/main`, reconcile any incoming papers, run `npm test`, `npm run lint`, `npm run build` and `git diff --check`. Push the reviewed commit to main and check the Vercel deployment for that commit. Verify the public homepage, Day 0, the first paper and the last two papers. Confirm that each transition leads to the correct next page and that the newest paper has no outgoing transition. Use public page HTML for release checks and keep community endpoints and the database out of the daily-paper workflow.
+For an authorized release, fetch `origin/main`, reconcile any incoming papers, run `npm test`, `npm run lint`, `npm run build` and `git diff --check`. Merge the reviewed PR to main and check the Vercel deployment for the merge commit. Verify the public homepage, Day 0, the first paper and the last two papers. Confirm that each transition leads to the correct next page and that the newest paper has no outgoing transition. Use public page HTML for release checks and keep community endpoints and the database out of the daily-paper workflow.
+
+## Day 53 video and study page
+
+SDEdit reuses the shared native player, trajectory canvas, catalog, graph, progress tracker and quiz. The two 3D playgrounds use scripted geometry, while the dataset selector displays published Table 2 values. The prerequisite is Score SDE. Day 52 supplies the narrative lead-in.
+
+The Manim CE scene and Piper narration sources live in `scripts/sdedit`. Use Manim CE and piper-tts with the Lessac medium model listed above, then mux the render with `voice.wav` using ffmpeg. Keep the burned-in captions and VTT based on the same cues. Keep the MP4, poster and VTT together under `public/videos/53-sdedit`.
+
+```sh
+python scripts/sdedit/voice.py /path/to/en_US-lessac-medium.onnx /tmp/sdedit
+SDEDIT_WORK=/tmp/sdedit manim -qh --fps 24 --media_dir /tmp/sdedit/media scripts/sdedit/render.py SDEdit
+render=/tmp/sdedit/media/videos/render/1080p24/SDEdit.mp4
+out=public/videos/53-sdedit
+ffmpeg -i "$render" -i /tmp/sdedit/voice.wav -c:v copy -c:a aac -b:a 96k -af apad -shortest -movflags +faststart "$out/explainer.mp4"
+ffmpeg -ss 1 -i "$render" -vf "drawbox=x=95:y=936:w=1730:h=125:color=black:t=fill" -frames:v 1 -q:v 3 "$out/poster.jpg"
+cp /tmp/sdedit/captions.vtt "$out/captions.vtt"
+```
+
+Local release verification passed all 59 tests, lint and build. The built homepage has 53 unique paper links. Mobile Chromium verified the Day 52 transition, definitions, both toy scenes, the dataset selector, quiz progress, captions and video playback. FFprobe reports 1920×1080 with AAC narration and a duration of 125.33 seconds.

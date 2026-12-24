@@ -261,6 +261,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "53-sdedit": [
+    "Start from a guide image and add Gaussian noise at the chosen starting time t₀.",
+    "Run the pretrained reverse SDE from t₀ to zero to synthesize the edit.",
+    "More starting noise generally improves realism but reduces faithfulness to the guide.",
+    "Human preferences, dataset-level KID and pixel distance answer different questions about the output.",
+  ],
   "52-null-text-inversion": [
     "Save every DDIM inversion latent at guidance 1 and start reconstruction from the noisiest one.",
     "At guidance 7.5, fit the unconditional embedding to minimize the next-step latent error against the pivot.",
@@ -364,12 +370,19 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "53-sdedit", buildsOn: "Score SDE’s reverse diffusion (#41), started from a noised guide at an intermediate time." },
   { slug: "52-null-text-inversion", buildsOn: "Prompt-to-Prompt’s attention editing (#51), DDIM inversion (#36), classifier-free guidance (#35), and Stable Diffusion’s latent space (#33)." },
   { slug: "51-prompt-to-prompt", buildsOn: "Imagen’s denoiser (#44), latent diffusion (#33), classifier-free guidance (#35), and DDIM inversion (#36). InstructPix2Pix (#50) used a variant to generate training pairs." },
   { slug: "50-instructpix2pix", buildsOn: "GPT-3’s text generation (#08), CLIP’s similarity measures (#31), latent denoising (#33), and classifier-free guidance (#35)" },
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "guide-image", term: "Guide image", definition: "The picture supplied to steer an edit or generation, such as a rough drawing, a painted-over photo or a collage." },
+  { id: "reverse-sde", term: "Reverse SDE", definition: "A rule for stepping backward through noise levels, combining a learned direction with a random update." },
+  { id: "faithfulness", term: "Faithfulness", definition: "How much an output keeps from its guide, such as where objects are placed or what colors they have." },
+  { id: "kernel-inception-distance", term: "Kernel Inception Distance", definition: "KID measures how different two groups of images are using features from an image-recognition network. Lower values mean the groups are closer on this measure." },
+  { id: "squared-pixel-distance", term: "Squared pixel distance", definition: "Subtract the images at each pixel and color channel, square the differences and add them up. A smaller sum means the pixels are closer." },
+
   { id: "prompt-to-prompt", term: "Prompt-to-Prompt", definition: "A way to edit a generated picture by changing some words and reusing information about where the original words affected the image." },
   { id: "vector-space", term: "Vector space", definition: "A map where a list of numbers gives each item a position. Comparing positions can tell us how closely related two items are." },
   { id: "word-vector", term: "Word vector", definition: "A list of numbers that represents a word. Words used in similar ways often get similar lists." },

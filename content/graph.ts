@@ -183,6 +183,9 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "53-sdedit": { title: "SDEdit", cluster: "vision", buildsOn: [
+    { slug: "41-score-sde", reason: "SDEdit starts the score-based reverse diffusion process from a noised guide at an intermediate time." },
+  ] },
   "52-null-text-inversion": { title: "Null-text Inversion", cluster: "vision", buildsOn: [
     { slug: "51-prompt-to-prompt", reason: "The reconstructed source run supplies the attention maps for prompt-based editing." },
     { slug: "36-ddim", reason: "DDIM inversion supplies the starting noise and intermediate pivot targets." },
