@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.466
+Imagine drawing a bedroom with a few blocks of
+color.
+
+00:00:03.466 --> 00:00:07.616
+The bed is in the right place, but the sketch
+has no fabric or lighting.
+
+00:00:07.616 --> 00:00:11.175
+Could a model invent those details while keeping
+the layout?
+
+00:00:11.175 --> 00:00:15.116
+SDEdit begins with the sketch and deliberately
+makes it noisier.
+
+00:00:15.116 --> 00:00:16.632
+The drawing is the guide.
+
+00:00:16.632 --> 00:00:22.431
+It can also be a photo painted over with new
+strokes, or a collage with visible seams.
+
+00:00:22.431 --> 00:00:26.105
+SDEdit chooses a starting time, t₀.
+
+00:00:26.105 --> 00:00:29.559
+For the noise schedule shown here, it adds a
+random
+
+00:00:29.559 --> 00:00:32.746
+Gaussian pattern scaled to the noise level at
+that time.
+
+00:00:32.746 --> 00:00:36.804
+Then it runs a pretrained diffusion model
+backwards from there.
+
+00:00:36.804 --> 00:00:42.197
+The model repeatedly steers the noisy image
+toward patterns it learned from real images.
+
+00:00:42.197 --> 00:00:45.175
+The reverse process also uses randomness.
+
+00:00:45.175 --> 00:00:50.661
+The same guide can lead to different textures or
+details, without training a model for that
+guide.
+
+00:00:50.661 --> 00:00:54.184
+At low t₀, the rough edges are still easy to
+see.
+
+00:00:54.184 --> 00:00:58.660
+The output tends to keep more from the guide,
+including some of its flaws.
+
+00:00:58.660 --> 00:01:02.741
+At higher t₀, the drawing gives the model fewer
+clues.
+
+00:01:02.741 --> 00:01:05.557
+It has more room to build a realistic room,
+
+00:01:05.557 --> 00:01:08.442
+but it might move the bed or change its color.
+
+00:01:08.442 --> 00:01:13.567
+In the paper's bedroom and church experiments,
+increasing the noise generally improved
+
+00:01:13.567 --> 00:01:18.066
+realism while moving the output farther from the
+guide in pixel distance.
+
+00:01:18.066 --> 00:01:24.411
+In pairwise comparisons of human drawn bedroom
+sketches, workers picked SDEdit over Style
+
+00:01:24.411 --> 00:01:29.955
+GAN two A D A for realism in ninety eight point
+zero nine percent of comparisons.
+
+00:01:29.955 --> 00:01:35.325
+For overall satisfaction, which asks about
+realism and faithfulness together, the
+
+00:01:35.325 --> 00:01:39.638
+figure was ninety one point seven two percent
+against that same baseline.
+
+00:01:39.638 --> 00:01:45.553
+With simulated bedroom strokes, the paper
+reports a KID of zero point zero zero
+
+00:01:45.553 --> 00:01:50.342
+three for SDEdit and zero point zero four six
+four for e four e.
+
+00:01:50.342 --> 00:01:53.808
+Lower means closer to the real dataset on this
+measure.
+
+00:01:53.808 --> 00:01:55.730
+A sketch supplies the layout.
+
+00:01:55.730 --> 00:01:58.324
+Noise sets how much the model can change.
+
+00:01:58.324 --> 00:02:01.012
+Denoising supplies plausible details.
+
+00:02:01.012 --> 00:02:05.093
+Choose the starting noise by asking which
+details must survive.

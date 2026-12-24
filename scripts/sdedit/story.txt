@@ -1,0 +1,22 @@
+How can a rough sketch become a photo?
+Imagine drawing a bedroom with a few blocks of color. The bed is in the right place, but the sketch has no fabric or lighting.
+Could a model invent those details while keeping the layout? S D Edit begins with the sketch and deliberately makes it noisier.
+
+1 · Start partway through diffusion
+The drawing is the guide. It can also be a photo painted over with new strokes, or a collage with visible seams.
+S D Edit chooses a starting time, t zero. For the noise schedule shown here, it adds a random Gaussian pattern scaled to the noise level at that time.
+Then it runs a pretrained diffusion model backwards from there. The model repeatedly steers the noisy image toward patterns it learned from real images.
+The reverse process also uses randomness. The same guide can lead to different textures or details, without training a model for that guide.
+
+2 · Choose how much can change
+At low t zero, the rough edges are still easy to see. The output tends to keep more from the guide, including some of its flaws.
+At higher t zero, the drawing gives the model fewer clues. It has more room to build a realistic room, but it might move the bed or change its color.
+In the paper's bedroom and church experiments, increasing the noise generally improved realism while moving the output farther from the guide in pixel distance.
+
+3 · Measure both goals
+In pairwise comparisons of human drawn bedroom sketches, workers picked S D Edit over Style GAN two A D A for realism in ninety eight point zero nine percent of comparisons.
+For overall satisfaction, which asks about realism and faithfulness together, the figure was ninety one point seven two percent against that same baseline.
+With simulated bedroom strokes, the paper reports a K I D of zero point zero zero three for S D Edit and zero point zero four six four for e four e. Lower means closer to the real dataset on this measure.
+
+Use noise to set the freedom of the edit
+A sketch supplies the layout. Noise sets how much the model can change. Denoising supplies plausible details. Choose the starting noise by asking which details must survive.
