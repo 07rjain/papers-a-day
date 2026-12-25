@@ -56,6 +56,7 @@ export const interactives: Record<string, ComponentType> = {
   "48-textual-inversion": dynamic(() => import("@/content/papers/48-textual-inversion/interactive")),
   "49-ip-adapter": dynamic(() => import("@/content/papers/49-ip-adapter/interactive")),
   "50-instructpix2pix": dynamic(() => import("@/content/papers/50-instructpix2pix/interactive")),
+  "54-sdxl": dynamic(() => import("@/content/papers/54-sdxl/interactive")),
   "53-sdedit": dynamic(() => import("@/content/papers/53-sdedit/interactive")),
   "52-null-text-inversion": dynamic(() => import("@/content/papers/52-null-text-inversion/interactive")),
   "51-prompt-to-prompt": dynamic(() => import("@/content/papers/51-prompt-to-prompt/interactive")),

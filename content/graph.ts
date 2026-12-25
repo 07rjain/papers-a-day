@@ -183,6 +183,12 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "54-sdxl": { title: "SDXL", cluster: "vision", buildsOn: [
+    { slug: "33-latent-diffusion", reason: "SDXL performs text-conditioned denoising in the compressed space of an autoencoder." },
+    { slug: "35-classifier-free-guidance", reason: "SDXL uses classifier-free guidance to strengthen the prompt’s influence during sampling." },
+    { slug: "31-clip", reason: "CLIP ViT-L and OpenCLIP ViT-bigG supply SDXL’s text features." },
+    { slug: "53-sdedit", reason: "The optional refiner adds noise to the base latent and denoises it using SDEdit’s approach." },
+  ] },
   "53-sdedit": { title: "SDEdit", cluster: "vision", buildsOn: [
     { slug: "41-score-sde", reason: "SDEdit starts the score-based reverse diffusion process from a noised guide at an intermediate time." },
   ] },
