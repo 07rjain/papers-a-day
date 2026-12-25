@@ -63,3 +63,21 @@ cp /tmp/sdedit/captions.vtt "$out/captions.vtt"
 ```
 
 Local release verification passed all 59 tests, lint and build. The built homepage has 53 unique paper links. Mobile Chromium verified the Day 52 transition, definitions, both toy scenes, the dataset selector, quiz progress, captions and video playback. FFprobe reports 1920×1080 with AAC narration and a duration of 125.33 seconds.
+
+## Day 54 video and study page
+
+SDXL uses the shared native player and three Three.js playgrounds. The framing and refinement geometry is illustrative. The canvas dimensions come from Appendix I. The graph records Latent Diffusion, CLIP, classifier-free guidance and SDEdit as direct dependencies. The explanation links to ControlNet as related conditional generation work. Day 53 supplies the narrative lead-in.
+
+The Manim CE scene and Piper narration sources live in `scripts/sdxl`. Use the Lessac medium model listed above and keep the three media files together. The VTT and burned-in captions use the same timed Piper cues.
+
+```sh
+python scripts/sdxl/voice.py /path/to/en_US-lessac-medium.onnx /tmp/sdxl
+SDXL_WORK=/tmp/sdxl manim -qh --fps 24 --media_dir /tmp/sdxl/media scripts/sdxl/render.py SDXL
+render=/tmp/sdxl/media/videos/render/1080p24/SDXL.mp4
+out=public/videos/54-sdxl
+ffmpeg -i "$render" -i /tmp/sdxl/voice.wav -c:v copy -c:a aac -b:a 96k -af apad -shortest -movflags +faststart "$out/explainer.mp4"
+ffmpeg -ss 1 -i "$render" -vf "drawbox=x=0:y=928:w=1920:h=152:color=black:t=fill" -frames:v 1 -q:v 3 "$out/poster.jpg"
+cp /tmp/sdxl/captions.vtt "$out/captions.vtt"
+```
+
+Local tests, lint and production build passed. FFprobe reports 1920×1080 with AAC narration and a duration of 124.58 seconds.

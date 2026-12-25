@@ -13,6 +13,7 @@ type Entry = typeof glossary[number];
 const lookup = new Map<string, Entry>();
 const variations: Record<string, string[]> = {
   "image patch": ["image patches"],
+  "aspect-ratio bucket": ["aspect-ratio buckets"],
   "reinforcement learning": ["RL"],
   "sequence-to-sequence": ["seq2seq"],
   "retrieval-augmented generation": ["RAG"],

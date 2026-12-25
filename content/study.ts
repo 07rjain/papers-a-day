@@ -261,6 +261,11 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "54-sdxl": [
+    "The base U-Net combines text features from CLIP ViT-L and OpenCLIP ViT-bigG.",
+    "Original size, crop offsets and target shape give the denoiser framing information. Multi-aspect training groups examples by canvas shape.",
+    "An optional refiner re-noises and denoises the base latent with the same prompt. Both models use the improved autoencoder.",
+  ],
   "53-sdedit": [
     "Start from a guide image and add Gaussian noise at the chosen starting time t₀.",
     "Run the pretrained reverse SDE from t₀ to zero to synthesize the edit.",
@@ -370,6 +375,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "54-sdxl", buildsOn: "Latent Diffusion (#33), CLIP (#31), Classifier-free guidance (#35) and SDEdit (#53)." },
   { slug: "53-sdedit", buildsOn: "Score SDE’s reverse diffusion (#41), started from a noised guide at an intermediate time." },
   { slug: "52-null-text-inversion", buildsOn: "Prompt-to-Prompt’s attention editing (#51), DDIM inversion (#36), classifier-free guidance (#35), and Stable Diffusion’s latent space (#33)." },
   { slug: "51-prompt-to-prompt", buildsOn: "Imagen’s denoiser (#44), latent diffusion (#33), classifier-free guidance (#35), and DDIM inversion (#36). InstructPix2Pix (#50) used a variant to generate training pairs." },
@@ -377,6 +383,12 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "sdxl-unet", term: "U-Net", definition: "A neural network that shrinks and then expands a grid of features, with shortcuts that carry spatial detail across matching sizes." },
+  { id: "autoencoder", term: "Autoencoder", definition: "A pair of networks that learn to compress an image into a compact description and reconstruct the image from it." },
+  { id: "size-conditioning", term: "Size conditioning", definition: "Telling the model the original height and width of an image before resizing it for training." },
+  { id: "crop-conditioning", term: "Crop conditioning", definition: "Telling the model where the training crop starts, measured down and right from the resized image’s top-left corner." },
+  { id: "aspect-ratio-bucket", term: "Aspect-ratio bucket", definition: "A group of training examples prepared at the same target height and width so they can be processed together." },
+  { id: "sdxl-refiner", term: "Refiner", definition: "SDXL’s second denoiser, which adds and removes noise in a base latent to improve local details." },
   { id: "guide-image", term: "Guide image", definition: "The picture supplied to steer an edit or generation, such as a rough drawing, a painted-over photo or a collage." },
   { id: "reverse-sde", term: "Reverse SDE", definition: "A rule for stepping backward through noise levels, combining a learned direction with a random update." },
   { id: "faithfulness", term: "Faithfulness", definition: "How much an output keeps from its guide, such as where objects are placed or what colors they have." },

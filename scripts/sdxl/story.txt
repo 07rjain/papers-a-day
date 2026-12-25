@@ -1,0 +1,20 @@
+How do you make a bigger image hold together?
+Imagine asking for a wide photograph of a lighthouse. You want room for the sea on both sides, a tower that fits inside the frame, and windows that still look convincing up close. Those are different jobs.
+
+Setup · From a prompt to a picture
+S D X L starts with random noise in a compressed image space. A base model gradually clears away the noise while reading the prompt. The result is a compact image description called a latent. A decoder turns that description into pixels.
+
+1 · Give the denoiser more context
+The base denoiser has about two point six billion parameters. The authors add attention capacity and combine features from two text encoders, Clip Vi T L and Open Clip Vi T Big G. These encoders turn the same words into two sets of clues for the denoiser.
+
+2 · Tell the model how it was framed
+During training the model gets the original height and width, plus how far the training crop starts from the top and left. Imagine a lighthouse cut by the edge of a photograph. The crop coordinates give the model a clue about how that happened. The final training stage groups images into different shapes with roughly the pixel area of a ten twenty-four by ten twenty-four square.
+
+3 · Give fine details a second pass
+The optional refiner uses the same prompt and the same compressed space. It adds noise back to the base latent, then denoises from there. This is the idea from S D Edit. The paper also trains a better autoencoder, which helps preserve fine details when images pass through that compressed space.
+
+4 · Ask people what they prefer
+In the paper's four-way comparison, the refined model received forty-eight point four four percent of picks. The base received thirty-six point nine three percent. Stable Diffusion one point five and two point one each received less than eight percent. That measures preference in this study. Refinement also requires loading another model.
+
+Lesson · Give each stage a clear job
+Plan the framing, build the scene, and give fine detail its own pass.
