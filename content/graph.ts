@@ -183,6 +183,14 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "55-sd3": { title: "SD3", cluster: "vision", buildsOn: [
+    { slug: "39-rectified-flow", reason: "Rectified Flow supplies the straight noise–data interpolation used in training." },
+    { slug: "38-flow-matching", reason: "Flow Matching explains how to train a velocity field using regression on per-pair targets." },
+    { slug: "34-dit", reason: "DiT supplies the transformer backbone and patch representation that SD3 extends to two streams." },
+    { slug: "33-latent-diffusion", reason: "Latent Diffusion introduces generation in an autoencoder’s compressed image space." },
+    { slug: "54-sdxl", reason: "SDXL provides precedents for pairing two CLIP encoders and grouping training images by canvas shape." },
+    { slug: "31-clip", reason: "CLIP supplies pretrained text features used to condition generation." },
+  ] },
   "54-sdxl": { title: "SDXL", cluster: "vision", buildsOn: [
     { slug: "33-latent-diffusion", reason: "SDXL performs text-conditioned denoising in the compressed space of an autoencoder." },
     { slug: "35-classifier-free-guidance", reason: "SDXL uses classifier-free guidance to strengthen the prompt’s influence during sampling." },

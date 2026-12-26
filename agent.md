@@ -81,3 +81,21 @@ cp /tmp/sdxl/captions.vtt "$out/captions.vtt"
 ```
 
 Local tests, lint and production build passed. FFprobe reports 1920×1080 with AAC narration and a duration of 124.58 seconds.
+
+## Day 55 video and study page
+
+SD3 reuses the native player, Three.js trajectory component and shared catalog, graph, progress and quiz. The Euler routes and attention links are teaching examples. The sampling playground draws the logit-normal density from its formula. Keep the training distribution and resolution-dependent schedule shift distinct. The preference percentages against SDXL are approximate readings from Figure 7. The exact T5 ablation percentages are stated in the paper. Day 54 displays the new lead-in.
+
+The narration and Manim Community scene live in `scripts/sd3`. Use Piper 1.9.2 with the Lessac medium voice above. The source cues drive both caption formats.
+
+```sh
+python scripts/sd3/voice.py /path/to/en_US-lessac-medium.onnx /tmp/sd3
+SD3_WORK=/tmp/sd3 manim -qh --fps 24 --media_dir /tmp/sd3/media scripts/sd3/render.py SD3
+render=/tmp/sd3/media/videos/render/1080p24/SD3.mp4
+out=public/videos/55-sd3
+ffmpeg -i "$render" -i /tmp/sd3/voice.wav -c:v copy -c:a aac -b:a 96k -af apad -shortest -movflags +faststart "$out/explainer.mp4"
+ffmpeg -ss 3 -i "$render" -vf "drawbox=x=0:y=928:w=1920:h=152:color=black:t=fill" -frames:v 1 -q:v 3 "$out/poster.jpg"
+cp /tmp/sd3/captions.vtt "$out/captions.vtt"
+```
+
+Local verification passed 59 tests, lint and build. At 390 px, Chromium verified 55 unique homepage entries, the Day 54 transition, definition popovers, all three playgrounds, quiz progress and captioned playback. FFprobe reports 1920×1080 H.264 with AAC narration and a duration of 125.08 seconds.
