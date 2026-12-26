@@ -261,6 +261,13 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "55-sd3": [
+    "Straight training lines give the velocity predictor a simple target. The learned path can still bend.",
+    "Logit-normal sampling emphasizes intermediate noise levels during training. A separate resolution shift adjusts timesteps for larger images.",
+    "MM-DiT processes text and image tokens with separate weights and exchanges information in joint attention.",
+    "Skipping T5-XXL saves memory. Human raters saw the clearest cost in typography.",
+    "Across the tested scale range, lower validation loss tracked better GenEval results and stronger human preference.",
+  ],
   "54-sdxl": [
     "The base U-Net combines text features from CLIP ViT-L and OpenCLIP ViT-bigG.",
     "Original size, crop offsets and target shape give the denoiser framing information. Multi-aspect training groups examples by canvas shape.",
@@ -375,6 +382,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "55-sd3", buildsOn: "Rectified Flow (#39), Flow Matching (#38), DiT (#34), Latent Diffusion (#33), SDXL (#54) and CLIP (#31)." },
   { slug: "54-sdxl", buildsOn: "Latent Diffusion (#33), CLIP (#31), Classifier-free guidance (#35) and SDEdit (#53)." },
   { slug: "53-sdedit", buildsOn: "Score SDE’s reverse diffusion (#41), started from a noised guide at an intermediate time." },
   { slug: "52-null-text-inversion", buildsOn: "Prompt-to-Prompt’s attention editing (#51), DDIM inversion (#36), classifier-free guidance (#35), and Stable Diffusion’s latent space (#33)." },
@@ -383,6 +391,18 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "rectified-flow", term: "Rectified flow", definition: "A way to teach a generator which way to move by giving it straight training lines between noise and data." },
+  { id: "sigmoid", term: "Sigmoid", definition: "An S-shaped function that turns any input number into a value between zero and one." },
+  { id: "validation-loss", term: "Validation loss", definition: "A measure of the model's prediction error on examples held out from training." },
+  { id: "euler-step", term: "Euler step", definition: "An update that assumes the current velocity stays fixed for a short time and moves by that velocity times the time interval." },
+  { id: "mixed-precision", term: "Mixed precision", definition: "Using different numbers of bits for different calculations to save time and memory while keeping sensitive operations accurate." },
+  { id: "mm-dit", term: "MM-DiT", definition: "A transformer with separate learned weights for text and image tokens and a shared attention operation that connects them." },
+  { id: "joint-attention", term: "Joint attention", definition: "One attention calculation where text tokens and image tokens can each pull information from both groups." },
+  { id: "logit-normal-sampling", term: "Logit-normal sampling", definition: "Draw a number from a bell curve and squeeze it into the interval between zero and one. SD3's chosen setting makes times near the middle more common." },
+  { id: "resolution-shift", term: "Resolution-dependent timestep shift", definition: "A change to the noise schedule for a different image size. In SD3, intermediate times move toward more noise while the endpoints stay fixed." },
+  { id: "sd3-qk-norm", term: "QK-normalization", definition: "Rescaling attention queries and keys before comparing them so their scores stay in a stable numerical range." },
+  { id: "t5-xxl", term: "T5-XXL", definition: "A large language model whose encoder reads a caption and gives SD3 a sequence of text features." },
+  { id: "geneval", term: "GenEval", definition: "A benchmark that checks whether generated images show requested objects, counts, colors and arrangements." },
   { id: "sdxl-unet", term: "U-Net", definition: "A neural network that shrinks and then expands a grid of features, with shortcuts that carry spatial detail across matching sizes." },
   { id: "autoencoder", term: "Autoencoder", definition: "A pair of networks that learn to compress an image into a compact description and reconstruct the image from it." },
   { id: "size-conditioning", term: "Size conditioning", definition: "Telling the model the original height and width of an image before resizing it for training." },

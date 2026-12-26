@@ -1,0 +1,23 @@
+How does noise become a picture?
+Imagine asking for a robot holding a sign that says hello. S D three begins with random noise. How can it turn this static into a picture that follows the words?
+
+Setup · Work in compressed image space
+An autoencoder squeezes pictures into a smaller grid. Each location stores sixteen numbers. Generation starts from noise in that same space. The decoder turns the finished grid back into pixels.
+
+1 · Learn which way to move
+During training, pick a picture and a noise sample. Draw a straight line between them. The network practices predicting the direction along that line. At generation time it follows its own predictions. A learned path can bend, so it may need several corrections.
+
+2 · Practice the middle more often
+A training example near either end is almost entirely image or almost entirely noise. The authors try many ways to choose practice points. Their winning logit normal sampler puts more examples in the middle, where image and noise are mixed.
+
+3 · Let text and image tokens interact
+Two CLIP encoders and T five turn the prompt into features. The M M Dit block processes text and image with separate weights. Its joint attention lets each stream use information from both. Dropping T five saves memory, with a larger cost for spelling than for aesthetics.
+
+4 · Adjust for larger images
+For the thousand twenty-four pixel model, the authors shifted intermediate timesteps toward more noise, using a factor of three. They also rescaled queries and keys in attention to keep high resolution training stable.
+
+5 · Check the scaling results
+The largest model had eight billion parameters. As validation loss fell, benchmark scores and human preferences tended to improve. The preference tuned model scored zero point seven four on Gen Eval, versus zero point six seven for DALL E three. Without T five, typography won thirty-eight percent of comparisons against the full model.
+
+Lesson · Train the route and the conversation
+Practice the route from noise to image, and let the prompt and picture exchange information at every block.

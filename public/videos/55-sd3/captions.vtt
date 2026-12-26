@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.336
+Imagine asking for a robot holding a sign that
+says hello.
+
+00:00:04.336 --> 00:00:07.175
+SD3 begins with random noise.
+
+00:00:07.175 --> 00:00:11.279
+How can it turn this static into a picture that
+follows the words?
+
+00:00:11.279 --> 00:00:15.000
+An autoencoder squeezes pictures into a smaller
+grid.
+
+00:00:15.000 --> 00:00:18.210
+Each location stores sixteen numbers.
+
+00:00:18.210 --> 00:00:21.595
+Generation starts from noise in that same space.
+
+00:00:21.595 --> 00:00:25.455
+The decoder turns the finished grid back into
+pixels.
+
+00:00:25.455 --> 00:00:28.932
+During training, pick a picture and a noise
+sample.
+
+00:00:28.932 --> 00:00:31.179
+Draw a straight line between them.
+
+00:00:31.179 --> 00:00:35.364
+The network practices predicting the direction
+along that line.
+
+00:00:35.364 --> 00:00:38.772
+At generation time it follows its own
+predictions.
+
+00:00:38.772 --> 00:00:43.387
+A learned path can bend, so it may need several
+corrections.
+
+00:00:43.387 --> 00:00:49.778
+A training example near either end is almost
+entirely image or almost entirely noise.
+
+00:00:49.778 --> 00:00:53.511
+The authors try many ways to choose practice
+points.
+
+00:00:53.511 --> 00:00:59.914
+Their winning logit normal sampler puts more
+examples in the middle, where image and noise
+are mixed.
+
+00:00:59.914 --> 00:01:03.879
+Two CLIP encoders and T5 turn the prompt into
+features.
+
+00:01:03.879 --> 00:01:08.645
+The MM-DiT block processes text and image with
+separate weights.
+
+00:01:08.645 --> 00:01:12.946
+Its joint attention lets each stream use
+information from both.
+
+00:01:12.946 --> 00:01:18.362
+Dropping T5 saves memory, with a larger cost for
+spelling than for aesthetics.
+
+00:01:18.362 --> 00:01:22.304
+For the thousand twenty-four pixel model, the
+authors shifted
+
+00:01:22.304 --> 00:01:27.476
+intermediate timesteps toward more noise, using
+a factor of three.
+
+00:01:27.476 --> 00:01:33.171
+They also rescaled queries and keys in attention
+to keep high resolution training stable.
+
+00:01:33.171 --> 00:01:36.555
+The largest model had eight billion parameters.
+
+00:01:36.555 --> 00:01:42.854
+As validation loss fell, benchmark scores and
+human preferences tended to improve.
+
+00:01:42.854 --> 00:01:46.981
+The preference tuned model scored zero point
+seven four on
+
+00:01:46.981 --> 00:01:51.213
+GenEval, versus zero point six seven for DALL E
+three.
+
+00:01:51.213 --> 00:01:57.337
+Without T5, typography won thirty-eight percent
+of comparisons against the full model.
+
+00:01:57.337 --> 00:02:04.054
+Practice the route from noise to image, and let
+the prompt and picture exchange information at
+every block.
