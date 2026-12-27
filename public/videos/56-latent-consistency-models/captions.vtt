@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.918
+Imagine asking for a lighthouse under a violet
+sky.
+
+00:00:03.918 --> 00:00:08.951
+A diffusion model starts with noise and
+gradually reveals the picture.
+
+00:00:08.951 --> 00:00:14.449
+What if it could predict where that whole route
+ends, after seeing just one point?
+
+00:00:14.449 --> 00:00:19.505
+Stable Diffusion travels through a compressed
+image representation called a latent.
+
+00:00:19.505 --> 00:00:22.889
+The curve here is a toy route through that
+space.
+
+00:00:22.889 --> 00:00:27.493
+At the clean end, a decoder turns the finished
+latent into pixels.
+
+00:00:27.493 --> 00:00:33.478
+Latent consistency distillation gives a student
+two positions on roughly the same denoising
+route.
+
+00:00:33.478 --> 00:00:38.116
+A teacher and a numerical solver estimate the
+less noisy position.
+
+00:00:38.116 --> 00:00:43.335
+The student and its slowly updated copy learn to
+agree about where the route ends.
+
+00:00:43.335 --> 00:00:46.998
+Once trained, the student can jump there
+directly.
+
+00:00:46.998 --> 00:00:50.394
+The teacher predicts noise with the prompt and
+without it.
+
+00:00:50.394 --> 00:00:54.533
+Classifier-free guidance pushes their difference
+by a chosen amount.
+
+00:00:54.533 --> 00:01:01.330
+Put that guided prediction into the probability
+flow equation, and the route now depends on the
+guidance scale.
+
+00:01:01.330 --> 00:01:07.164
+The student takes that scale as an input and
+makes one forward pass per sampling step.
+
+00:01:07.164 --> 00:01:12.174
+On a thousand-position time grid, neighbors look
+nearly identical.
+
+00:01:12.174 --> 00:01:18.937
+Comparing outputs for points twenty positions
+apart gave a stronger training signal in the
+main experiments.
+
+00:01:18.937 --> 00:01:23.529
+Moving too far can make the teacher's numerical
+estimate less accurate.
+
+00:01:23.529 --> 00:01:26.367
+This interval controls the training pair.
+
+00:01:26.367 --> 00:01:32.666
+For another pass, add fresh noise at a lower
+noise level and predict the clean latent again.
+
+00:01:32.666 --> 00:01:38.454
+At seven hundred sixty-eight pixels square, the
+two-step model scored sixteen point
+
+00:01:38.454 --> 00:01:42.918
+three two FID against thirty point seven zero
+for Guided Distill.
+
+00:01:42.918 --> 00:01:44.375
+Lower is better.
+
+00:01:44.375 --> 00:01:49.802
+A separate demonstration reported about thirty-
+two A100 GPU hours.
+
+00:01:49.802 --> 00:01:53.721
+To adapt to a custom dataset, start with the
+trained
+
+00:01:53.721 --> 00:01:57.523
+student and use two noise levels with the same
+noise draw.
+
+00:01:57.523 --> 00:02:00.548
+The lesson is to learn the destination of a
+guided
+
+00:02:00.548 --> 00:02:04.292
+route so generation can get there in a few
+predictions.

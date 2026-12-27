@@ -99,3 +99,21 @@ cp /tmp/sd3/captions.vtt "$out/captions.vtt"
 ```
 
 Local verification passed 59 tests, lint and build. At 390 px, Chromium verified 55 unique homepage entries, the Day 54 transition, definition popovers, all three playgrounds, quiz progress and captioned playback. FFprobe reports 1920×1080 H.264 with AAC narration and a duration of 125.08 seconds.
+
+## Day 56 video and study page
+
+Latent Consistency Models uses the shared native player, Three.js trajectory component, catalog, graph, progress tracker and quiz. Day 55 supplies the narrative lead-in. The three trajectory playgrounds use toy geometry. The results selector transcribes Tables 1 and 2, which use different LAION-Aesthetics subsets. Figure 1’s 32 A100 GPU-hour demonstration uses Dreamer-V7 and is a separate run from the tables.
+
+The Manim Community scene and Piper narration sources live in `scripts/lcm`. Use Piper 1.9.2 with the Lessac medium voice above. The same narration cues drive the VTT and burned-in captions.
+
+```sh
+python3 scripts/lcm/voice.py /path/to/en_US-lessac-medium.onnx /tmp/lcm
+LCM_WORK=/tmp/lcm manim -qh --fps 24 --media_dir /tmp/lcm/media scripts/lcm/render.py LCM
+render=/tmp/lcm/media/videos/render/1080p24/LCM.mp4
+out=public/videos/56-latent-consistency-models
+ffmpeg -i "$render" -i /tmp/lcm/voice.wav -c:v copy -c:a aac -b:a 96k -af apad -shortest -movflags +faststart "$out/explainer.mp4"
+ffmpeg -ss 3 -i "$render" -vf "drawbox=x=0:y=928:w=1920:h=152:color=black:t=fill" -frames:v 1 -q:v 3 "$out/poster.jpg"
+cp /tmp/lcm/captions.vtt "$out/captions.vtt"
+```
+
+Local tests, lint and production build passed. FFprobe reports 1920 × 1080 H.264 with AAC narration and a duration of 124.29 seconds.

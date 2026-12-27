@@ -261,6 +261,13 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "56-latent-consistency-models": [
+    "Distill the clean endpoint of a Stable Diffusion trajectory in compressed image space.",
+    "Include guidance scale w in the student input so one pass predicts the guided endpoint.",
+    "Use k = 20 for the main training pairs and choose the generation step count separately.",
+    "For another generation pass, add fresh noise at a lower noise level and predict the clean latent again.",
+    "Adapt a pretrained LCM to custom data by sharing a noise draw across two noise levels.",
+  ],
   "55-sd3": [
     "Straight training lines give the velocity predictor a simple target. The learned path can still bend.",
     "Logit-normal sampling emphasizes intermediate noise levels during training. A separate resolution shift adjusts timesteps for larger images.",
@@ -382,6 +389,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "56-latent-consistency-models", buildsOn: "Consistency Models (#40), Latent Diffusion (#33), classifier-free guidance (#35) and DDIM (#36)." },
   { slug: "55-sd3", buildsOn: "Rectified Flow (#39), Flow Matching (#38), DiT (#34), Latent Diffusion (#33), SDXL (#54) and CLIP (#31)." },
   { slug: "54-sdxl", buildsOn: "Latent Diffusion (#33), CLIP (#31), Classifier-free guidance (#35) and SDEdit (#53)." },
   { slug: "53-sdedit", buildsOn: "Score SDE’s reverse diffusion (#41), started from a noised guide at an intermediate time." },
@@ -391,6 +399,11 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "augmented-probability-flow-ode", term: "Augmented probability flow ODE", definition: "A rule for following a deterministic denoising route whose direction depends on the prompt and guidance strength." },
+  { id: "guided-distillation", term: "Guided distillation", definition: "Training a student to imitate the result of a teacher that uses guidance to strengthen the prompt’s influence." },
+  { id: "skipping-step", term: "Skipping-step technique", definition: "Comparing clean predictions from two noise levels several positions apart on the training time grid." },
+  { id: "latent-consistency-fine-tuning", term: "Latent Consistency Fine-tuning", definition: "Adapting a trained LCM to custom images by asking it to recover the same clean latent from two versions made with the same noise draw." },
+  { id: "guidance-scale", term: "Guidance scale", definition: "A setting for how strongly to push a diffusion prediction toward the prompt." },
   { id: "rectified-flow", term: "Rectified flow", definition: "A way to teach a generator which way to move by giving it straight training lines between noise and data." },
   { id: "sigmoid", term: "Sigmoid", definition: "An S-shaped function that turns any input number into a value between zero and one." },
   { id: "validation-loss", term: "Validation loss", definition: "A measure of the model's prediction error on examples held out from training." },

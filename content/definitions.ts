@@ -12,6 +12,8 @@ const localTerms = new Set([
 type Entry = typeof glossary[number];
 const lookup = new Map<string, Entry>();
 const variations: Record<string, string[]> = {
+  "probability flow ode": ["probability-flow ODE"],
+  "augmented probability flow ode": ["augmented probability-flow ODE"],
   "image patch": ["image patches"],
   "aspect-ratio bucket": ["aspect-ratio buckets"],
   "reinforcement learning": ["RL"],
