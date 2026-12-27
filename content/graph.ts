@@ -183,6 +183,12 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "56-latent-consistency-models": { title: "LCM", cluster: "vision", buildsOn: [
+    { slug: "40-consistency-models", reason: "Consistency distillation teaches predictions from one trajectory to agree on its clean endpoint." },
+    { slug: "33-latent-diffusion", reason: "Stable Diffusion supplies the teacher and the compressed image space." },
+    { slug: "35-classifier-free-guidance", reason: "Guided teacher predictions define the trajectories the student learns." },
+    { slug: "36-ddim", reason: "DDIM estimates the less noisy member of each training pair in the main experiments." },
+  ] },
   "55-sd3": { title: "SD3", cluster: "vision", buildsOn: [
     { slug: "39-rectified-flow", reason: "Rectified Flow supplies the straight noise–data interpolation used in training." },
     { slug: "38-flow-matching", reason: "Flow Matching explains how to train a velocity field using regression on per-pair targets." },

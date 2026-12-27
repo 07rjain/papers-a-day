@@ -1,0 +1,20 @@
+How far can one denoising step go?
+Imagine asking for a lighthouse under a violet sky. A diffusion model starts with noise and gradually reveals the picture. What if it could predict where that whole route ends, after seeing just one point?
+
+Setup · Work in compressed image space
+Stable Diffusion travels through a compressed image representation called a latent. The curve here is a toy route through that space. At the clean end, a decoder turns the finished latent into pixels.
+
+1 · Learn the endpoint
+Latent consistency distillation gives a student two positions on roughly the same denoising route. A teacher and a numerical solver estimate the less noisy position. The student and its slowly updated copy learn to agree about where the route ends. Once trained, the student can jump there directly.
+
+2 · Teach the guided route
+The teacher predicts noise with the prompt and without it. Classifier-free guidance pushes their difference by a chosen amount. Put that guided prediction into the probability flow equation, and the route now depends on the guidance scale. The student takes that scale as an input and makes one forward pass per sampling step.
+
+3 · Space the training examples apart
+On a thousand-position time grid, neighbors look nearly identical. Comparing outputs for points twenty positions apart gave a stronger training signal in the main experiments. Moving too far can make the teacher's numerical estimate less accurate. This interval controls the training pair.
+
+4 · Refine in a few passes
+For another pass, add fresh noise at a lower noise level and predict the clean latent again. At seven hundred sixty-eight pixels square, the two-step model scored sixteen point three two F I D against thirty point seven zero for Guided Distill. Lower is better. A separate demonstration reported about thirty-two A one hundred GPU hours.
+
+Lesson · Learn where the route ends
+To adapt to a custom dataset, start with the trained student and use two noise levels with the same noise draw. The lesson is to learn the destination of a guided route so generation can get there in a few predictions.
