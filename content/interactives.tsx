@@ -57,6 +57,7 @@ export const interactives: Record<string, ComponentType> = {
   "49-ip-adapter": dynamic(() => import("@/content/papers/49-ip-adapter/interactive")),
   "50-instructpix2pix": dynamic(() => import("@/content/papers/50-instructpix2pix/interactive")),
   "56-latent-consistency-models": dynamic(() => import("@/content/papers/56-latent-consistency-models/interactive")),
+  "57-adversarial-diffusion-distillation": dynamic(() => import("@/content/papers/57-adversarial-diffusion-distillation/interactive")),
   "55-sd3": dynamic(() => import("@/content/papers/55-sd3/interactive")),
   "54-sdxl": dynamic(() => import("@/content/papers/54-sdxl/interactive")),
   "53-sdedit": dynamic(() => import("@/content/papers/53-sdedit/interactive")),

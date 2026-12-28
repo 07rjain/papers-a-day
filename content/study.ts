@@ -261,6 +261,12 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "57-adversarial-diffusion-distillation": [
+    "Start with pretrained diffusion weights and train the student to make a clean prediction in one pass.",
+    "Score distillation re-noises that prediction and uses the frozen teacher’s denoised result as a target.",
+    "Train discriminator heads on frozen visual features from real and generated images.",
+    "Run the student from pure noise for a preview, with optional re-noising and additional passes for refinement.",
+  ],
   "56-latent-consistency-models": [
     "Distill the clean endpoint of a Stable Diffusion trajectory in compressed image space.",
     "Include guidance scale w in the student input so one pass predicts the guided endpoint.",
@@ -389,6 +395,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "57-adversarial-diffusion-distillation", buildsOn: "SDXL (#54) provides the backbone for ADD-XL, and Latent Diffusion (#33) supplies its compressed image space." },
   { slug: "56-latent-consistency-models", buildsOn: "Consistency Models (#40), Latent Diffusion (#33), classifier-free guidance (#35) and DDIM (#36)." },
   { slug: "55-sd3", buildsOn: "Rectified Flow (#39), Flow Matching (#38), DiT (#34), Latent Diffusion (#33), SDXL (#54) and CLIP (#31)." },
   { slug: "54-sdxl", buildsOn: "Latent Diffusion (#33), CLIP (#31), Classifier-free guidance (#35) and SDEdit (#53)." },
@@ -399,6 +406,11 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "score-distillation", term: "Score distillation", definition: "Training a generator with feedback from a diffusion teacher. In ADD, the teacher cleans up a noisy copy of the student's picture to provide a target." },
+  { id: "frozen-teacher", term: "Frozen teacher", definition: "A model that gives the student training feedback while its own learned settings stay fixed." },
+  { id: "feature-network", term: "Feature network", definition: "A model that turns an image into numerical descriptions of visual patterns. A frozen one keeps the same learned settings during training." },
+  { id: "discriminator-head", term: "Discriminator head", definition: "A small trainable part of the critic that scores how real an image looks using features from one layer." },
+  { id: "adversarial-loss", term: "Adversarial loss", definition: "A training penalty that encourages the generator to make pictures a critic will judge as real." },
   { id: "augmented-probability-flow-ode", term: "Augmented probability flow ODE", definition: "A rule for following a deterministic denoising route whose direction depends on the prompt and guidance strength." },
   { id: "guided-distillation", term: "Guided distillation", definition: "Training a student to imitate the result of a teacher that uses guidance to strengthen the prompt’s influence." },
   { id: "skipping-step", term: "Skipping-step technique", definition: "Comparing clean predictions from two noise levels several positions apart on the training time grid." },

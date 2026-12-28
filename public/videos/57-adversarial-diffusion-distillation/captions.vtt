@@ -1,0 +1,117 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.394
+Imagine typing a prompt and seeing a picture
+almost immediately.
+
+00:00:04.394 --> 00:00:08.940
+A diffusion model usually cleans up noise over
+many passes.
+
+00:00:08.940 --> 00:00:12.510
+What if one pass could get close enough for a
+preview?
+
+00:00:12.510 --> 00:00:17.694
+The authors start with a pretrained diffusion
+model and turn it into a student generator.
+
+00:00:17.694 --> 00:00:22.854
+During training it sees noisy images, including
+completely random noise.
+
+00:00:22.854 --> 00:00:25.972
+It predicts a clean image in one pass.
+
+00:00:25.972 --> 00:00:29.554
+Two coaches send feedback about that prediction.
+
+00:00:29.554 --> 00:00:33.449
+Think of one coach as a painter who can suggest
+a revision.
+
+00:00:33.449 --> 00:00:39.898
+The other has a collection of real pictures and
+learns to spot what gives the generated ones
+away.
+
+00:00:39.898 --> 00:00:43.132
+First, add noise to the student's output.
+
+00:00:43.132 --> 00:00:47.886
+This puts the image in a form the frozen
+diffusion teacher knows how to handle.
+
+00:00:47.886 --> 00:00:50.574
+The teacher predicts a cleaned version.
+
+00:00:50.574 --> 00:00:54.062
+The student gets a penalty for differing from
+that target.
+
+00:00:54.062 --> 00:00:56.669
+The paper calls this score distillation.
+
+00:00:56.669 --> 00:01:01.621
+The other coach sees both student outputs and
+real training images.
+
+00:01:01.621 --> 00:01:06.700
+A frozen feature network turns both into
+descriptions of visual patterns.
+
+00:01:06.700 --> 00:01:09.585
+Small trainable heads learn to tell them apart.
+
+00:01:09.585 --> 00:01:14.119
+The student learns to produce images these heads
+rate as real.
+
+00:01:14.119 --> 00:01:16.702
+This is the adversarial loss.
+
+00:01:16.702 --> 00:01:21.991
+In Table Two, the smaller student took nine
+hundredths of a second for one step.
+
+00:01:21.991 --> 00:01:27.151
+It scored nineteen point seven on FID and zero
+point three two six on CLIP.
+
+00:01:27.151 --> 00:01:30.791
+In a separate human study, one step of the
+
+00:01:30.791 --> 00:01:36.045
+XL student beat four steps of Latent Consistency
+Models XL.
+
+00:01:36.045 --> 00:01:40.381
+Four steps beat the fifty step base teacher in
+most comparisons.
+
+00:01:40.381 --> 00:01:44.323
+The speed number and the preferences come from
+different experiments.
+
+00:01:44.323 --> 00:01:47.695
+The speed belongs to the smaller model in the
+benchmark.
+
+00:01:47.695 --> 00:01:52.519
+The preference result belongs to the larger
+model in comparisons shown to people.
+
+00:01:52.519 --> 00:01:55.126
+The coaches help during training.
+
+00:01:55.126 --> 00:01:59.346
+At generation time, start from noise and run the
+student.
+
+00:01:59.346 --> 00:02:04.182
+If there is time for more detail, add some noise
+and run it again.
+
+00:02:04.182 --> 00:02:08.924
+Two kinds of feedback during training make that
+short generation path possible.
