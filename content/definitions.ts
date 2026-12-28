@@ -40,7 +40,7 @@ const regularPlurals = new Set([
   "parameter", "prompt", "transformer", "dataset", "benchmark", "gpu", "ratio",
   "co-occurrence", "gradient", "reward model", "pixel", "diffusion model",
   "denoiser", "latent", "rnn", "lstm", "logarithm", "agent", "expert",
-  "word vector", "text encoder", "denoising step", "ode solver",
+  "word vector", "text encoder", "denoising step", "ode solver", "discriminator head",
 ]);
 
 for (const entry of glossary) {

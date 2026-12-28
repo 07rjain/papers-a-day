@@ -117,3 +117,21 @@ cp /tmp/lcm/captions.vtt "$out/captions.vtt"
 ```
 
 Local tests, lint and production build passed. FFprobe reports 1920 × 1080 H.264 with AAC narration and a duration of 124.29 seconds.
+
+## Day 57 video and study page
+
+Adversarial Diffusion Distillation uses the shared native player, Three.js trajectory scene, catalog, prerequisite map and progress tracker. Day 56 supplies the narrative lead-in. The three interactive diagrams use toy geometry. The evidence selector shows Table 1d and selected rows of Table 2. Keep the ADD-M benchmark separate from the ADD-XL human preference study in Figures 5 and 6.
+
+The Manim Community scene and Piper narration sources live in `scripts/add`. Use Manim CE 0.22.1 and Piper 1.9.2 with the Lessac medium voice above. The same synthesized phrases drive the burned-in and WebVTT captions. Keep the three public assets together.
+
+```sh
+python3 scripts/add/voice.py /path/to/en_US-lessac-medium.onnx /tmp/add
+ADD_WORK=/tmp/add manim -qh --fps 24 --media_dir /tmp/add/media scripts/add/render.py ADD
+render=/tmp/add/media/videos/render/1080p24/ADD.mp4
+out=public/videos/57-adversarial-diffusion-distillation
+ffmpeg -i "$render" -i /tmp/add/voice.wav -c:v copy -c:a aac -b:a 96k -af apad -shortest -movflags +faststart "$out/explainer.mp4"
+ffmpeg -ss 76 -i "$render" -vf "drawbox=x=0:y=928:w=1920:h=152:color=black:t=fill" -frames:v 1 -q:v 3 "$out/poster.jpg"
+cp /tmp/add/captions.vtt "$out/captions.vtt"
+```
+
+Local tests, lint and production build passed. The built homepage has 57 unique paper links. The new page and its predecessor were checked for inline definitions and the Day 56 transition. The explainer runs about 129 seconds with 1920 × 1080 video and AAC narration.

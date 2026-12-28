@@ -1,0 +1,17 @@
+Can one step make a good image?
+Imagine typing a prompt and seeing a picture almost immediately. A diffusion model usually cleans up noise over many passes. What if one pass could get close enough for a preview?
+
+Setup · A student with two coaches
+The authors start with a pretrained diffusion model and turn it into a student generator. During training it sees noisy images, including completely random noise. It predicts a clean image in one pass. Two coaches send feedback about that prediction. Think of one coach as a painter who can suggest a revision. The other has a collection of real pictures and learns to spot what gives the generated ones away.
+
+1 · Ask the teacher to clean it up
+First, add noise to the student's output. This puts the image in a form the frozen diffusion teacher knows how to handle. The teacher predicts a cleaned version. The student gets a penalty for differing from that target. The paper calls this score distillation.
+
+2 · Learn what real images look like
+The other coach sees both student outputs and real training images. A frozen feature network turns both into descriptions of visual patterns. Small trainable heads learn to tell them apart. The student learns to produce images these heads rate as real. This is the adversarial loss.
+
+3 · Test one pass and four passes
+In Table Two, the smaller student took nine hundredths of a second for one step. It scored nineteen point seven on F I D and zero point three two six on CLIP. In a separate human study, one step of the XL student beat four steps of Latent Consistency Models XL. Four steps beat the fifty step base teacher in most comparisons. The speed number and the preferences come from different experiments. The speed belongs to the smaller model in the benchmark. The preference result belongs to the larger model in comparisons shown to people.
+
+Lesson · Train with two signals
+The coaches help during training. At generation time, start from noise and run the student. If there is time for more detail, add some noise and run it again. Two kinds of feedback during training make that short generation path possible.

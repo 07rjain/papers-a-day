@@ -183,6 +183,10 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "57-adversarial-diffusion-distillation": { title: "SDXL-Turbo", cluster: "vision", buildsOn: [
+    { slug: "54-sdxl", reason: "ADD-XL uses the pretrained SDXL architecture and weights as the basis for its student and teacher." },
+    { slug: "33-latent-diffusion", reason: "The image generator denoises compressed image representations and decodes them to pixels." },
+  ] },
   "56-latent-consistency-models": { title: "LCM", cluster: "vision", buildsOn: [
     { slug: "40-consistency-models", reason: "Consistency distillation teaches predictions from one trajectory to agree on its clean endpoint." },
     { slug: "33-latent-diffusion", reason: "Stable Diffusion supplies the teacher and the compressed image space." },
