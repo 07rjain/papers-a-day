@@ -135,3 +135,21 @@ cp /tmp/add/captions.vtt "$out/captions.vtt"
 ```
 
 Local tests, lint and production build passed. The built homepage has 57 unique paper links. The new page and its predecessor were checked for inline definitions and the Day 56 transition. The explainer runs about 129 seconds with 1920 × 1080 video and AAC narration.
+
+## Day 58 video and study page
+
+Distribution Matching Distillation uses the shared native player, catalog, prerequisite map and progress tracker. Day 57 supplies the narrative lead-in. The page follows a Socratic pattern: each of the four Three.js playgrounds in `Space3D.tsx` opens after a prediction question, and `SocraticTutor.tsx` runs a guided session with placement questions, a 0–5 skill map, narrower follow-ups, challenges, spaced review and a final assessment. Tutor logic lives in `tutor.ts` and is covered by `tests/dmd-tutor.test.ts`. Tutor state lasts until reload unless the reader saves it. The particle simulation in `toy.ts` is illustrative. The evidence selector transcribes Tables 1–4, and Tables 3 and 4 use different guidance scales.
+
+The Manim Community scene and Piper narration sources live in `scripts/dmd`. Use Manim CE 0.22.1 and Piper 1.9.2 with the Lessac medium voice above. The same cues drive the burned-in and WebVTT captions.
+
+```sh
+python3 scripts/dmd/voice.py /path/to/en_US-lessac-medium.onnx /tmp/dmd
+DMD_WORK=/tmp/dmd manim -qh --fps 24 --media_dir /tmp/dmd/media scripts/dmd/render.py DMD
+render=/tmp/dmd/media/videos/render/1080p24/DMD.mp4
+out=public/videos/58-distribution-matching-distillation
+ffmpeg -i "$render" -i /tmp/dmd/voice.wav -c:v copy -c:a aac -b:a 96k -af apad -shortest -movflags +faststart "$out/explainer.mp4"
+ffmpeg -ss 40 -i "$render" -vf "drawbox=x=0:y=928:w=1920:h=152:color=black:t=fill" -frames:v 1 -q:v 3 "$out/poster.jpg"
+cp /tmp/dmd/captions.vtt "$out/captions.vtt"
+```
+
+Local tests, lint and production build passed. The built homepage has 58 unique paper links. FFprobe reports 1920 × 1080 H.264 with AAC narration and a duration of 143.38 seconds.

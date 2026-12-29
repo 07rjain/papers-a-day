@@ -1,0 +1,117 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.590
+A diffusion model turns random noise into a
+picture through many small corrections.
+
+00:00:05.590 --> 00:00:10.298
+Could a single pass produce pictures that look
+just as real?
+
+00:00:10.298 --> 00:00:15.819
+Distribution Matching Distillation, or DMD,
+tries to do exactly that.
+
+00:00:15.819 --> 00:00:18.890
+Start with one pretrained diffusion model.
+
+00:00:18.890 --> 00:00:20.532
+Make three copies.
+
+00:00:20.532 --> 00:00:25.298
+The first becomes a one-step generator that maps
+noise straight to an image.
+
+00:00:25.298 --> 00:00:29.913
+The second stays frozen and remembers what real
+images look like.
+
+00:00:29.913 --> 00:00:33.948
+The third keeps learning what the generator's
+own images look like.
+
+00:00:33.948 --> 00:00:38.319
+Add noise to a generated image and show it to
+both denoisers.
+
+00:00:38.319 --> 00:00:42.783
+The real denoiser points toward images that look
+more realistic.
+
+00:00:42.783 --> 00:00:46.644
+The fake denoiser points toward the generator's
+current habits.
+
+00:00:46.644 --> 00:00:50.968
+Move the image toward the real direction and
+away from the fake one.
+
+00:00:50.968 --> 00:00:56.872
+That difference is the gradient of an
+approximate KL divergence between the two
+distributions.
+
+00:00:56.872 --> 00:01:03.496
+Adding noise first makes the two distributions
+overlap, so both directions are defined.
+
+00:01:03.496 --> 00:01:08.947
+The fake denoiser is updated after every round,
+so it keeps tracking the generator.
+
+00:01:08.947 --> 00:01:13.411
+Matching distributions alone can drop some kinds
+of images.
+
+00:01:13.411 --> 00:01:20.069
+So before training, the teacher saves pairs of
+noise and the image it produces from that noise.
+
+00:01:20.069 --> 00:01:25.973
+The generator gets the same noise and is
+penalized when its image looks different.
+
+00:01:25.973 --> 00:01:30.646
+This regression loss keeps the broad layout and
+helps preserve variety.
+
+00:01:30.646 --> 00:01:33.380
+It is usually weighted at one quarter.
+
+00:01:33.380 --> 00:01:40.352
+On ImageNet 64×64, one pass reaches an FID of
+2.62.
+
+00:01:40.352 --> 00:01:44.804
+The teacher scores 2.32 with 512 passes.
+
+00:01:44.804 --> 00:01:52.333
+On COCO prompts, the Stable Diffusion student
+scores 11.49 in 0.09 seconds.
+
+00:01:52.333 --> 00:01:55.532
+The teacher needs 2.59 seconds.
+
+00:01:55.532 --> 00:02:00.089
+Removing either loss makes the ImageNet result
+clearly worse.
+
+00:02:00.089 --> 00:02:04.193
+Without distribution matching the score rises to
+9.21.
+
+00:02:04.193 --> 00:02:08.065
+Without regression it rises to 5.61.
+
+00:02:08.065 --> 00:02:14.723
+Teach the generator to match the teacher's
+collection of images, and keep a few paired
+examples as anchors.
+
+00:02:14.723 --> 00:02:18.584
+Once training ends, only the one-step generator
+runs.
+
+00:02:18.584 --> 00:02:23.361
+With half precision, the authors report 20
+images per second.

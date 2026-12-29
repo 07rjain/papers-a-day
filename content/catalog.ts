@@ -63,8 +63,9 @@ import { meta as promptToPrompt } from "@/content/papers/51-prompt-to-prompt/con
  * Adding a paper: see README, "Adding a new paper".
  */
 import { meta as add } from "@/content/papers/57-adversarial-diffusion-distillation/content";
+import { meta as dmd } from "@/content/papers/58-distribution-matching-distillation/content";
 
-export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow, consistencyModels, scoreSDE, edm, dpmSolver, imagen, dalle2, glide, dreambooth, textualInversion, ipAdapter, instructPix2Pix, promptToPrompt, nullTextInversion, sdedit, sdxl, sd3, lcm, add];
+export const papers: PaperMeta[] = [word2vec, glove, seq2seq, attention, transformer, bert, gpt2, gpt3, scaling, instruct, chinchilla, lora, dpo, cot, selfConsistency, react, tot, reflexion, toolformer, rag, cai, mixtral, deepseekR1, llama2, flashAttention, mamba, zeroShotCoT, qlora, speculativeDecoding, vit, clip, ddpm, latentDiffusion, dit, cfg, ddim, controlnet, flowMatching, rectifiedFlow, consistencyModels, scoreSDE, edm, dpmSolver, imagen, dalle2, glide, dreambooth, textualInversion, ipAdapter, instructPix2Pix, promptToPrompt, nullTextInversion, sdedit, sdxl, sd3, lcm, add, dmd];
 
 export function learningOrder(): PaperMeta[] {
   return [...papers].sort((a, b) => a.sent.localeCompare(b.sent) || a.number - b.number);
