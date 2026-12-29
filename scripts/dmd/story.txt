@@ -1,0 +1,17 @@
+Can one pass replace many denoising steps?
+A diffusion model turns random noise into a picture through many small corrections. Could a single pass produce pictures that look just as real? Distribution Matching Distillation, or D M D, tries to do exactly that.
+
+Setup · Copy the teacher three times
+Start with one pretrained diffusion model. Make three copies. The first becomes a one-step generator that maps noise straight to an image. The second stays frozen and remembers what real images look like. The third keeps learning what the generator's own images look like.
+
+1 · Follow the difference between two scores
+Add noise to a generated image and show it to both denoisers. The real denoiser points toward images that look more realistic. The fake denoiser points toward the generator's current habits. Move the image toward the real direction and away from the fake one. That difference is the gradient of an approximate K L divergence between the two distributions. Adding noise first makes the two distributions overlap, so both directions are defined. The fake denoiser is updated after every round, so it keeps tracking the generator.
+
+2 · Anchor the generator with paired examples
+Matching distributions alone can drop some kinds of images. So before training, the teacher saves pairs of noise and the image it produces from that noise. The generator gets the same noise and is penalized when its image looks different. This regression loss keeps the broad layout and helps preserve variety. It is usually weighted at one quarter.
+
+3 · Measure quality and speed
+On ImageNet sixty-four by sixty-four, one pass reaches an F I D of two point six two. The teacher scores two point three two with five hundred twelve passes. On COCO prompts, the Stable Diffusion student scores eleven point four nine in nine hundredths of a second. The teacher needs two point five nine seconds. Removing either loss makes the ImageNet result clearly worse. Without distribution matching the score rises to nine point two one. Without regression it rises to five point six one.
+
+Lesson · Match the whole collection
+Teach the generator to match the teacher's collection of images, and keep a few paired examples as anchors. Once training ends, only the one-step generator runs. With half precision, the authors report twenty images per second.

@@ -261,6 +261,13 @@ export const keyIdeas: Record<string, string[]> = {
     "Scale the image output by λ and add it to the unchanged text term.",
     "Train the adapter once and use new reference images at inference, with limited exact subject fidelity.",
   ],
+  "58-distribution-matching-distillation": [
+    "Copy a pretrained diffusion model into a one-step generator, a frozen real-score denoiser and a learning fake-score denoiser.",
+    "Add noise to generated images so the real and generated distributions overlap.",
+    "Move generated images along the real score minus the fake score, the gradient of an approximate KL divergence.",
+    "Use a regression loss on saved noise-to-image pairs to preserve variety and broad structure.",
+    "At generation time, run only the one-step generator.",
+  ],
   "57-adversarial-diffusion-distillation": [
     "Start with pretrained diffusion weights and train the student to make a clean prediction in one pass.",
     "Score distillation re-noises that prediction and uses the frozen teacher’s denoised result as a target.",
@@ -395,6 +402,7 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
   { slug: "47-dreambooth", buildsOn: "Imagen’s cascade (#44), latent denoising behind Stable Diffusion (#33), and CLIP’s similarity measures (#31)" },
   { slug: "48-textual-inversion", buildsOn: "DreamBooth’s personalization task (#47), latent diffusion’s frozen backbone (#33), and CLIP similarity (#31)" },
   { slug: "49-ip-adapter", buildsOn: "CLIP’s image embeddings (#31), Latent Diffusion’s cross-attention (#33), and the subject adaptation tasks in DreamBooth (#47) and Textual Inversion (#48)" },
+  { slug: "58-distribution-matching-distillation", buildsOn: "Score SDEs (#41), EDM (#42), Latent Diffusion (#33) and classifier-free guidance (#35)." },
   { slug: "57-adversarial-diffusion-distillation", buildsOn: "SDXL (#54) provides the backbone for ADD-XL, and Latent Diffusion (#33) supplies its compressed image space." },
   { slug: "56-latent-consistency-models", buildsOn: "Consistency Models (#40), Latent Diffusion (#33), classifier-free guidance (#35) and DDIM (#36)." },
   { slug: "55-sd3", buildsOn: "Rectified Flow (#39), Flow Matching (#38), DiT (#34), Latent Diffusion (#33), SDXL (#54) and CLIP (#31)." },
@@ -406,6 +414,13 @@ export const pathLinks: { slug: string; buildsOn: string | null; introduction?: 
 ];
 
 export const glossary: { id: string; term: string; definition: string }[] = [
+  { id: "distribution-matching-distillation", term: "Distribution Matching Distillation", definition: "A way to train a one-step image generator so that its collection of images matches the collection a diffusion teacher would produce." },
+  { id: "one-step-generator", term: "One-step generator", definition: "A model that turns random noise into a finished image in a single pass." },
+  { id: "real-score", term: "Real score", definition: "The direction that would make an image look more like real data. In DMD it comes from a frozen copy of the diffusion teacher." },
+  { id: "fake-score", term: "Fake score", definition: "The direction that would make an image look more like the generator’s current outputs. In DMD a denoiser keeps learning it as the generator changes." },
+  { id: "regression-loss", term: "Regression loss", definition: "A training penalty for how far an output is from a specific target output. In DMD the target is the teacher’s image for the same noise." },
+  { id: "mode-collapse", term: "Mode collapse", definition: "When a generator produces only a few kinds of outputs and drops others that exist in the real data." },
+  { id: "lpips", term: "LPIPS", definition: "Learned Perceptual Image Patch Similarity, a score for how different two images look according to a neural network’s features." },
   { id: "score-distillation", term: "Score distillation", definition: "Training a generator with feedback from a diffusion teacher. In ADD, the teacher cleans up a noisy copy of the student's picture to provide a target." },
   { id: "frozen-teacher", term: "Frozen teacher", definition: "A model that gives the student training feedback while its own learned settings stay fixed." },
   { id: "feature-network", term: "Feature network", definition: "A model that turns an image into numerical descriptions of visual patterns. A frozen one keeps the same learned settings during training." },

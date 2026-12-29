@@ -183,6 +183,12 @@ export const paperGraph: Record<string, Entry> = {
     { slug: "31-clip", reason: "A frozen CLIP encoder turns the reference image into an embedding." },
     { slug: "33-latent-diffusion", reason: "The adapter extends the frozen latent denoiser’s conditioning cross-attention." },
   ] },
+  "58-distribution-matching-distillation": { title: "DMD", cluster: "vision", buildsOn: [
+    { slug: "41-score-sde", reason: "Score SDE shows that diffusion denoisers estimate the scores of noised distributions, which DMD uses for its matching gradient." },
+    { slug: "42-edm", reason: "Pretrained EDM models are the teachers for the CIFAR-10 and ImageNet experiments and supply the saved pairs." },
+    { slug: "33-latent-diffusion", reason: "The text-to-image experiments distill Stable Diffusion v1.5, a latent diffusion model." },
+    { slug: "35-classifier-free-guidance", reason: "For text-to-image distillation, the real score and the saved pairs come from the guided teacher." },
+  ] },
   "57-adversarial-diffusion-distillation": { title: "SDXL-Turbo", cluster: "vision", buildsOn: [
     { slug: "54-sdxl", reason: "ADD-XL uses the pretrained SDXL architecture and weights as the basis for its student and teacher." },
     { slug: "33-latent-diffusion", reason: "The image generator denoises compressed image representations and decodes them to pixels." },
